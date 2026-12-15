@@ -181,7 +181,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
                 {!!msg.sources?.length && <div className="mt-3 border-t border-border pt-2">
                   <p className="text-xs font-semibold text-muted-foreground">Fontes e atalhos</p>
                   {msg.sources.map(s=><div key={s.href} className="mt-2 flex flex-wrap justify-between gap-2 text-xs font-semibold text-primary">
-                    <a className="hover:underline" href={s.href} onClick={()=>setIsOpen(false)}>{s.title} ↗</a>
+                    <a className="hover:underline" href={s.href.startsWith("#") ? "/"+s.href : s.href} onClick={()=>setIsOpen(false)}>{s.title} ↗</a>
                     {s.github && <a className="hover:underline" href={s.github} target="_blank" rel="noopener noreferrer" aria-label={"GitHub de "+s.title}>GitHub ↗</a>}
                   </div>)}
                 </div>}
