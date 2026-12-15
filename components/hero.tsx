@@ -16,12 +16,12 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background: "radial-gradient(300px circle at var(--spot, 72% 42%), rgb(99 102 241 / .13), transparent), radial-gradient(rgb(99 102 241 / .20) 1px, transparent 1px) 0 0 / 22px 22px", maskImage: "linear-gradient(to bottom, transparent, black 24%, black 70%, transparent)"}} />
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
         <div className="min-w-0 space-y-7">
-          <p className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-emerald-600 ring-4 ring-emerald-500/15" />Disponível para vagas de IA Júnior</p>
-          <h1 className="text-[2.65rem] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground sm:text-6xl lg:text-[3.65rem]">
-            Desenvolvo agentes de IA e aplicações de <span className="text-primary">machine learning.</span>
+          <p className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-emerald-600 ring-4 ring-emerald-500/15" />Aberto a oportunidades em tecnologia</p>
+          <h1 className="text-balance text-[2.65rem] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground sm:text-6xl lg:text-[3.65rem]">
+            Crio produtos digitais com <span className="text-primary">código, dados e IA.</span>
           </h1>
           <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Sou Leandro Tenório, líder de manutenção e graduando em IA na FIAP. Uso Python e dados para investigar falhas em equipamentos e automatizar o atendimento.
+            Sou Leandro Tenório, graduando em Inteligência Artificial na FIAP. Desenvolvo aplicações web, automações e ferramentas interativas, de um mapa de descarte em São Paulo a um simulador de comandos elétricos.
           </p>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => go("projects")} className="btn-primary group">
