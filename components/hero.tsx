@@ -32,6 +32,7 @@ export function Hero() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/70 pt-5 text-xs font-medium text-muted-foreground">
             <a className="inline-flex min-h-11 items-center gap-2 hover:text-primary" href="https://github.com/TenorioDevfullStack" target="_blank" rel="noopener noreferrer"><Github size={17}/> GitHub</a>
             <a className="inline-flex min-h-11 items-center gap-2 hover:text-primary" href="https://linkedin.com/in/leandro-ten%C3%B3rio-088378310/" target="_blank" rel="noopener noreferrer"><Linkedin size={17}/> LinkedIn</a>
+            <a href="/blog" className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">Blog</a>
             <a href="#contact" className="inline-flex min-h-11 items-center hover:text-primary">Contato</a>
             <a href="#ai-lab" className="ml-auto inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"><FlaskConical size={17}/> Abrir AI Lab</a>
           </div>
