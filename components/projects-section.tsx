@@ -583,23 +583,25 @@ export function ProjectsSection() {
         </article>}
 
         <div className="grid gap-5 sm:grid-cols-2">
-          {visibleProjects.slice().filter(project => project !== projects[0]).map(project => {
-                const idx = projects.indexOf(project)
+          {visibleProjects.filter(project => project !== projects[0]).map(project => {
                 const Icon = project.icon
-                const featured = idx < 3
-                const recent = !featured
                 return (
                   <article key={project.title} className="card-surface card-hover group relative isolate flex min-w-0 flex-col overflow-hidden text-left">
-                    {featured && project.images.length > 0 ? (
+                    {project.images.length > 0 ? (
                       <div className={`relative aspect-[1.95] w-full overflow-hidden border-b border-border bg-muted`}>
                         <Image src={project.images[0]} alt={project.caption ?? `Prévia do projeto ${project.title}`} fill sizes="(min-width: 1024px) 550px, (min-width: 640px) 45vw, 95vw" className="featured-project-image object-cover object-top" />
                       </div>
-                    ) : null}
+                    ) : (
+                      <div aria-hidden="true" className="project-art relative grid aspect-[1.95] place-items-center overflow-hidden border-b border-border">
+                        <span className="relative grid size-20 place-items-center rounded-3xl border border-primary/20 bg-card text-primary shadow-lg">
+                          <Icon size={36} strokeWidth={1.6} />
+                        </span>
+                      </div>
+                    )}
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">{project.category}</p>
                       <div className="flex items-center gap-2.5">
-                        {featured ? null : <span className={recent ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground" : "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"}><Icon size={16} /></span>}
-                        <h3 className={`font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary ${featured || recent ? "text-xl" : "text-base"}`}>{project.title}</h3>
+                        <h3 className="text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">{project.title}</h3>
                       </div>
                       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
                       {project.evidence && <p className="mt-3 text-xs font-semibold text-foreground">{project.evidence}</p>}
