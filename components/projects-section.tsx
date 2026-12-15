@@ -18,6 +18,10 @@ import {
   Music2,
   AudioLines,
   Sprout,
+  MapPin,
+  Cable,
+  Send,
+  Gamepad2,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import Image from "next/image"
@@ -43,9 +47,83 @@ type Project = {
   tags: string[]
   icon: LucideIcon
   highlights: string[]
+  demoLabel?: string
   links: { demo?: string; github?: string }
   images: string[]
 }
+
+const recentProjects: Project[] = [
+  {
+    title: "Onde Descartar SP",
+    category: "Utilidade pública · São Paulo",
+    description: "Quem precisa descartar um sofá ou retirar entulho pode conferir o que cada Ecoponto aceita, comparar locais próximos e traçar uma rota.",
+    longDescription: "O guia reúne os dados municipais de descarte em um mapa com filtros por material e região. A busca por endereço também orienta quem procura coleta seletiva, Cata-Bagulho ou uma alternativa de doação.",
+    tags: ["JavaScript", "PWA", "Geolocalização"],
+    icon: MapPin,
+    evidence: "130 Ecopontos · 261 páginas disponíveis offline",
+    highlights: [
+      "A calculadora estima o volume de entulho a partir das medidas da pilha.",
+      "A comparação mostra os materiais aceitos antes de o usuário sair de casa.",
+      "O guia mantém páginas disponíveis sem internet após a sincronização. O mapa e as rotas dependem de conexão.",
+    ],
+    links: { demo: "https://descartar.smartdevai.com.br/" },
+    demoLabel: "Consultar o guia",
+    images: [],
+  },
+  {
+    title: "Bancada de Comandos",
+    category: "Educação · Simulação elétrica",
+    description: "Simulador para praticar a montagem de um painel elétrico. O aluno posiciona componentes no trilho DIN, liga os fios e confere cada conexão.",
+    longDescription: "A bancada virtual leva para o navegador uma rotina da manutenção elétrica. O aluno alterna entre os circuitos de comando e potência e usa as medições para investigar por que uma montagem não passou na avaliação.",
+    tags: ["Simulação", "Comandos elétricos", "Diagnóstico"],
+    icon: Cable,
+    evidence: "5 exercícios · Acesso com login do ChatGPT",
+    highlights: [
+      "A sequência vai da alimentação trifásica à partida direta com selo.",
+      "A avaliação verifica as ligações borne a borne e libera a próxima etapa após a aprovação.",
+      "O aluno pode mover os componentes e testar o circuito com uma fonte virtual de 24 Vcc.",
+    ],
+    links: { demo: "https://bancada.smartdevai.com.br/" },
+    demoLabel: "Abrir bancada · Requer login",
+    images: [],
+  },
+  {
+    title: "Radar Shopee",
+    category: "Automação · Comércio eletrônico",
+    description: "Bot em Python que consulta ofertas da Shopee, seleciona produtos de diferentes categorias e publica no Telegram com links de afiliado.",
+    longDescription: "O bot automatiza a seleção de produtos e a montagem das mensagens. O histórico em SQLite permite consultar os envios anteriores e controlar a frequência de publicação no canal.",
+    tags: ["Python", "SQLite", "Telegram Bot API"],
+    icon: Send,
+    evidence: "Publicação testada em canal real · Até 3 envios em 24 h",
+    highlights: [
+      "Consulta programada de ofertas pela API de afiliados da Shopee.",
+      "Geração de links com Sub ID para identificar a origem dos acessos.",
+      "Registro local dos envios e controle do limite antes de cada publicação.",
+    ],
+    links: {},
+    images: [],
+  },
+  {
+    title: "Brotália",
+    category: "Jogos · Pixel art",
+    description: "Jogo de fazenda em 2D no navegador. O jogador divide o dia entre cuidar da plantação, vender a colheita e conhecer os moradores da Vila Aurora.",
+    longDescription: "O relógio do jogo coordena a rotina da vila, a abertura do armazém e o ciclo das plantações. Ao dormir, o jogador recupera energia e descobre o resultado das decisões do dia anterior.",
+    tags: ["JavaScript", "Vite", "Node.js"],
+    icon: Gamepad2,
+    evidence: "Progresso salvo no navegador a cada 30 segundos",
+    highlights: [
+      "O clima interfere na rega e no crescimento das plantas.",
+      "Quatro moradores seguem rotinas próprias ao longo do dia.",
+      "O salvamento local preserva a fazenda entre sessões.",
+      "A arte usa o pacote Sunnyside World, de Daniel Diggle.",
+    ],
+    links: { demo: "https://pixelterra.onrender.com/" },
+    demoLabel: "Jogar Brotália",
+    images: [],
+  },
+]
+
+const otherStart = 3 + recentProjects.length
 
 const projects: Project[] = [
   {
@@ -98,6 +176,7 @@ const projects: Project[] = [
     links: {},
     images: ["/images/projects/ouvido.webp"],
   },
+  ...recentProjects,
   {
     title: "Energy Intelligence AI",
     evidence: "Carga observada × prevista · dados sintéticos",
@@ -324,7 +403,7 @@ export function ProjectsSection() {
       const index = projects.findIndex(project => projectHash(project.title) === window.location.hash)
       setSelectedIndex(index < 0 ? null : index)
       setOpen(index >= 0)
-      if (index >= 3) setShowOtherProjects(true)
+      if (index >= otherStart) setShowOtherProjects(true)
       setLightboxOpen(false)
       setLightboxIndex(0)
     }
@@ -462,9 +541,10 @@ export function ProjectsSection() {
           <EmporioDemo />
         </article>
 
-        {[{ start: 1, items: projects.slice(1, 3) }, { start: 3, items: projects.slice(3) }].map((group) => (
+        {[{ start: 1, items: projects.slice(1, 3) }, { start: 3, items: recentProjects }, { start: otherStart, items: projects.slice(otherStart) }].map((group) => (
           <div key={group.start} className="space-y-5">
-            {group.start === 3 && (
+            {group.start === 3 && <h3 className="border-t border-border pt-7 text-2xl font-semibold tracking-tight">Projetos recentes</h3>}
+            {group.start === otherStart && (
               <>
                 <div className="space-y-3 border-t border-border pt-5 md:hidden">
                   <button type="button" aria-expanded={showOtherProjects} aria-controls="outros-projetos"
@@ -480,12 +560,13 @@ export function ProjectsSection() {
                 <h3 className="hidden pt-6 text-lg font-semibold tracking-tight md:block">Outros projetos e estudos</h3>
               </>
             )}
-            <div id={group.start === 3 ? "outros-projetos" : undefined}
-              className={group.start === 1 ? "grid gap-5 sm:grid-cols-2" : `${showOtherProjects ? "grid" : "hidden md:grid"} gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+            <div id={group.start === otherStart ? "outros-projetos" : undefined}
+              className={group.start !== otherStart ? "grid gap-5 sm:grid-cols-2" : `${showOtherProjects ? "grid" : "hidden md:grid"} gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
               {group.items.map((project, localIndex) => {
                 const idx = group.start + localIndex
                 const Icon = project.icon
                 const featured = idx < 3
+                const recent = group.start === 3
                 return (
                   <a key={project.title} href={projectHash(project.title)} aria-haspopup="dialog" className="card-surface card-hover group flex min-w-0 flex-col overflow-hidden text-left">
                     {featured && project.images.length > 0 ? (
@@ -496,8 +577,8 @@ export function ProjectsSection() {
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">{project.category}</p>
                       <div className="flex items-center gap-2.5">
-                        {featured ? null : <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"><Icon size={16} /></span>}
-                        <h3 className={`font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary ${featured ? "text-xl" : "text-base"}`}>{project.title}</h3>
+                        {featured ? null : <span className={recent ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground" : "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"}><Icon size={16} /></span>}
+                        <h3 className={`font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary ${featured || recent ? "text-xl" : "text-base"}`}>{project.title}</h3>
                       </div>
                       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
                       {project.evidence && <p className="mt-3 text-xs font-semibold text-foreground">{project.evidence}</p>}
@@ -604,7 +685,7 @@ export function ProjectsSection() {
                     <Button asChild className="gap-2 rounded-full text-sm">
                       <a href={selected.links.demo} target="_blank" rel="noopener noreferrer">
                         <LinkIcon size={15} />
-                        Abrir demo
+                        {selected.demoLabel ?? "Abrir demo"}
                       </a>
                     </Button>
                   ) : null}
