@@ -72,7 +72,7 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
             <p className="eyebrow">{t("Open to opportunities in tech","Abierto a oportunidades en tecnología")}</p>
             <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">{t("I build digital products with ","Creo productos digitales con ")}<span className="text-primary">{t("code, data and AI.","código, datos e IA.")}</span></h1>
             <p className="text-lg leading-relaxed text-muted-foreground">{t("I’m Leandro Tenório, an AI student at FIAP. I build web apps, automations and interactive tools, from a waste drop-off map for São Paulo to an electrical controls simulator.","Soy Leandro Tenório, estudiante de Inteligencia Artificial en FIAP. Desarrollo aplicaciones web, automatizaciones y herramientas interactivas, desde un mapa de puntos de reciclaje en São Paulo hasta un simulador de controles eléctricos.")}</p>
-            <div className="flex flex-wrap gap-2"><a href="#projects" className="btn-primary">{t("Explore projects","Ver proyectos")}</a><a href={base+"/recrutador/ia"} className="btn-ghost">{recruiting}</a></div>
+            <div className="flex flex-wrap gap-2"><a href="#projects" className="btn-primary">{t("Explore projects","Ver proyectos")}</a><a href={base+"/recrutador/ia"} className="btn-ghost">{recruiting}</a><a className="btn-ghost" href={base+"/blog"}>Blog</a></div>
           </div>
           <div className="card-surface space-y-6 p-7 shadow-lg">
             <p className="eyebrow">Empório da Música AI</p>
