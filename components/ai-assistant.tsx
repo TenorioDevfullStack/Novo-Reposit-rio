@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Bot, Send, X, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { chatWithGemini } from "@/app/actions/chat";
+import { chatWithGroq } from "@/app/actions/chat";
 
 type Message = {
   role: "user" | "model";
@@ -74,7 +74,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
     setIsLoading(true);
 
     try {
-      const response = await chatWithGemini(messages.slice(-4).map(({role,parts})=>({role,parts})), userMsg);
+      const response = await chatWithGroq(messages.slice(-4).map(({role,parts})=>({role,parts})), userMsg);
 
       const responseText = response.text;
 
@@ -149,7 +149,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
               <div>
                 <p className="font-display font-semibold text-foreground">Olá! Sou o Kórtex</p>
                 <p className="text-xs mt-1">
-                  Explore os projetos e consulte as fontes.
+                  Explore os projetos e consulte as fontes. As perguntas podem ser enviadas à Groq. Evite dados pessoais.
                 </p>
               </div>
               {["Quais projetos usam RAG?", "Qual foi a participação no Ouvido de Máquina?", "Quais projetos têm GitHub?", "Onde testar o AI Lab?"].map(q=><button type="button" key={q} onClick={()=>void ask(q)} className="w-full rounded-xl border border-border px-3 py-2 text-left text-xs font-medium text-foreground hover:border-primary hover:bg-secondary">{q}</button>)}
@@ -176,7 +176,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
                   }
                 `}
               >
-                {msg.local && <p className="mb-1 text-xs font-medium text-primary">Consulta direta ao portfólio</p>}
+                {msg.role==="model" && msg.local!==undefined && <p className="mb-1 text-xs font-medium text-primary">{msg.local?"Consulta direta ao portfólio":"Resposta via Groq"}</p>}
                 <span className="whitespace-pre-wrap break-words">{msg.parts}</span>
                 {!!msg.sources?.length && <div className="mt-3 border-t border-border pt-2">
                   <p className="text-xs font-semibold text-muted-foreground">Fontes e atalhos</p>
