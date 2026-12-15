@@ -24,7 +24,7 @@ const education = [
   {
     title: "Tecnólogo em Inteligência Artificial",
     institution: "FIAP",
-    status: "2026 — 2028 · em andamento",
+    status: "2026 — dez/2027 · em andamento",
     topics: ["Machine Learning e Ciência de Dados", "IA Generativa e NLP"],
     icon: GraduationCap,
   },
