@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Download, Menu, Search, X } from "lucide-react"
+import { useTheme } from "next-themes"
+import { Moon, Sun, Download, Menu, Search, X } from "lucide-react"
 
 import { useActiveSection } from "@/hooks/use-active-section"
 import { useCommandMenu } from "@/components/command-menu"
@@ -13,6 +14,10 @@ import { cn } from "@/lib/utils"
 const linkItems = navItems.filter((item) => item.id !== "home")
 
 export function SiteNav() {
+  const { setTheme, resolvedTheme } = useTheme()
+  useEffect(() => {
+    if (resolvedTheme) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolvedTheme === "dark" ? "#0e101c" : "#F7F7FB")
+  }, [resolvedTheme])
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { openMenu } = useCommandMenu()
@@ -79,7 +84,7 @@ export function SiteNav() {
                   }}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                    "rounded-full px-2 xl:px-3.5 py-1.5 text-sm font-medium transition-colors",
                     isActive
                       ? "bg-secondary text-secondary-foreground"
                       : "text-muted-foreground hover:text-foreground",
@@ -93,10 +98,14 @@ export function SiteNav() {
 
           {/* actions */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={openMenu}
-              className="hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex"
+            <button type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema"
+              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-card text-primary transition-colors hover:bg-secondary">
+              <Moon size={17} className="dark:hidden" />
+              <Sun size={18} className="hidden dark:block" />
+            </button>
+            <button type="button" onClick={openMenu}
+              className="hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex lg:hidden xl:flex"
               aria-label="Abrir busca (Ctrl+K)"
             >
               <Search size={14} />
