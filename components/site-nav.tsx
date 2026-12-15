@@ -1,5 +1,6 @@
 "use client"
 
+import { Languages } from "@/components/languages"
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { Moon, Sun, Download, Menu, Search, X } from "lucide-react"
@@ -65,7 +66,7 @@ export function SiteNav() {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary font-display text-base font-semibold text-primary-foreground shadow-[0_6px_16px_-8px_rgb(79_70_229_/_0.7)]">
               LT
             </span>
-            <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:inline">
+            <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:inline lg:hidden xl:inline">
               Leandro Tenório
             </span>
           </button>
@@ -98,6 +99,7 @@ export function SiteNav() {
 
           {/* actions */}
           <div className="flex items-center gap-2">
+            <Languages/>
             <button type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-card text-primary transition-colors hover:bg-secondary">
@@ -105,7 +107,7 @@ export function SiteNav() {
               <Sun size={18} className="hidden dark:block" />
             </button>
             <button type="button" onClick={openMenu}
-              className="hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex lg:hidden xl:flex"
+              className="hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground xl:flex"
               aria-label="Abrir busca (Ctrl+K)"
             >
               <Search size={14} />

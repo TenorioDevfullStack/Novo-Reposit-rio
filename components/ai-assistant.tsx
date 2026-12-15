@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage, useCopy } from "@/components/languages"
 import { useState, useRef, useEffect } from "react";
 import { Bot, Send, X, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,8 @@ type AiAssistantProps = {
 };
 
 export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
+  const lang=useLanguage()
+  const tr=useCopy()
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -74,7 +77,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
     setIsLoading(true);
 
     try {
-      const response = await chatWithGroq(messages.slice(-4).map(({role,parts})=>({role,parts})), userMsg);
+      const response = await chatWithGroq(messages.slice(-4).map(({role,parts})=>({role,parts})), userMsg,lang);
 
       const responseText = response.text;
 
@@ -88,14 +91,14 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
           ...prev,
           {
             role: "model",
-            parts: "Desculpe, tive um erro ao processar. Tente novamente.",
+            parts: tr("Desculpe, tive um erro ao processar. Tente novamente.","Please try again.","Vuelve a intentarlo."),
           },
         ]);
       }
     } catch (error) {
       setMessages((prev) => [
         ...prev,
-        { role: "model", parts: "Erro de conexão." },
+        { role: "model", parts: tr("Erro de conexão.","Connection error.","Error de conexión.") },
       ]);
     } finally {
       setIsLoading(false);
@@ -121,16 +124,16 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
             <div>
               <p className="font-display text-sm font-semibold leading-none text-foreground">Kórtex</p>
               <p className="mt-1 flex items-center gap-1.5 text-[11px] leading-none text-muted-foreground">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" /> Guia do portfólio
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" /> {tr("Guia do portfólio","Portfolio guide","Guía del portafolio")}
               </p>
             </div>
           </div>
-          {messages.length>0 && <button type="button" disabled={isLoading} onClick={()=>setMessages([])} className="text-xs font-medium text-primary">Limpar</button>}
+          {messages.length>0 && <button type="button" disabled={isLoading} onClick={()=>setMessages([])} className="text-xs font-medium text-primary">{tr("Limpar","Clear","Borrar")}</button>}
           <Button
             variant="ghost"
             size="icon"
             className="h-8 w-8 rounded-full text-muted-foreground hover:bg-muted hover:text-primary"
-            aria-label="Fechar conversa" onClick={() => setIsOpen(false)}
+            aria-label={tr("Fechar conversa","Close chat","Cerrar conversación")} onClick={() => setIsOpen(false)}
           >
             <X size={16} />
           </Button>
@@ -147,12 +150,12 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
                 <Bot size={24} className="text-primary" />
               </div>
               <div>
-                <p className="font-display font-semibold text-foreground">Olá! Sou o Kórtex</p>
+                <p className="font-display font-semibold text-foreground">{tr("Olá! Sou o Kórtex","Hi, I’m Kórtex","Hola, soy Kórtex")}</p>
                 <p className="text-xs mt-1">
-                  Explore os projetos e consulte as fontes. As perguntas podem ser enviadas à Groq. Evite dados pessoais.
+                  {tr("Explore os projetos e consulte as fontes. As perguntas podem ser enviadas à Groq. Evite dados pessoais.","Explore the projects and their sources. Questions may be sent to Groq. Avoid personal information.","Explora los proyectos y sus fuentes. Las preguntas pueden enviarse a Groq. Evita los datos personales.")}
                 </p>
               </div>
-              {["Quais projetos usam RAG?", "Qual foi a participação no Ouvido de Máquina?", "Quais projetos têm GitHub?", "Onde testar o AI Lab?"].map(q=><button type="button" key={q} onClick={()=>void ask(q)} className="w-full rounded-xl border border-border px-3 py-2 text-left text-xs font-medium text-foreground hover:border-primary hover:bg-secondary">{q}</button>)}
+              {[tr("Quais projetos usam RAG?","Which projects use RAG?","¿Qué proyectos usan RAG?"), tr("Qual foi a participação no Ouvido de Máquina?","What was Leandro’s role in Ouvido de Máquina?","¿Cuál fue el papel de Leandro en Ouvido de Máquina?"), tr("Quais projetos têm GitHub?","Which projects are on GitHub?","¿Qué proyectos están en GitHub?"), tr("Onde testar o AI Lab?","Where can I try AI Lab?","¿Dónde puedo probar AI Lab?")].map(q=><button type="button" key={q} onClick={()=>void ask(q)} className="w-full rounded-xl border border-border px-3 py-2 text-left text-xs font-medium text-foreground hover:border-primary hover:bg-secondary">{q}</button>)}
             </div>
           )}
 
@@ -176,13 +179,13 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
                   }
                 `}
               >
-                {msg.role==="model" && msg.local!==undefined && <p className="mb-1 text-xs font-medium text-primary">{msg.local?"Consulta direta ao portfólio":"Resposta via Groq"}</p>}
+                {msg.role==="model" && msg.local!==undefined && <p className="mb-1 text-xs font-medium text-primary">{msg.local?tr("Consulta direta ao portfólio","Portfolio lookup","Consulta del portafolio"):tr("Resposta via Groq","Answer via Groq","Respuesta de Groq")}</p>}
                 <span className="whitespace-pre-wrap break-words">{msg.parts}</span>
                 {!!msg.sources?.length && <div className="mt-3 border-t border-border pt-2">
-                  <p className="text-xs font-semibold text-muted-foreground">Fontes e atalhos</p>
+                  <p className="text-xs font-semibold text-muted-foreground">{tr("Fontes e atalhos","Sources and links","Fuentes y enlaces")}</p>
                   {msg.sources.map(s=><div key={s.href} className="mt-2 flex flex-wrap justify-between gap-2 text-xs font-semibold text-primary">
-                    <a className="hover:underline" href={s.href.startsWith("#") ? "/"+s.href : s.href} onClick={()=>setIsOpen(false)}>{s.title} ↗</a>
-                    {s.github && <a className="hover:underline" href={s.github} target="_blank" rel="noopener noreferrer" aria-label={"GitHub de "+s.title}>GitHub ↗</a>}
+                    <a className="hover:underline" href={s.href.startsWith("#") ? (lang==="pt"?"/":"/"+lang)+s.href : s.href} onClick={()=>setIsOpen(false)}>{s.title} ↗</a>
+                    {s.github && <a className="hover:underline" href={s.github} target="_blank" rel="noopener noreferrer" aria-label={tr("GitHub de ","GitHub · ","GitHub de ")+s.title}>GitHub ↗</a>}
                   </div>)}
                 </div>}
               </div>
@@ -210,12 +213,12 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              aria-label="Pergunta ao Kórtex" maxLength={600} placeholder="Pergunte sobre o portfólio…"
+              aria-label={tr("Pergunta ao Kórtex","Ask Kórtex","Pregunta a Kórtex")} maxLength={600} placeholder={tr("Pergunte sobre o portfólio…","Ask about the portfolio…","Pregunta por el portafolio…")}
               className="flex-1 h-10 text-sm bg-muted/50 border-0 focus-visible:ring-1 focus-visible:ring-primary/50"
               disabled={isLoading}
             />
             <Button
-              type="submit" aria-label="Enviar pergunta"
+              type="submit" aria-label={tr("Enviar pergunta","Send question","Enviar pregunta")}
               size="icon"
               className="h-10 w-10 shrink-0"
               disabled={isLoading || !input.trim()}
@@ -235,14 +238,13 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
               <button
                 type="button"
                 onClick={dismissHint}
-                aria-label="Dispensar"
+                aria-label={tr("Dispensar","Dismiss","Descartar")}
                 className="absolute right-1.5 top-1.5 text-muted-foreground transition-colors hover:text-primary"
               >
                 <X size={12} />
               </button>
               <p className="pr-3">
-                Olá, sou o <span className="font-semibold text-primary">Kórtex</span>. Pergunte sobre projetos, stack ou
-                experiência.
+                {tr("Olá, sou o Kórtex. Pergunte sobre projetos, stack ou experiência.","Hi, I’m Kórtex. Ask me about projects, skills or experience.","Hola, soy Kórtex. Pregúntame por proyectos, tecnologías o experiencia.")}
               </p>
               <span className="absolute -right-1.5 bottom-3 hidden h-3 w-3 rotate-45 border-r border-t border-border bg-card lg:block" />
             </div>
@@ -251,7 +253,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
           <button
             type="button"
             onClick={toggleChat}
-            aria-label={isOpen ? "Fechar assistente Kórtex" : "Abrir assistente Kórtex"}
+            aria-label={isOpen ? tr("Fechar assistente Kórtex","Close Kórtex assistant","Cerrar asistente Kórtex") : tr("Abrir assistente Kórtex","Open Kórtex assistant","Abrir asistente Kórtex")}
             className="pointer-events-auto relative z-[60] flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_12px_28px_-8px_rgb(79_70_229_/_0.6)] transition-all duration-200 hover:scale-105"
           >
             {!isOpen && (

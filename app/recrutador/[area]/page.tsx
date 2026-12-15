@@ -1,3 +1,4 @@
+import { Languages } from "@/components/languages"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowUpRight, Github, FileText, Mail, BriefcaseBusiness } from "lucide-react"
@@ -57,6 +58,7 @@ export default async function Recruiter(props:Props){
     <header className="flex flex-wrap items-center justify-between gap-4">
       <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary"><ArrowLeft size={17}/>Portfólio completo</Link>
       <div className="eyebrow"><BriefcaseBusiness size={15}/>Modo Recrutador</div>
+      <Languages/>
     </header>
     <div className="mt-10 flex flex-wrap items-center justify-between gap-5">
       <div><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Leandro Tenório</h1>

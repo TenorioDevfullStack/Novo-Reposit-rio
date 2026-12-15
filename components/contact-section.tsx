@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "./languages"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Copy, Github, Linkedin, Mail, PhoneCall, Send } from "lucide-react"
@@ -15,16 +16,21 @@ import { Textarea } from "@/components/ui/textarea"
 import { SectionHead } from "@/components/section-head"
 import { contactInfo } from "@/lib/nav"
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Digite seu nome"),
-  email: z.string().email("Email inválido"),
-  message: z.string().min(10, "Mensagem muito curta"),
+function useContactSchema(){
+  const tr=useCopy()
+  return z.object({
+  name: z.string().min(2, tr("Digite seu nome","Enter your name","Escribe tu nombre")),
+  email: z.string().email(tr("Email inválido","Invalid email address","Correo no válido")),
+  message: z.string().min(10, tr("Mensagem muito curta","Please enter at least 10 characters","Escribe al menos 10 caracteres")),
   website: z.string().optional(),
 })
 
-type ContactValues = z.infer<typeof contactSchema>
+}
+type ContactValues = z.infer<ReturnType<typeof useContactSchema>>
 
 export function ContactSection() {
+  const tr=useCopy()
+  const contactSchema=useContactSchema()
   const { ref, isVisible } = useScrollAnimation()
   const email = contactInfo.email
   const phoneDisplay = contactInfo.phoneDisplay
@@ -36,7 +42,7 @@ export function ContactSection() {
   })
 
   const openMailto = (values: ContactValues) => {
-    const subject = encodeURIComponent(`Contato — ${values.name}`)
+    const subject = encodeURIComponent(tr("Contato","Contact","Contacto")+" — "+values.name)
     const body = encodeURIComponent(`${values.message}\n\n—\n${values.name} (${values.email})`)
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
   }
@@ -52,22 +58,22 @@ export function ContactSection() {
       const data = (await res.json().catch(() => null)) as null | { ok?: boolean; error?: string }
 
       if (res.ok && data?.ok) {
-        toast.success("Mensagem enviada!", { description: "Se não aparecer, verifique Spam/Enviados." })
+        toast.success(tr("Mensagem enviada!","Message sent!","¡Mensaje enviado!"), { description: tr("Se não aparecer, verifique Spam/Enviados.","Thank you for reaching out.","Gracias por escribir.") })
         form.reset()
         return
       }
 
       if (data?.error?.includes("Missing env") || data?.error === "email_not_configured") {
-        toast.error("Servidor de email não configurado", {
-          description: "Configure SMTP_* no deploy (ou use o fallback por email).",
+        toast.error(tr("Servidor de email não configurado","Email service unavailable","Servicio de correo no disponible"), {
+          description: tr("Configure SMTP_* no deploy (ou use o fallback por email).","Opening your email app.","Se abrirá tu aplicación de correo."),
         })
       } else {
-        toast.error("Não consegui enviar automaticamente. Abrindo seu email…")
+        toast.error(tr("Não consegui enviar automaticamente. Abrindo seu email…","Could not send. Opening your email app…","Error al enviar. Abriendo el correo…"))
       }
 
       openMailto(values)
     } catch {
-      toast.error("Falha ao enviar. Abrindo seu email…")
+      toast.error(tr("Falha ao enviar. Abrindo seu email…","Could not send. Opening your email app…","Error al enviar. Abriendo el correo…"))
       openMailto(values)
     }
   }
@@ -75,18 +81,18 @@ export function ContactSection() {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email)
-      toast.success("Email copiado", { description: email })
+      toast.success(tr("Email copiado","Email copied","Correo copiado"), { description: email })
     } catch {
-      toast.error("Não foi possível copiar o email")
+      toast.error(tr("Não foi possível copiar o email","Could not copy email","No se pudo copiar el correo"))
     }
   }
 
   const copyPhone = async () => {
     try {
       await navigator.clipboard.writeText(phoneDisplay)
-      toast.success("Telefone copiado", { description: phoneDisplay })
+      toast.success(tr("Telefone copiado","Phone number copied","Teléfono copiado"), { description: phoneDisplay })
     } catch {
-      toast.error("Não foi possível copiar o telefone")
+      toast.error(tr("Não foi possível copiar o telefone","Could not copy phone number","No se pudo copiar el teléfono"))
     }
   }
 
@@ -99,31 +105,31 @@ export function ContactSection() {
       >
         <SectionHead
           index="06"
-          label="Contato"
+          label={tr("Contato","Contact","Contacto")}
           title={
             <>
-              Vamos <span className="gradient-text">conversar</span>
+              <span className="gradient-text">{tr("Vamos conversar","Get in touch","Hablemos")}</span>
             </>
           }
-          subtitle="Vaga, colaboração, projeto ou troca de ideias sobre dados e IA — meus canais estão abertos."
+          subtitle={tr("Vaga, colaboração, projeto ou troca de ideias sobre dados e IA — meus canais estão abertos.","Let’s discuss opportunities, projects and collaborations.","Hablemos de oportunidades, proyectos y colaboraciones.")}
         />
 
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="card-surface p-6 sm:p-8">
-            <p className="eyebrow mb-5">Canais diretos</p>
+            <p className="eyebrow mb-5">{tr("Canais diretos","Direct contact","Contacto directo")}</p>
             <div className="flex flex-col gap-3">
               <a href={`mailto:${email}`} className="btn-primary group justify-start">
                 <Mail size={16} />
-                Enviar email
+                {tr("Enviar email","Send email","Enviar correo")}
                 <Send size={14} className="ml-auto transition-transform group-hover:translate-x-1" />
               </a>
               <div className="grid grid-cols-2 gap-3">
                 <Button type="button" variant="outline" className="justify-center gap-2 rounded-full text-xs" onClick={copyEmail}>
                   <Copy size={14} />
-                  Copiar email
+                  {tr("Copiar email","Copy email","Copiar correo")}
                 </Button>
                 <Button asChild variant="outline" className="justify-center gap-2 rounded-full text-xs">
-                  <a href={`tel:${phoneTel}`} aria-label={`Ligar para ${phoneDisplay}`}>
+                  <a href={`tel:${phoneTel}`} aria-label={tr("Ligar para ","Call ","Llamar a ")+phoneDisplay}>
                     <PhoneCall size={14} />
                     {phoneDisplay}
                   </a>
@@ -131,12 +137,12 @@ export function ContactSection() {
               </div>
               <Button type="button" variant="outline" className="justify-center gap-2 rounded-full text-xs" onClick={copyPhone}>
                 <Copy size={14} />
-                Copiar telefone
+                {tr("Copiar telefone","Copy number","Copiar teléfono")}
               </Button>
             </div>
 
             <div className="mt-6 border-t border-border pt-5">
-              <p className="eyebrow mb-3">Redes</p>
+              <p className="eyebrow mb-3">{tr("Redes","Social links","Redes")}</p>
               <div className="flex gap-3">
                 {[
                   { name: "GitHub", href: contactInfo.github, icon: Github },
@@ -159,7 +165,7 @@ export function ContactSection() {
           </div>
 
           <div className="card-surface p-6 sm:p-8">
-            <p className="eyebrow mb-5">Envie uma mensagem</p>
+            <p className="eyebrow mb-5">{tr("Envie uma mensagem","Send a message","Envía un mensaje")}</p>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -191,9 +197,9 @@ export function ContactSection() {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-sm font-medium text-foreground">Nome</FormLabel>
+                        <FormLabel className="text-sm font-medium text-foreground">{tr("Nome","Name","Nombre")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="Seu nome" autoComplete="name" {...field} />
+                          <Input placeholder={tr("Seu nome","Your name","Tu nombre")} autoComplete="name" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -206,7 +212,7 @@ export function ContactSection() {
                       <FormItem>
                         <FormLabel className="text-sm font-medium text-foreground">Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="voce@exemplo.com" autoComplete="email" {...field} />
+                          <Input placeholder={tr("voce@exemplo.com","you@example.com","tu@ejemplo.com")} autoComplete="email" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -219,9 +225,9 @@ export function ContactSection() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-medium text-foreground">Mensagem</FormLabel>
+                      <FormLabel className="text-sm font-medium text-foreground">{tr("Mensagem","Message","Mensaje")}</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Escreva sua mensagem..." rows={6} {...field} />
+                        <Textarea placeholder={tr("Escreva sua mensagem...","Write your message…","Escribe tu mensaje…")} rows={6} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -230,7 +236,7 @@ export function ContactSection() {
 
                 <button type="submit" className="btn-primary w-full" disabled={form.formState.isSubmitting}>
                   {form.formState.isSubmitting ? <Spinner /> : <Send size={16} />}
-                  {form.formState.isSubmitting ? "Enviando..." : "Enviar mensagem"}
+                  {form.formState.isSubmitting ? tr("Enviando...","Sending…","Enviando…") : tr("Enviar mensagem","Send message","Enviar mensaje")}
                 </button>
               </form>
             </Form>
