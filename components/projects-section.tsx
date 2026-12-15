@@ -48,7 +48,7 @@ type Project = {
   icon: LucideIcon
   highlights: string[]
   demoLabel?: string
-  links: { demo?: string; github?: string }
+  links: { demo?: string; github?: string; githubLabel?: string }
   images: string[]
 }
 
@@ -260,7 +260,7 @@ const projects: Project[] = [
       "Visão computacional: NDVI e mapa de calor por satélite",
       "Validação com dados reais do INPE (Pantanal 2024)",
     ],
-    links: { demo: "https://astromonitor-dfjfv9n7qxdqca9v4ecrdo.streamlit.app/" },
+    links: { demo: "https://astromonitor-dfjfv9n7qxdqca9v4ecrdo.streamlit.app/", github: "https://github.com/TenorioDevfullStack/AstroMonitor" },
     images: [
       "/imagens/astro-monitor/print-astro-monitor01.webp",
       "/imagens/astro-monitor/print-astro-monitor02.webp",
@@ -343,7 +343,7 @@ const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Docker", "Vercel"],
     icon: Building2,
     highlights: ["Dashboard e visão geral", "Modelagem e integração de dados (PostgreSQL/Prisma)", "Configurações e áreas administrativas"],
-    links: { demo: "https://obragest.online" },
+    links: { demo: "https://obragest.online", github: "https://github.com/TenorioDevfullStack/ObraGest", githubLabel: "GitHub · Site de apresentação" },
     images: [
       "/imagens/obragest/dashboard.png",
       "/imagens/obragest/projetos.png",
@@ -367,7 +367,7 @@ const projects: Project[] = [
       "Cadastro de materiais com SKU e localização",
       "Relatórios e exportação de dados em CSV",
     ],
-    links: { demo: "https://stock-manager-two-iota.vercel.app/" },
+    links: { demo: "https://stock-manager-two-iota.vercel.app/", github: "https://github.com/TenorioDevfullStack/StockManager" },
     images: [
       "/imagens/stock-manager/print-dashboard.webp",
       "/imagens/stock-manager/print-materiais.webp",
@@ -378,6 +378,19 @@ const projects: Project[] = [
     ],
   },
 ]
+
+function RepositoryLink({ project }: { project: Project }) {
+  const { github, githubLabel = "GitHub" } = project.links
+  if (!github) return null
+  return (
+    <a href={github} target="_blank" rel="noopener noreferrer"
+      aria-label={`${githubLabel} de ${project.title} (nova aba)`}
+      className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm font-semibold text-foreground hover:text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary">
+      <Github aria-hidden="true" size={16} />
+      {githubLabel}
+    </a>
+  )
+}
 
 function projectHash(title: string) {
   const slug = title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")
@@ -536,7 +549,10 @@ export function ProjectsSection() {
             <p className="mt-4 leading-relaxed text-muted-foreground">{projects[0].description}</p>
             <p className="mt-4 text-sm font-semibold">32 testes locais · 5 execuções documentadas</p>
             <div className="my-5 flex flex-wrap gap-2">{projects[0].tags.map(tag => <span key={tag} className="chip">{tag}</span>)}</div>
-            <a href={projectHash(projects[0].title)} aria-haspopup="dialog" className="btn-ghost">Explorar projeto <ArrowUpRight size={15} /></a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <a href={projectHash(projects[0].title)} aria-haspopup="dialog" className="btn-ghost">Explorar projeto <ArrowUpRight size={15} /></a>
+              <RepositoryLink project={projects[0]} />
+            </div>
           </div>
           <EmporioDemo />
         </article>
@@ -568,7 +584,7 @@ export function ProjectsSection() {
                 const featured = idx < 3
                 const recent = group.start === 3
                 return (
-                  <a key={project.title} href={projectHash(project.title)} aria-haspopup="dialog" className="card-surface card-hover group flex min-w-0 flex-col overflow-hidden text-left">
+                  <article key={project.title} className="card-surface card-hover group relative isolate flex min-w-0 flex-col overflow-hidden text-left">
                     {featured && project.images.length > 0 ? (
                       <div className={`relative aspect-[1.95] w-full overflow-hidden border-b border-border bg-muted`}>
                         <Image src={project.images[0]} alt={project.caption ?? `Prévia do projeto ${project.title}`} fill sizes="(min-width: 1024px) 550px, (min-width: 640px) 45vw, 95vw" className="featured-project-image object-cover object-top" />
@@ -583,9 +599,13 @@ export function ProjectsSection() {
                       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
                       {project.evidence && <p className="mt-3 text-xs font-semibold text-foreground">{project.evidence}</p>}
                       <div className="mt-auto flex flex-wrap gap-1.5 pt-5">{project.tags.slice(0, 3).map((tag) => <span key={tag} className="chip">{tag}</span>)}</div>
-                      <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">Explorar projeto <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                        <a href={projectHash(project.title)} aria-haspopup="dialog" aria-label={`Explorar projeto ${project.title}`}
+                          className="inline-flex min-h-11 after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary items-center gap-1 text-sm font-semibold text-primary">Explorar projeto <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+                        <RepositoryLink project={project} />
+                      </div>
                     </div>
-                  </a>
+                  </article>
                 )
               })}
             </div>
@@ -693,7 +713,7 @@ export function ProjectsSection() {
                     <Button variant="outline" asChild className="gap-2 rounded-full text-sm">
                       <a href={selected.links.github} target="_blank" rel="noopener noreferrer">
                         <Github size={15} />
-                        Ver código
+                        {selected.links.githubLabel ?? "Ver código no GitHub"}
                       </a>
                     </Button>
                   ) : null}
