@@ -1,0 +1,677 @@
+[
+  {
+    "name": "emporio-musica-ai",
+    "commits": [
+      {
+        "sha": "c4851d6c4c91ebf939d1ab34f71d0bbdd560805a",
+        "date": "2026-11-23T22:41:57Z",
+        "title": "Avalia recuperação BM25 e pgvector nas políticas da loja"
+      },
+      {
+        "sha": "9ee54ddba978d1249d46e433273c00d719d4fcb5",
+        "date": "2026-10-31T20:48:30Z",
+        "title": "docs: explicita estrategia de prompt e escolha do modelo"
+      },
+      {
+        "sha": "92546542f509bfb7de786abab2a0d554c9f3d179",
+        "date": "2026-10-31T20:30:00Z",
+        "title": "docs: adiciona README exemplos reais e testes automatizados"
+      },
+      {
+        "sha": "edfb0602f962baacb068897bedc2b48de0416666",
+        "date": "2026-10-31T20:14:53Z",
+        "title": ""
+      },
+      {
+        "sha": "f499b41f80eecc876e9de8ad7f2f0c1686b57db0",
+        "date": "2026-10-31T20:07:58Z",
+        "title": ""
+      },
+      {
+        "sha": "4c2d1c2e3118d3d84ebcef1177047fde15f9aa2e",
+        "date": "2026-10-31T19:59:11Z",
+        "title": ""
+      },
+      {
+        "sha": "02197964144b6bd281913d1e488b2a78110b6fdc",
+        "date": "2026-10-31T19:54:16Z",
+        "title": ""
+      },
+      {
+        "sha": "88c6a29f0166903d09b61fbb30cfcf3c1f9291da",
+        "date": "2026-10-31T19:47:45Z",
+        "title": ""
+      },
+      {
+        "sha": "8db3ea32ff285ff5a5f28d0e1bc562332b3df9e1",
+        "date": "2026-10-31T19:33:40Z",
+        "title": ""
+      },
+      {
+        "sha": "791381b7ca650fd4e7ea1c72acef9f940e22041f",
+        "date": "2026-10-31T19:17:10Z",
+        "title": ""
+      },
+      {
+        "sha": "43e6756ad23c8ba368c32156bde0d836af0f20e3",
+        "date": "2026-10-31T19:06:26Z",
+        "title": ""
+      },
+      {
+        "sha": "001258ccc56c196572f2c3269ef30c53085eefba",
+        "date": "2026-10-31T18:54:00Z",
+        "title": ""
+      },
+      {
+        "sha": "76c95e3cee905110369404e73b0c8123fd95eef9",
+        "date": "2026-10-31T18:36:01Z",
+        "title": ""
+      },
+      {
+        "sha": "1bae6b0120d5da36bb8b86dbd2e6a42f4f9325f2",
+        "date": "2026-10-31T18:27:01Z",
+        "title": ""
+      }
+    ]
+  },
+  {
+    "name": "Agente-SmartDev-AI",
+    "commits": [
+      {
+        "sha": "f053fca7be99020405307667506d2ca5d469fde3",
+        "date": "2026-09-29T18:16:54Z",
+        "title": "Registra deploy sem prospeccao"
+      },
+      {
+        "sha": "29a3b088d9d78d5feb3762d86be636dcc9a3bd22",
+        "date": "2026-09-29T17:53:25Z",
+        "title": "Remove prospeccao da aplicacao"
+      },
+      {
+        "sha": "67c398d52ff345a2a31bd6fea5b31a6ca0a95963",
+        "date": "2026-09-23T19:26:38Z",
+        "title": "Amplia conversao e indicadores operacionais"
+      },
+      {
+        "sha": "4001df3b0ca1813094b51f8d0f66f7d03869788f",
+        "date": "2026-09-23T18:57:14Z",
+        "title": ""
+      },
+      {
+        "sha": "30267bcfc2d30e13e09cded5c392fc7c88c80f18",
+        "date": "2026-09-23T16:40:04Z",
+        "title": ""
+      },
+      {
+        "sha": "fdb974dd15700ddb5b2f0c75a881edad944631e5",
+        "date": "2026-09-23T16:23:44Z",
+        "title": ""
+      },
+      {
+        "sha": "b9ff667e4d220c669452ebde0441e480108a66eb",
+        "date": "2026-09-23T16:14:46Z",
+        "title": ""
+      },
+      {
+        "sha": "fe60f142a3b49b28be0808ab63a9094e72bd1ad7",
+        "date": "2026-09-23T00:37:25Z",
+        "title": ""
+      },
+      {
+        "sha": "6935ccc5185d4bcd8f67704b172408ccb35f5bf9",
+        "date": "2026-09-22T23:36:37Z",
+        "title": ""
+      },
+      {
+        "sha": "c49b99c5940aab3d26d5cc2b8a24c4a247d42ee7",
+        "date": "2026-09-22T23:18:11Z",
+        "title": ""
+      },
+      {
+        "sha": "1ea82aa2567aa91643ed9e73aa13c6550bec7020",
+        "date": "2026-09-22T23:01:43Z",
+        "title": ""
+      },
+      {
+        "sha": "8643919193abf440ea99cd63df1999d0f2db0457",
+        "date": "2026-09-22T22:38:57Z",
+        "title": ""
+      },
+      {
+        "sha": "6df9e61dabec1b659579334bf6acb8d04a41e08e",
+        "date": "2026-09-22T22:21:43Z",
+        "title": ""
+      },
+      {
+        "sha": "9543e84353a85531c8cfed185c3d450e829e0014",
+        "date": "2026-09-22T22:08:59Z",
+        "title": ""
+      },
+      {
+        "sha": "20e6b7297c79546f939d6d60a894e72732e8703c",
+        "date": "2026-09-22T22:06:10Z",
+        "title": ""
+      },
+      {
+        "sha": "bd6363c70b4732377c70eadfc0f92154e48c7e03",
+        "date": "2026-09-22T21:47:26Z",
+        "title": ""
+      },
+      {
+        "sha": "bcc0a3105529975d42c53f47d0027caee003b0c1",
+        "date": "2026-09-22T21:46:39Z",
+        "title": ""
+      },
+      {
+        "sha": "285e045581b912aaa4a655ca207bf5212a3efe3d",
+        "date": "2026-09-22T19:41:03Z",
+        "title": ""
+      },
+      {
+        "sha": "2c1d2c36da93070ffda48fd76224c6f167dcfc3e",
+        "date": "2026-09-22T19:40:30Z",
+        "title": ""
+      },
+      {
+        "sha": "85c07cb3730381fd41fb64de9bdac559ab7af37c",
+        "date": "2026-09-22T19:31:06Z",
+        "title": ""
+      },
+      {
+        "sha": "58c3000a4634d296584f14381a2ff9448f561df9",
+        "date": "2026-09-22T18:23:34Z",
+        "title": ""
+      },
+      {
+        "sha": "ba4b10318e059326a6562a417247d2cb2636b5ff",
+        "date": "2026-09-22T18:22:58Z",
+        "title": ""
+      },
+      {
+        "sha": "c3bbd5397304031536c51d5f87ccd0bbe7f51e0f",
+        "date": "2026-09-22T17:40:19Z",
+        "title": ""
+      },
+      {
+        "sha": "99758ba61ddedc64296d407f5fe1d47433499e8d",
+        "date": "2026-09-22T17:39:32Z",
+        "title": ""
+      },
+      {
+        "sha": "4c3c8eb099fdd09be14d7fb1930eb00b0e56649a",
+        "date": "2026-09-22T17:05:49Z",
+        "title": ""
+      },
+      {
+        "sha": "0d2764be8156555dd9f607cd4e78e13f8dd15abe",
+        "date": "2026-09-22T00:35:49Z",
+        "title": ""
+      },
+      {
+        "sha": "6085c3e5a8812648a43efde3c412c6a1f7e9d0da",
+        "date": "2026-09-21T23:20:47Z",
+        "title": ""
+      },
+      {
+        "sha": "29de8ede517ba2845e14247a9a40177eb3dd4f7b",
+        "date": "2026-09-11T22:49:53Z",
+        "title": ""
+      },
+      {
+        "sha": "b68726684d753a8efb955eea5eef76c02087d113",
+        "date": "2026-09-11T22:44:52Z",
+        "title": ""
+      },
+      {
+        "sha": "f2a566fb775ac49db68f44d23a07042786609578",
+        "date": "2026-09-11T22:39:08Z",
+        "title": ""
+      }
+    ]
+  },
+  {
+    "name": "energy-intelligence-ai",
+    "commits": [
+      {
+        "sha": "f9b034ebf2fdb7657278ca67854fb8e68c6cd862",
+        "date": "2026-10-16T23:05:48Z",
+        "title": "fix: make demo startup validation cloud-safe"
+      },
+      {
+        "sha": "7688e887d49ef73b6d7de32d53a9e4ca59c083a8",
+        "date": "2026-10-16T22:55:13Z",
+        "title": "Added Dev Container Folder"
+      },
+      {
+        "sha": "0d82bb3a61b1d7f15eaa0a06195a5c3bb583f339",
+        "date": "2026-10-16T22:53:46Z",
+        "title": "fix: align demo dataset hash for cloud startup"
+      },
+      {
+        "sha": "0ca08740949a536d1c66588b83d24d4882095bfc",
+        "date": "2026-10-16T21:44:16Z",
+        "title": ""
+      },
+      {
+        "sha": "f333cae78c4a9aff02de57054f1e497372d0e970",
+        "date": "2026-10-09T22:20:09Z",
+        "title": ""
+      },
+      {
+        "sha": "4e0217fbff685c444362c1466a3b317e0bcb9cd8",
+        "date": "2026-10-09T22:17:42Z",
+        "title": ""
+      }
+    ]
+  },
+  {
+    "name": "fiap-fase6-visao-computacional",
+    "commits": [
+      {
+        "sha": "4ac5a5c93a14ae4aadac01343e7d258ceca8abfe",
+        "date": "2026-10-13T19:53:24Z",
+        "title": "docs: improve final model comparison in README"
+      },
+      {
+        "sha": "8f7a584e1bc5d671b2e676288248e7f7c165d0e3",
+        "date": "2026-10-13T19:45:42Z",
+        "title": "Adiciona link do vídeo demonstrativo ao README"
+      },
+      {
+        "sha": "b47552eb36914f791ad844985a82e036c66b0c62",
+        "date": "2026-10-06T23:52:54Z",
+        "title": "Atualiza link direto do notebook no README"
+      },
+      {
+        "sha": "f974c6f69a54863fc1bda9b11bb5d8e187a2a305",
+        "date": "2026-10-06T23:50:51Z",
+        "title": ""
+      },
+      {
+        "sha": "42666311f2e85952bce36e1d0d9732f177aab5c2",
+        "date": "2026-10-06T23:48:52Z",
+        "title": ""
+      },
+      {
+        "sha": "0e08e6b926611ac98277486a3bd036c56bd9f5e7",
+        "date": "2026-10-06T23:47:25Z",
+        "title": ""
+      }
+    ]
+  },
+  {
+    "name": "AstroMonitor",
+    "commits": [
+      {
+        "sha": "eccd30982a114da7354459bc33264fb77703241c",
+        "date": "2026-06-09T15:00:18Z",
+        "title": "docs: QUERO CONCORRER na capa e link do vídeo na entrega"
+      },
+      {
+        "sha": "8a8726dacbf98910ae82fe1286b515500d50a35d",
+        "date": "2026-05-30T15:40:33Z",
+        "title": "docs: README e PDF refletem o backend PostgreSQL/Supabase"
+      },
+      {
+        "sha": "807db349dc25611bf95c8da0fde8b26aef820c56",
+        "date": "2026-05-30T15:11:02Z",
+        "title": "feat(db): backend PostgreSQL (Supabase) como banco principal"
+      },
+      {
+        "sha": "d0dd431995f141d191e60df8ba409cccf28570b3",
+        "date": "2026-05-30T14:28:58Z",
+        "title": ""
+      },
+      {
+        "sha": "e36db441ce318b43b0753f69a741fb6114d3b285",
+        "date": "2026-05-30T04:12:54Z",
+        "title": ""
+      },
+      {
+        "sha": "c79b7753dc7dbdb38a1201a1c3f99a3ccfa23ff2",
+        "date": "2026-05-30T04:12:04Z",
+        "title": ""
+      },
+      {
+        "sha": "06b20f842aaa8fbc4a1830ed128c295521e83314",
+        "date": "2026-05-30T04:06:18Z",
+        "title": ""
+      },
+      {
+        "sha": "dce8f0446f5068522b937447c49c96f984e0b17d",
+        "date": "2026-05-30T04:02:46Z",
+        "title": ""
+      },
+      {
+        "sha": "8dfca875cc3eab194584bd705f43b068622fb92a",
+        "date": "2026-05-30T03:53:45Z",
+        "title": ""
+      },
+      {
+        "sha": "0984f86f3c7665fa8fb39a7964513b64dc2d4c27",
+        "date": "2026-05-30T03:43:54Z",
+        "title": ""
+      },
+      {
+        "sha": "d574cacb83c14ca41e217cc52c5de6167979d370",
+        "date": "2026-05-30T03:05:06Z",
+        "title": ""
+      },
+      {
+        "sha": "53274c2e8a1310b66913f402e9988255f910086c",
+        "date": "2026-05-30T02:57:39Z",
+        "title": ""
+      },
+      {
+        "sha": "cb4f0cc4cb799c9495bd9b2d77a7cc24241fe2cb",
+        "date": "2026-05-30T02:45:12Z",
+        "title": ""
+      },
+      {
+        "sha": "d741566f6a417c8fbb8206d3b4cba09fcb77db49",
+        "date": "2026-05-30T02:33:58Z",
+        "title": ""
+      },
+      {
+        "sha": "f91a3e2b17ed3e37c9a346af30fc3138da64b89b",
+        "date": "2026-05-30T02:27:04Z",
+        "title": ""
+      },
+      {
+        "sha": "9e873f0e85dc58038b2495ef07af4dc419019c5c",
+        "date": "2026-05-30T01:59:36Z",
+        "title": ""
+      },
+      {
+        "sha": "ea47b4510ff2d13eb64d21b1e6adb1dc38bc426e",
+        "date": "2026-05-30T01:59:36Z",
+        "title": ""
+      },
+      {
+        "sha": "ba122b1287ae4f61da1f7a1af4f3359410bb6d2d",
+        "date": "2026-05-30T00:58:06Z",
+        "title": ""
+      },
+      {
+        "sha": "67d4a43621f05f8a381c9230df4d97cdadaa8753",
+        "date": "2026-05-30T00:50:20Z",
+        "title": ""
+      },
+      {
+        "sha": "f96ecd30e554c96234d5110e260462719228a1b6",
+        "date": "2026-05-30T00:31:25Z",
+        "title": ""
+      }
+    ]
+  },
+  {
+    "name": "vitrine-ecommerce",
+    "commits": [
+      {
+        "sha": "20fde39affdcfa238ad35501aed7277364912acc",
+        "date": "2026-06-10T09:50:57Z",
+        "title": "Adiciona screenshots do catalogo e da pagina de produto ao README"
+      },
+      {
+        "sha": "f0727b222090a27b97fb06fd5f507098d4d57bbe",
+        "date": "2026-06-10T09:46:43Z",
+        "title": "Projeto Vitrine: e-commerce full-stack com foco em MongoDB avancado"
+      }
+    ]
+  },
+  {
+    "name": "ObraGest",
+    "commits": [
+      {
+        "sha": "7ba4806ae77105b93f129bfdf4d7bb2dbb2658dc",
+        "date": "2026-10-14T20:57:12Z",
+        "title": "Aprimora landing page com nova identidade visual do ObraGest"
+      },
+      {
+        "sha": "7b1073807ac0f7c3a6a88b3b4571489bf1e1b0b5",
+        "date": "2026-05-03T14:49:57Z",
+        "title": "Include media assets in Vercel deploy"
+      },
+      {
+        "sha": "ebb0d6164396921be356d2a8dc0046367545ea1a",
+        "date": "2026-05-01T19:10:01Z",
+        "title": "Adiciona video resumo do ObraGest"
+      },
+      {
+        "sha": "adecf1daebcbdabc0a078335abd0a83f267af391",
+        "date": "2026-05-01T11:29:41Z",
+        "title": ""
+      },
+      {
+        "sha": "c96b990a8ebecf9a6c8d20f6f75c9f949bb9c1af",
+        "date": "2026-05-01T00:16:08Z",
+        "title": ""
+      },
+      {
+        "sha": "a37c4fc1258988cb726a7aa52bf820dfa9637127",
+        "date": "2026-05-01T00:14:20Z",
+        "title": ""
+      },
+      {
+        "sha": "4f2f2e14c0dfc7b9d76ea874a8f02e077152b9c8",
+        "date": "2025-12-08T23:02:25Z",
+        "title": ""
+      },
+      {
+        "sha": "6353615c402c35caa145cb8c16d124bdbeef30ee",
+        "date": "2025-12-08T23:02:25Z",
+        "title": ""
+      },
+      {
+        "sha": "3827dd7e3f99908abc72c58c6b38ae8b8a8c8ee3",
+        "date": "2025-11-23T21:56:29Z",
+        "title": ""
+      },
+      {
+        "sha": "6abc7613d199da195fc31e7af08d5355d7252b13",
+        "date": "2025-11-23T21:55:58Z",
+        "title": ""
+      },
+      {
+        "sha": "637ffa9279b8c7deb95e84379d04d1285408ee8a",
+        "date": "2025-11-23T21:49:07Z",
+        "title": ""
+      },
+      {
+        "sha": "5ee3086212a25c9ec4e319896f3b0c3e0ab3c20a",
+        "date": "2025-11-23T21:38:43Z",
+        "title": ""
+      },
+      {
+        "sha": "e7a04e56227374615c766b789e11d74b418cbdd2",
+        "date": "2025-11-21T01:42:57Z",
+        "title": ""
+      },
+      {
+        "sha": "5110f6910e9295fd015a382c8b6b1ce3d943b368",
+        "date": "2025-11-18T23:24:42Z",
+        "title": ""
+      },
+      {
+        "sha": "706cd5dcb67710c8b5ccfac5b9a5b4cca9e025cd",
+        "date": "2025-11-18T23:13:04Z",
+        "title": ""
+      },
+      {
+        "sha": "ad50038f1f13129a61c075a68ea51fb19436f647",
+        "date": "2025-11-18T22:53:50Z",
+        "title": ""
+      },
+      {
+        "sha": "f7792b0b73b902fed84cd22a5bef8afc2af38c5f",
+        "date": "2025-11-18T22:31:20Z",
+        "title": ""
+      },
+      {
+        "sha": "148e1622ee0e1225b42219dfb36e8e0875e02f18",
+        "date": "2025-11-18T22:21:28Z",
+        "title": ""
+      },
+      {
+        "sha": "556eb95792540657d66d02a042fbaa05646ad9e0",
+        "date": "2025-11-18T22:06:58Z",
+        "title": ""
+      }
+    ]
+  },
+  {
+    "name": "StockManager",
+    "commits": [
+      {
+        "sha": "09609df11c0c2d94655d541f88ff54c0d4c1991f",
+        "date": "2026-10-26T23:27:17Z",
+        "title": "Merge pull request #5 from TenorioDevfullStack/feat/custos-balanco-materiais"
+      },
+      {
+        "sha": "f209ec289868d97cddb82a4159ea560a124628c5",
+        "date": "2026-10-26T23:23:37Z",
+        "title": "feat: add inventory costing and period management reports"
+      },
+      {
+        "sha": "f5008112415445cb5018f0ad21a02875cf247ed4",
+        "date": "2026-06-14T15:25:58Z",
+        "title": "Merge pull request #4 from TenorioDevfullStack/feat/multi-tenancy-organizacao"
+      },
+      {
+        "sha": "339e9fdf120d8b15f3083a7ad9c16ac73e15624c",
+        "date": "2026-06-14T15:23:27Z",
+        "title": ""
+      },
+      {
+        "sha": "8eccbf73a21f4c9c93b303c0a1b216ec116500c0",
+        "date": "2026-06-14T15:11:38Z",
+        "title": ""
+      },
+      {
+        "sha": "6b1f83bfb95621709ab69824d39e1a6633e04c83",
+        "date": "2026-06-14T15:10:32Z",
+        "title": ""
+      },
+      {
+        "sha": "b6c20bda28c665795d3f003f26249178c2b6fed3",
+        "date": "2026-06-14T15:05:02Z",
+        "title": ""
+      },
+      {
+        "sha": "fbfa9c40c72f379e667c361490321ff5c3460e33",
+        "date": "2026-06-14T14:55:43Z",
+        "title": ""
+      },
+      {
+        "sha": "6524055c80c41042c53d74d5659e03ef3cd87864",
+        "date": "2026-06-14T14:54:15Z",
+        "title": ""
+      },
+      {
+        "sha": "f88d3dceec1f0bba77209ca25a41c60dcb50ccc0",
+        "date": "2026-06-14T14:28:27Z",
+        "title": ""
+      },
+      {
+        "sha": "cc8ee0b23411aeb98a69ae37572e61c96a74b70c",
+        "date": "2026-06-14T14:26:36Z",
+        "title": ""
+      },
+      {
+        "sha": "0391977e651528e1b262432e4324a5419bfb7a61",
+        "date": "2026-06-13T00:35:01Z",
+        "title": ""
+      },
+      {
+        "sha": "58061c3b5ec6ef4eeb8a43b88af723c595a18b85",
+        "date": "2026-05-28T20:15:55Z",
+        "title": ""
+      },
+      {
+        "sha": "7f87f6212b41e7a1cab47a41373195619a92bafe",
+        "date": "2026-05-27T22:20:03Z",
+        "title": ""
+      },
+      {
+        "sha": "d239d5114a6c83b5a1faf7d794ea8eb3ff41b47d",
+        "date": "2026-05-23T23:58:01Z",
+        "title": ""
+      },
+      {
+        "sha": "b204d162facab5cca1a83805a14d2851c6eb0c25",
+        "date": "2026-05-23T23:36:17Z",
+        "title": ""
+      },
+      {
+        "sha": "bea582a02a3b362750f7b706110857754b6f5db5",
+        "date": "2026-05-22T00:03:27Z",
+        "title": ""
+      },
+      {
+        "sha": "638f14bbd9f29369d8d23829b9b1d6dfd9387a6a",
+        "date": "2026-05-21T23:44:10Z",
+        "title": ""
+      },
+      {
+        "sha": "34ce0ca52faac404a0e9c75be62de18ead05545b",
+        "date": "2026-05-21T19:06:13Z",
+        "title": ""
+      },
+      {
+        "sha": "e571cdd3083e3302a66f4e56651c52be7e73dffb",
+        "date": "2026-05-21T18:52:23Z",
+        "title": ""
+      },
+      {
+        "sha": "a749d737f87b40988bbd9776c2893ce5ec0eca3d",
+        "date": "2026-05-21T18:41:46Z",
+        "title": ""
+      },
+      {
+        "sha": "628b2a261635ede32b16665acd6b4a23e0e26260",
+        "date": "2026-05-21T18:31:02Z",
+        "title": ""
+      },
+      {
+        "sha": "d401f8f047e285197d93a74b9815c55ab1aeef2b",
+        "date": "2026-05-21T18:10:35Z",
+        "title": ""
+      },
+      {
+        "sha": "f1336acd1db12a995f62ac5c476765a0c8ea0210",
+        "date": "2026-05-21T17:58:52Z",
+        "title": ""
+      },
+      {
+        "sha": "a09d4c057871f767237bc54409379e31af6dbec2",
+        "date": "2026-05-21T17:07:18Z",
+        "title": ""
+      },
+      {
+        "sha": "6b8da583a24f22b445ccae2cbc4e03d74eec92aa",
+        "date": "2026-05-21T17:03:20Z",
+        "title": ""
+      },
+      {
+        "sha": "fed8c058cd361bb67598084d7d7f0ba10c6f6169",
+        "date": "2026-05-05T22:53:12Z",
+        "title": ""
+      },
+      {
+        "sha": "9b52d0f26b470b4b3bbf45998bd72a91c7ab8241",
+        "date": "2026-05-05T14:29:13Z",
+        "title": ""
+      },
+      {
+        "sha": "2a14d324a92cc52f67ddd286d3500db8c0e7752d",
+        "date": "2026-05-04T01:20:02Z",
+        "title": ""
+      },
+      {
+        "sha": "c0b1bc7ec34f3996a770ec88a0f3577cf16fcf7c",
+        "date": "2026-05-04T01:16:47Z",
+        "title": ""
+      }
+    ]
+  }
+]
