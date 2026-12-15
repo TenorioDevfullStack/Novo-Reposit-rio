@@ -6,7 +6,8 @@ import {ArrowUpRight,Github,Moon,Sun} from "lucide-react"
 import {Languages} from "./languages"
 import {projects,topics,projectHash} from "@/lib/portfolio-projects"
 import {summaries} from "@/lib/local-projects"
-import {contactInfo,cvPaths} from "@/lib/nav"
+import {cvPaths} from "@/lib/nav"
+import {ContactSection} from "./contact-section"
 import {AiLab} from "./ai-lab"
 import {GithubActivity} from "./github-activity"
 
@@ -105,7 +106,7 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
         </section>
       </div>
       {!area&&<><AiLab/><GithubActivity/></>}
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-32 pt-12 sm:px-7 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-4 pt-12 sm:px-7 lg:grid-cols-2">
         <section id="about" className="card-surface scroll-mt-24 space-y-4 p-6">
           <h2 className="text-2xl font-semibold">{t("Profile & education","Perfil y formación")}</h2>
           <p>{t("Based in São Paulo. I study Artificial Intelligence at FIAP and completed training in electronics at Etec Zona Sul and full-stack development at OneBitCode.","Vivo en São Paulo. Estudio Inteligencia Artificial en FIAP y completé mi formación en electrónica en Etec Zona Sul y desarrollo Full Stack en OneBitCode.")}</p>
@@ -115,11 +116,10 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
         <section id="cv" className="card-surface scroll-mt-24 space-y-5 p-6">
           <h2 className="text-2xl font-semibold">{t("Résumés in Portuguese","Currículos en portugués")}</h2>
           <div className="flex flex-wrap gap-2">{area!=="dados"&&<a className="btn-primary" href={cvPaths.pdf}>{roleNames.ia} · PDF</a>}{area!=="ia"&&<a className="btn-ghost" href={cvPaths.dataPdf}>{roleNames.dados} · PDF</a>}</div>
-          <h2 id="contact" className="scroll-mt-24 text-2xl font-semibold">{t("Get in touch","Contacto")}</h2>
-          <a className="block break-all text-primary" href={"mailto:"+contactInfo.email}>{contactInfo.email}</a>
-          <div className="flex flex-wrap gap-4"><a href={contactInfo.linkedin}>LinkedIn ↗</a><a href={contactInfo.github}>GitHub ↗</a><a href={"tel:"+contactInfo.phoneTel}>+55 {contactInfo.phoneDisplay}</a></div>
+          <a href="#contact" className="inline-block font-medium text-primary">{t("Contact me","Contactar")} ↓</a>
         </section>
       </div>
+      <ContactSection/>
     </main>
   </div>
 }
