@@ -3,7 +3,7 @@
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import {
   ArrowUpRight,
-  ChevronDown,
+
   ChevronLeft,
   ChevronRight,
   Github,
@@ -123,7 +123,12 @@ const recentProjects: Project[] = [
   },
 ]
 
-const otherStart = 3 + recentProjects.length
+const topics: Record<string, string[]> = {
+  "Agentes e IA generativa": ["Empório da Música AI", "SmartDev AI", "ImobAI"],
+  "Dados e ML": ["Ouvido de Máquina", "Energy Intelligence AI", "SmartPrice AI", "Visão Computacional — YOLO + CNN", "AstroMonitor", "SafeHarvest AI"],
+  "Automação e IoT": ["FarmTech Solutions — Fase 7", "Radar Shopee", "SmartDev AI"],
+  "Web e simulação": ["Onde Descartar SP", "Bancada de Comandos", "Brotália", "Vitrine", "ObraGest", "StockManager"],
+}
 
 const projects: Project[] = [
   {
@@ -399,7 +404,13 @@ function projectHash(title: string) {
 
 export function ProjectsSection() {
   const { ref, isVisible } = useScrollAnimation()
-  const [showOtherProjects, setShowOtherProjects] = useState(false)
+  const [filter, setFilter] = useState("Destaques")
+  const visibleProjects = projects.filter((project, index) => {
+    if (filter === "Destaques") return index < 3
+    if (filter === "Todos") return true
+    if (filter === "Com GitHub") return Boolean(project.links.github)
+    return topics[filter].includes(project.title)
+  })
   const [open, setOpen] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -416,7 +427,10 @@ export function ProjectsSection() {
       const index = projects.findIndex(project => projectHash(project.title) === window.location.hash)
       setSelectedIndex(index < 0 ? null : index)
       setOpen(index >= 0)
-      if (index >= otherStart) setShowOtherProjects(true)
+      if (window.location.hash === "#demo-emporio") {
+        setFilter("Destaques")
+        requestAnimationFrame(() => document.getElementById("demo-emporio")?.scrollIntoView({block: "center"}))
+      }
       setLightboxOpen(false)
       setLightboxIndex(0)
     }
@@ -536,13 +550,24 @@ export function ProjectsSection() {
           label="Projetos"
           title={
             <>
-              Projetos em <span className="gradient-text">destaque</span>
+              Explore meus <span className="gradient-text">projetos</span>
             </>
           }
-          subtitle="Uma seleção de análises, modelos e aplicações. Explore o problema, a abordagem e os limites de cada projeto."
+          subtitle="Selecione uma área para conhecer as aplicações, os testes e os resultados."
         />
 
-        <article className="card-surface grid items-center gap-5 p-5 sm:p-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+        <div>
+          <div role="group" aria-label="Filtrar projetos" className="flex flex-wrap gap-2">
+            {["Destaques", ...Object.keys(topics), "Com GitHub", "Todos"].map(name => (
+              <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}
+                className="min-h-11 rounded-full border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+                {name}
+              </button>
+            ))}
+          </div>
+          <p role="status" className="mt-4 text-sm text-muted-foreground">{visibleProjects.length} de {projects.length} projetos</p>
+        </div>
+        {visibleProjects.includes(projects[0]) && <article className="card-surface grid items-center gap-5 p-5 sm:p-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
           <div>
             <p className="eyebrow">{projects[0].category}</p>
             <h3 className="mt-3 text-3xl font-semibold tracking-tight">{projects[0].title}</h3>
@@ -555,34 +580,14 @@ export function ProjectsSection() {
             </div>
           </div>
           <EmporioDemo />
-        </article>
+        </article>}
 
-        {[{ start: 1, items: projects.slice(1, 3) }, { start: 3, items: recentProjects }, { start: otherStart, items: projects.slice(otherStart) }].map((group) => (
-          <div key={group.start} className="space-y-5">
-            {group.start === 3 && <h3 className="border-t border-border pt-7 text-2xl font-semibold tracking-tight">Projetos recentes</h3>}
-            {group.start === otherStart && (
-              <>
-                <div className="space-y-3 border-t border-border pt-5 md:hidden">
-                  <button type="button" aria-expanded={showOtherProjects} aria-controls="outros-projetos"
-                    onClick={() => setShowOtherProjects(value => !value)} className="btn-ghost w-full justify-between">
-                    {showOtherProjects ? "Recolher outros projetos" : `Ver outros ${group.items.length} projetos`}
-                    <ChevronDown aria-hidden="true" size={16} className={showOtherProjects ? "rotate-180" : ""} />
-                  </button>
-                  <div className="flex flex-wrap gap-x-5">
-                    <a href={cvPaths.pdf} download className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Baixar currículo</a>
-                    <a href="#contact" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Entrar em contato</a>
-                  </div>
-                </div>
-                <h3 className="hidden pt-6 text-lg font-semibold tracking-tight md:block">Outros projetos e estudos</h3>
-              </>
-            )}
-            <div id={group.start === otherStart ? "outros-projetos" : undefined}
-              className={group.start !== otherStart ? "grid gap-5 sm:grid-cols-2" : `${showOtherProjects ? "grid" : "hidden md:grid"} gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
-              {group.items.map((project, localIndex) => {
-                const idx = group.start + localIndex
+        <div className="grid gap-5 sm:grid-cols-2">
+          {visibleProjects.slice().filter(project => project !== projects[0]).map(project => {
+                const idx = projects.indexOf(project)
                 const Icon = project.icon
                 const featured = idx < 3
-                const recent = group.start === 3
+                const recent = !featured
                 return (
                   <article key={project.title} className="card-surface card-hover group relative isolate flex min-w-0 flex-col overflow-hidden text-left">
                     {featured && project.images.length > 0 ? (
@@ -602,15 +607,14 @@ export function ProjectsSection() {
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                         <a href={projectHash(project.title)} aria-haspopup="dialog" aria-label={`Explorar projeto ${project.title}`}
                           className="inline-flex min-h-11 after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary items-center gap-1 text-sm font-semibold text-primary">Explorar projeto <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+                        {project.links.demo && <a className="relative z-10 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline" href={project.links.demo} target="_blank" rel="noopener noreferrer">{project.demoLabel ?? "Abrir aplicação"} <ArrowUpRight size={15}/></a>}
                         <RepositoryLink project={project} />
                       </div>
                     </div>
                   </article>
                 )
-              })}
-            </div>
-          </div>
-        ))}
+          })}
+        </div>
       </div>
 
       <Dialog
