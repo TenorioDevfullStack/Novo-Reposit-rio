@@ -4,6 +4,7 @@ import { AmbientBackground } from "@/components/ambient-background"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { AiLab } from "@/components/ai-lab"
+import { GithubActivity } from "@/components/github-activity"
 import { Hero } from "@/components/hero"
 import { AboutSection } from "@/components/about-section"
 import { ExperienceSection } from "@/components/experience-section"
@@ -25,6 +26,7 @@ export default function Home() {
           <Hero />
           <ProjectsSection />
           <AiLab />
+          <GithubActivity />
           <AboutSection />
           <ExperienceSection />
           <TechSection />
