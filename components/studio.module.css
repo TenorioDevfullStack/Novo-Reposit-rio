@@ -1,0 +1,53 @@
+.scene{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:100svh;padding:clamp(22px,5vh,64px) 7vw;background:#050c18;color:#fff5e5;overflow:clip;gap:40px}
+:global(body):has(.scene[data-cover="on"]) :global(header.fixed),:global(body):has(.scene[data-cover="on"]) :global(.fixed.bottom-10){visibility:hidden;pointer-events:none}
+.art,.scene:before{position:absolute;inset:-10px;z-index:-2}
+.art{transform:translate(var(--dx,0),var(--dy,0));transition:transform .9s ease-out}
+.art img{object-position:65% 54%}
+.scene:before{content:"";z-index:-1;background:linear-gradient(90deg,#030811bf,transparent 76%),linear-gradient(#0309156b,transparent 24%,transparent 70%,#020711df)}
+.top,.foot,.row,.actions,.scene button,.scene a{display:flex;align-items:center;gap:10px}
+.top,.foot,.row{justify-content:space-between}
+.top span,.row span{font:11px/1.5 monospace;text-transform:uppercase;letter-spacing:.21em;color:#ffd19b}
+.scene button,.scene a{cursor:pointer;min-height:44px;font:500 14px/1.4 system-ui;text-decoration:none;transition:background .3s,color .3s}
+.scene :focus-visible{outline:3px solid #ffbc77;outline-offset:4px}
+.scene button,.actions a{padding:12px 21px;border:1px solid #ffecd059;border-radius:40px;background:#0b101ab8;color:#ffefd6;backdrop-filter:blur(10px)}
+.copy{padding-block:15px;animation:reveal 1.25s ease-out both}
+.copy h1{margin:0;font:400 clamp(84px,min(10.2vw,17svh),180px)/.88 Georgia,"Times New Roman",serif;letter-spacing:-.066em;color:#fff6e8}
+.copy em{font-weight:400;color:#ffdaa7}
+.copy em span{color:#ff9149}
+.copy p{font:400 clamp(17px,1.48vw,24px)/1.55 system-ui;margin:32px 0;color:#eee6db;max-width:29em;text-wrap:balance}
+.copy strong{font-weight:600;color:#fff}
+.actions a{background:#ffda9e;color:#1c1309;border-color:transparent;font-weight:650}
+.actions a:hover{background:#fff2d7}
+.scene button:hover{background:#423324}
+.foot a{color:#f0dfce;font-size:13px}
+.foot a:hover,.panel a:hover{color:white;text-decoration:underline}
+.scene .pause{position:fixed;bottom:18px;left:18px;z-index:51}
+.panel{margin:auto;width:min(92vw,620px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:#0d1724;color:#ece7de;border:1px solid #efce9638;border-radius:20px}
+.panel::backdrop{background:#020712bb;backdrop-filter:blur(9px)}
+.panel article{padding:0 clamp(20px,4vw,38px) 26px}
+.row{position:sticky;top:0;background:#0d1724;padding:15px 0}
+.row button{padding:0;width:44px;justify-content:center}
+.panel h2{font:italic 400 clamp(32px,5vw,48px)/1.1 Georgia,serif;letter-spacing:-.045em;color:#ffddb2}
+.panel h3{margin-top:22px;font-weight:600}
+.panel p,.panel ul{font:15px/1.6 system-ui;color:#c7cfda;margin:9px 0 14px}
+.panel ul{list-style:disc;padding-left:20px}
+.panel details{border-top:1px solid #ffffff24}
+.panel summary{cursor:pointer;padding:14px 0}
+.panel a{color:#ffce91;margin-top:12px}
+@keyframes reveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(max-width:760px),(orientation:portrait){
+.scene{padding:20px 6vw;gap:24px}
+.art img{object-position:87% 50%}
+.scene:before{background:linear-gradient(#030915aa,transparent 20%,#02091636 36%,#030916ed 78%,#040914)}
+.copy{margin-top:auto;padding:0}
+.copy h1{font-size:clamp(65px,min(19vw,12svh),118px);text-shadow:0 3px 30px #02050c}
+.copy p{font-size:17px;max-width:330px;margin:20px 0}
+.actions{flex-wrap:wrap;gap:8px}
+.actions a,.actions button,.top button{padding:10px 14px;font-size:13px}
+.top span{font-size:10px;letter-spacing:.13em}
+.foot a{font-size:12px}
+}
+@media(max-width:365px){.actions a,.actions button{padding:9px;font-size:12px;gap:4px}.foot a{font-size:11px}}
+@media(max-height:550px) and (orientation:landscape){
+.scene{padding:8px 5vw;gap:6px}.copy{padding:0;margin:0}.copy h1{font-size:clamp(46px,14svh,78px)}.copy p{margin:10px 0;font-size:15px;max-width:none}.art img{object-position:60% 60%}.scene:before{background:linear-gradient(90deg,#030915f0,transparent)}}
+@media(prefers-reduced-motion:reduce){.copy{animation:none}.art{transform:none}}

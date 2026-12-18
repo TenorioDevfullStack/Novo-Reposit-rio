@@ -8,7 +8,7 @@ export function Hero() {
   const go = (id: string) => scrollToSection(id, { offset: 80 })
 
   return (
-    <section id="home" className="portfolio-hero relative scroll-mt-20 px-4 pb-14 pt-28 sm:px-6 lg:px-8 lg:pb-20 lg:pt-36 isolate overflow-hidden" onPointerMove={event => {
+    <section id="portfolio" className="portfolio-hero relative scroll-mt-20 px-4 pb-14 pt-28 sm:px-6 lg:px-8 lg:pb-20 lg:pt-36 isolate overflow-hidden" onPointerMove={event => {
       if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
       const rect = event.currentTarget.getBoundingClientRect()
       event.currentTarget.style.setProperty("--spot", `${event.clientX - rect.left}px ${event.clientY - rect.top}px`)
@@ -17,9 +17,9 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
         <div className="min-w-0 space-y-7">
           <p className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-emerald-600 ring-4 ring-emerald-500/15" />Aberto a oportunidades em tecnologia</p>
-          <h1 className="text-balance text-[2.65rem] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground sm:text-6xl lg:text-[3.65rem]">
+          <h2 className="text-balance text-[2.65rem] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground sm:text-6xl lg:text-[3.65rem]">
             Crio produtos digitais com <span className="text-primary">código, dados e IA.</span>
-          </h1>
+          </h2>
           <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             Sou Leandro Tenório, graduando em Inteligência Artificial na FIAP. Desenvolvo aplicações web, automações e ferramentas interativas, de um mapa de descarte em São Paulo a um simulador de comandos elétricos.
           </p>
