@@ -32,7 +32,7 @@ export function BlogPage({lang,slug}:{lang:Locale;slug:string[]}){
       <Languages/>
     </header>
     <div className={post?"mx-auto max-w-2xl":"w-full"}>
-      <a className="my-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline" href={post?list:home+"#portfolio"}><ArrowLeft size={16}/>{post?heading:t("Portfólio","Portfolio","Portafolio")}</a>
+      {post&&<a className="my-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline" href={post?list:home+"#portfolio"}><ArrowLeft size={16}/>{post?heading:t("Portfólio","Portfolio","Portafolio")}</a>}
       {post?<article>
         <p className="eyebrow">{post.project} · {post.tag}</p>
         <h1 className="my-5 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{post.title}</h1>

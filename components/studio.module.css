@@ -127,3 +127,6 @@
 }
 @media(max-height:550px){.scene .detail{margin-top:0;padding-top:10px}.pager{position:absolute;right:18%;bottom:6%}.scene .detail{width:68%}.scene:not([data-room=home],[data-room=portfolio]):before{background:linear-gradient(90deg,#050c18 30%,#050c18eb 60%,#050c1833)}}
 @media(prefers-reduced-motion:reduce){.window{animation:none}.window div{transform:none}}
+
+@media(max-width:960px){.scene:is([data-room=blog],[data-room=recruit]) .detail{margin-bottom:66px}}
+.scene[data-room=portfolio] .back:after{content:"";position:absolute;width:1px;height:1px;background:url(/cenas.png);opacity:0}
