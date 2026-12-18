@@ -1,7 +1,8 @@
 "use client"
+import {Atmosphere} from "./atmosphere"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
-import { ArrowDownRight, ArrowUpRight, Volume2, VolumeX, X } from "lucide-react"
+import { Pause, Play, ArrowDownRight, ArrowUpRight, Volume2, VolumeX, X } from "lucide-react"
 import styles from "./studio.module.css"
 
 const grade = [
@@ -15,6 +16,9 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  const standalone=room==="blog"||room==="recruit"
  const order=["projects","about","ai-lab","experience","tech","github","cv","contact"]
  const idx=order.indexOf(room)
+ const [paused,setPaused]=useState(false)
+ const fx=<Atmosphere room={room} paused={paused}/>
+ const motion=paused?t("Animar cenário","Play animation","Animar escena"):t("Pausar cenário","Pause animation","Pausar escena")
  const cover=room==="home", menu=room==="portfolio"
  const study=["portfolio","about","experience","cv","contact"].includes(room)
  const focus=useRef<HTMLDivElement>(null)
@@ -61,16 +65,16 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
    const timer=window.setInterval(()=>phrase(ac),4900)
    return ()=>{clearInterval(timer);out.disconnect();wet.disconnect()}
  },[playing])
- return <main lang={lang} data-room={room} data-art={cover?"cover":study?"study":"lab"} ref={scene} className={styles.scene+" dark"} data-cover={cover?"on":"off"} onPointerMove={e=>{
- if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return
+ return <main data-still={paused?"yes":"no"} lang={lang} data-room={room} data-art={cover?"cover":study?"study":"lab"} ref={scene} className={styles.scene+" dark"} data-cover={cover?"on":"off"} onPointerMove={e=>{
+ if(paused||e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return
  const r=e.currentTarget.getBoundingClientRect()
  e.currentTarget.style.setProperty("--dx",((e.clientX/r.width-.5)*-14)+"px")
  e.currentTarget.style.setProperty("--dy",(((e.clientY-r.top)/r.height-.5)*-10)+"px")
  }}>
- {cover?<div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/></div>:!menu?<div key={"view"+room} className={styles.window} aria-hidden="true"><div/></div>:<div key={"art"+room} className={styles.back}><Image alt="" src="/ambientes.png" fill sizes="200vw" /></div>}
+ {cover?<div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/>{fx}</div>:!menu?<div key={"view"+room} className={styles.window} aria-hidden="true"><div>{fx}</div></div>:<div key={"art"+room} className={styles.back}><Image alt="" src="/ambientes.png" fill sizes="200vw" />{fx}</div>}
  <div className={styles.top}>{cover?<span>São Paulo · Brasil</span>:<a href={standalone?base+"/#portfolio":menu?"#home":"#portfolio"}>← {menu?t("Início","Home","Inicio"):t("Menu","Menu","Menú")}</a>}
  {!cover&&<span>{menu?t("Portfólio","Portfolio","Portafolio"):label}</span>}
- <button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button></div>
+ <div className={styles.controls}><button type="button" className={styles.motion} aria-label={motion} title={motion} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={16}/>:<Pause size={16}/>}</button><button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button></div></div>
  <div key={room} ref={focus} tabIndex={-1} className={cover?styles.copy:menu?styles.menu:styles.detail}>
  {cover?<>
  <h1>Leandro<br/><em>Tenório<span>.</span></em></h1>

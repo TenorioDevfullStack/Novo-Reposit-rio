@@ -130,3 +130,16 @@
 
 @media(max-width:960px){.scene:is([data-room=blog],[data-room=recruit]) .detail{margin-bottom:66px}}
 .scene[data-room=portfolio] .back:after{content:"";position:absolute;width:1px;height:1px;background:url(/cenas.png);opacity:0}
+
+.controls{display:flex;align-items:center;gap:8px}
+.scene .top .controls .motion{padding:0;width:44px;justify-content:center}
+.back canvas{transition:transform 1s;transform:translateY(var(--dy,0))}
+@media(max-width:540px){.scene[data-cover=off] .top span{display:none}.scene .top span{font-size:9px;letter-spacing:.04em}.controls{gap:5px}}
+@media(prefers-reduced-motion:no-preference){
+.scene[data-still=no] :is(.window,.back,.art){animation:arrival .86s cubic-bezier(.18,.66,.28,1) both}
+.scene[data-still=no] .detail{animation:readIn .64s ease-out both}
+@keyframes arrival{from{opacity:.18;filter:blur(6px);translate:6px 0}to{opacity:1;filter:none;translate:0 0}}
+@keyframes readIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){.motion{display:none!important}.back canvas,.back img{transform:none}}
+.scene[data-still=yes] :is(.art,.back,.window,.copy,.menu,.detail){animation:none}
