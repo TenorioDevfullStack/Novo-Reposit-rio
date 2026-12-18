@@ -8,20 +8,21 @@ const grade = [
 ["Fundamentos e desafios de IA","Sensores e sistemas computacionais","Ciência e modelagem de dados","Aprendizado de máquina e otimização","Segurança cibernética aplicada à IA","Serviços cognitivos na nuvem","Redes neurais profundas e algoritmos genéticos","Lógica e algoritmos em Python","Estatística com R e Python","Sociedade e sustentabilidade"],
 ["IA generativa e redes avançadas","Interfaces web e aplicativos móveis","Visão computacional","Robótica, IoT e IA embarcada","IA e computação quântica","Clusters, arquiteturas neuromórficas e supercomputação","Linguagem natural, chatbots e agentes virtuais","Automação robótica de processos","Governança de IA e análise de negócios"]
 ]
-export function Studio(){
+import { Languages } from "@/components/languages"
+export function Studio({room,label,children}:{room:string,label:string,children:React.ReactNode}){
+ const cover=room==="home", menu=room==="portfolio"
+ const study=["portfolio","about","experience","cv","contact"].includes(room)
+ const focus=useRef<HTMLDivElement>(null)
+ useEffect(()=>{panel.current?.close();focus.current?.focus({preventScroll:true})},[room])
  const scene=useRef<HTMLElement>(null)
  const panel=useRef<HTMLDialogElement>(null)
  const audio=useRef<AudioContext|null>(null)
  const [playing,setPlaying]=useState(false)
  const [failed,setFailed]=useState(false)
- const [inside,setInside]=useState(true)
  useEffect(()=>{
-   const el=scene.current!
-   const observer=new IntersectionObserver(([entry])=>setInside(entry.intersectionRatio>.36),{threshold:[0,.36]})
-   observer.observe(el)
    const vis=()=>{if(document.hidden){audio.current?.suspend().catch(()=>{});setPlaying(false)}}
    document.addEventListener("visibilitychange",vis)
-   return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",vis);void audio.current?.close();audio.current=null}
+   return ()=>{document.removeEventListener("visibilitychange",vis);void audio.current?.close();audio.current=null}
  },[])
  async function toggle(){
    try{
@@ -55,23 +56,27 @@ export function Studio(){
    const timer=window.setInterval(()=>phrase(ac),4900)
    return ()=>{clearInterval(timer);out.disconnect();wet.disconnect()}
  },[playing])
- return <section id="home" ref={scene} className={styles.scene} data-cover={inside?"on":"off"} onPointerMove={e=>{
+ return <main data-room={room} data-art={cover?"cover":study?"study":"lab"} ref={scene} className={styles.scene+" dark"} data-cover={cover?"on":"off"} onPointerMove={e=>{
  if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return
  const r=e.currentTarget.getBoundingClientRect()
  e.currentTarget.style.setProperty("--dx",((e.clientX/r.width-.5)*-14)+"px")
  e.currentTarget.style.setProperty("--dy",(((e.clientY-r.top)/r.height-.5)*-10)+"px")
  }}>
- <div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/></div>
- <div className={styles.top}><span>São Paulo · Brasil</span>
+ {cover?<div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/></div>:<div key={"art"+room} className={styles.back}><Image alt="" src="/ambientes.png" fill sizes="200vw" /></div>}
+ <div className={styles.top}>{cover?<span>São Paulo · Brasil</span>:<a href={menu?"#home":"#portfolio"}>← {menu?"Início":"Menu"}</a>}
+ {!cover&&<span>{menu?"Portfólio":label}</span>}
  <button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?"Tentar áudio":playing?"Pausar som":"Ativar som"}</button></div>
- <div className={styles.copy}>
+ <div key={room} ref={focus} tabIndex={-1} className={cover?styles.copy:menu?styles.menu:styles.detail}>
+ {cover?<>
  <h1>Leandro<br/><em>Tenório<span>.</span></em></h1>
- <p>Graduando em <strong>Inteligência Artificial</strong> na <strong>FIAP</strong></p>
- <div className={styles.actions}><a href="#projects">Ver projetos <ArrowDownRight size={18}/></a>
+ <p>Graduando em <strong>Inteligência Artificial</strong> na <strong>FIAP</strong>, com foco em machine learning e processamento de linguagem natural (NLP).</p>
+ <div className={styles.actions}><a href="#portfolio">Entrar no portfólio <ArrowDownRight size={18}/></a>
  <button onClick={()=>panel.current?.showModal()}>Minha formação <ArrowUpRight size={17}/></button></div>
+ </>:menu?<><h1>Leandro <em>Tenório.</em></h1>
+ <p>Desenvolvo aplicações web, automações e ferramentas de IA. Aqui você pode testar minhas ideias e conhecer minha trajetória.</p>
+ <nav aria-label="Seções do portfólio">{children}</nav></>:children}
  </div>
- <div className={styles.foot}><a href="#portfolio">Explorar portfólio ↓</a><a href="/recrutador/ia">Para recrutadores ↗</a></div>
- {!inside&&playing&&<button className={styles.pause} onClick={toggle}><Volume2 size={16}/> Pausar som</button>}
+ {(cover||menu)&&<div className={styles.foot}><Languages/>{menu&&<a href="/blog">Blog ↗</a>}<a href="/recrutador/ia">Para recrutadores ↗</a></div>}
  <dialog className={styles.panel} ref={panel} aria-labelledby="fiap-titulo" onClick={e=>{if(e.target===panel.current)panel.current.close()}}>
  <article><div className={styles.row}><span>FIAP · Em andamento</span><button aria-label="Fechar formação" onClick={()=>panel.current?.close()}><X size={19}/></button></div>
  <h2 id="fiap-titulo">Inteligência Artificial</h2>
@@ -86,5 +91,5 @@ export function Studio(){
  <details><summary>Certificações previstas</summary><p>A FIAP prevê qualificações em Python para sistemas inteligentes, modelagem de dados para IA, desenvolvimento de sistemas embarcados e IA avançada e generativa. A emissão depende do desempenho acadêmico e ocorre ao fim do ano letivo.</p></details>
  <a href="https://www.fiap.com.br/graduacao/tecnologo/inteligencia-artificial/" target="_blank" rel="noopener noreferrer">Consultar o curso na FIAP ↗</a>
  </article></dialog>
- </section>
+ </main>
 }

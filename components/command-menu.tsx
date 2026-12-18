@@ -67,6 +67,7 @@ export function useCommandMenu() {
 }
 
 function scrollToHash(hash: string) {
+  if(document.querySelector("main[data-room]")) { location.hash=hash;return }
   if (hash === "#home") {
     window.scrollTo({ top: 0, behavior: "smooth" })
     return
