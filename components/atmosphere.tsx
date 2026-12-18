@@ -53,22 +53,22 @@ function paint(c:CanvasRenderingContext2D, room:string,t:number){
  }else if(room==="portfolio"){
   rain(300,0,455,423);glow(212,374,65,.26+.1*sin(t*1.1))
  }else if(["about","experience"].includes(room)){
-  rain(337,0,286,280)
-  c.save();c.translate(296,411);c.scale(1,.185)
+  rain(300,0,164,195)
+  c.save();c.translate(288,337);c.scale(1,.21)
   for(let i=0;i<16;i++){
-   c.beginPath();c.arc(0,0,60+i*7,t*3.49+i*.04,t*3.49+.61+i*.04)
+   c.beginPath();c.arc(0,0,42+i*4,t*3.49+i*.04,t*3.49+.61+i*.04)
    c.strokeStyle="rgba(255,217,160,.27)";c.lineWidth=2.5;c.stroke()
   }
-  c.restore();glow(477,92,70,.15+.06*sin(t))
+  c.restore();glow(525,165,70,.15+.06*sin(t))
  }else if(["tech","ai-lab"].includes(room)){
-  const x=395+(t*62)%96
-  glow(x,277+18*sin((x-395)*.26),10,.7,"69,223,255")
-  glow(214,505,50,.3+.23*sin(t*2.4));glow(211,124,82,.18+.07*sin(t))
+  const x=399+(t*62)%79
+  glow(x,240+17*sin((x-397)*.22),10,.7,"69,223,255")
+  glow(245,475,50,.3+.23*sin(t*2.4));glow(274,132,82,.18+.07*sin(t))
  }else if(["projects","github"].includes(room)){
-  rain(10,0,600,119);wave(72,260,384,53,"255,203,103")
+  rain(160,0,405,189);steam(203,458,.77);wave(81,287,414,48,"255,203,103")
   glow(265,265,92,.12+.07*sin(t*1.4))
  }else{
-  rain(160,0,450,246);steam(579,364,.66);glow(134,323,84,.25+.1*sin(t))
+  rain(250,0,374,246);steam(548,334,.66);glow(145,237,84,.25+.1*sin(t))
  }
 }
 
