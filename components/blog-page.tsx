@@ -1,3 +1,4 @@
+import {Studio} from "./studio"
 import {notFound} from "next/navigation"
 import {ArrowLeft,ArrowUpRight,AudioLines,ScanSearch} from "lucide-react"
 import {Languages} from "@/components/languages"
@@ -25,13 +26,13 @@ export function BlogPage({lang,slug}:{lang:Locale;slug:string[]}){
   const list=root+"/blog"
   const next=posts.find(p=>p!==post)!
   const heading=t("Blog técnico","Technical blog","Blog técnico")
-  return <main lang={lang} className="mx-auto min-h-screen max-w-5xl px-5 pb-36 pt-6 sm:px-9">
+  return <Studio lang={lang} room="blog" label={heading}><div lang={lang} className="mx-auto min-h-screen max-w-5xl px-5 pb-36 pt-6 sm:px-9">
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
-      <a href={home} className="inline-flex items-center gap-2 font-semibold"><span className="rounded-xl bg-primary p-2 text-primary-foreground">LT</span>Leandro Tenório</a>
+      <a href={home} className="inline-flex items-center gap-2 font-semibold">Leandro Tenório</a>
       <Languages/>
     </header>
     <div className={post?"mx-auto max-w-2xl":"w-full"}>
-      <a className="my-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline" href={post?list:home}><ArrowLeft size={16}/>{post?heading:t("Portfólio","Portfolio","Portafolio")}</a>
+      <a className="my-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline" href={post?list:home+"#portfolio"}><ArrowLeft size={16}/>{post?heading:t("Portfólio","Portfolio","Portafolio")}</a>
       {post?<article>
         <p className="eyebrow">{post.project} · {post.tag}</p>
         <h1 className="my-5 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{post.title}</h1>
@@ -63,5 +64,5 @@ export function BlogPage({lang,slug}:{lang:Locale;slug:string[]}){
         </div>
       </>}
     </div>
-  </main>
+  </div></Studio>
 }

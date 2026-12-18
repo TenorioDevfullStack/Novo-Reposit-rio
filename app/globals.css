@@ -354,3 +354,34 @@
 @media (prefers-reduced-motion: reduce) {
   .card-hover:hover, .group:hover .featured-project-image, .btn-primary:hover, .btn-ghost:hover { transform: none; }
 }
+
+/* Shared palette also reaches overlays mounted outside the main scene. */
+body:has(main[data-room]),main[data-room],body:has(main[data-room]) [role=dialog]{
+ color-scheme:dark;--background:#050c18;--foreground:#fff5e4;--card:#0c1624;--card-foreground:#fff1df;--popover:#0b1522;--popover-foreground:#fff1df;--primary:#ffd39b;--primary-foreground:#211508;--muted:#15202e;--muted-foreground:#d3d3d5;--secondary:#1a2431;--secondary-foreground:#ffe8ce;--accent:#493223;--accent-foreground:#ffe1b6;--border:#ffe0bc38;--ring:#ffbd78;--input:#ffe0bc55;--rgb-indigo:245 173 99;color:var(--foreground)
+}
+body:has(main[data-room]){background:#050c18}
+.reading{line-height:1.65;overflow-wrap:anywhere}
+.reading>section,.reading>div:not(.card-surface){padding:0;margin:0 auto 2rem}
+.reading>section+section{padding-top:1.5rem}
+.reading h1,.reading h3,.reading .font-display,body:has(main[data-room]) [role=dialog] :is(h1,h2,h3),body:has(main[data-room]) .fixed .font-display{font-family:Georgia,serif;font-weight:400;line-height:1.14;letter-spacing:-.03em;color:#ffdfb5}
+.reading h1{font-size:clamp(37px,4vw,70px)}
+.reading h3{font-size:clamp(24px,2vw,36px)}
+.reading .eyebrow{font:11px/1.5 monospace;letter-spacing:.16em;color:#ffca92}
+.reading .card-surface{background:none;border:0;border-radius:0;box-shadow:none;border-top:1px solid #ffdaa642;padding:1.5rem 0;transform:none}
+.reading a.card-surface:hover,.reading article.card-surface:hover{border-color:#ffcf93}
+.reading .chip,body:has(main[data-room]) [role=dialog] .chip{background:#ffda9e0d;color:#ffdcaf;border:1px solid #ffd49836;border-radius:2rem}
+.reading :is(.btn-primary,.btn-accent,.btn-ghost),body:has(main[data-room]) [role=dialog] :is(.btn-primary,.btn-ghost){border-radius:50px;box-shadow:none;min-height:44px}
+.reading .btn-primary:hover,.reading .btn-accent{background:#fff1d4;color:#271807}
+.reading .gradient-text{background:none;color:#ffce91;-webkit-text-fill-color:#ffce91}
+.reading #projects [role=group] button{background:none;border-radius:0;border:0;border-bottom:1px solid #ffce9140;color:#ded6cd;font-weight:400;padding:7px 6px}
+.reading #projects [role=group] button:is(:hover,[aria-pressed=true]){border-color:#ffcf93;color:#ffcf93}
+.reading #projects .card-surface>div:last-child:not(:first-child){padding-inline:0}
+.reading :is(#projects,#contact,#about,#github,#ai-lab,#cv) .grid:is([class*="lg:grid-cols-"],[class*="md:grid-cols-3"]){grid-template-columns:minmax(0,1fr)}
+.reading input,.reading textarea,.reading select{color:#ffefd9;background:#0a1421;border-color:#ffdcac44}
+.reading .card-surface :is(input,textarea)::placeholder{color:#bcb9b7}
+body:has(main[data-room]) [role=dialog]:not(dialog){background:linear-gradient(140deg,#132131,#070e18 65%);border-color:#f1cb943d;color:#fff4e4}
+body:has(main[data-room]) .fixed.bottom-10{bottom:max(14px,env(safe-area-inset-bottom));right:16px}
+body:has(main[data-room]) .fixed.bottom-10 button[aria-label*="Kórtex"]{height:46px;width:46px;background:#101a26;border:1px solid #ffcf9177;color:#ffd39b;box-shadow:0 5px 30px #0004}
+body:has(main[data-room]) .fixed.bottom-10 .animate-ping,body:has(main[data-room]) .fixed.bottom-10 .card-surface.animate-fade-in{display:none}
+body:has(main[data-room]) .fixed.bottom-10 .font-display{font-size:20px}
+@media(max-width:600px){.reading .card-surface{padding:1rem 0}.reading .space-y-8>*{margin-bottom:1.25rem}.reading p{line-height:1.6}.reading h3{font-size:25px}}

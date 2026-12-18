@@ -1,3 +1,4 @@
+import {Studio} from "@/components/studio"
 import { Languages } from "@/components/languages"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -54,7 +55,7 @@ export async function generateMetadata(props:Props){
 
 export default async function Recruiter(props:Props){
   const role=await selected(props)
-  return <main className="mx-auto max-w-6xl px-4 pb-32 pt-7 sm:px-8">
+  return <Studio room="recruit" label="Recrutadores"><div className="mx-auto max-w-6xl px-4 pb-32 pt-7 sm:px-8">
     <header className="flex flex-wrap items-center justify-between gap-4">
       <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary"><ArrowLeft size={17}/>Portfólio completo</Link>
       <div className="eyebrow"><BriefcaseBusiness size={15}/>Modo Recrutador</div>
@@ -82,7 +83,7 @@ export default async function Recruiter(props:Props){
       </div>
     </section>
     <h2 className="mb-5 mt-10 text-2xl font-semibold tracking-tight">Projetos para {role.name}</h2>
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       {role.picks.map(([title,summary])=>{
         const p=projects.find(item=>item.title===title)
         if(!p)throw new Error("Projeto ausente "+title)
@@ -100,5 +101,5 @@ export default async function Recruiter(props:Props){
         </article>
       })}
     </div>
-  </main>
+  </div></Studio>
 }

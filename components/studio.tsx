@@ -9,7 +9,12 @@ const grade = [
 ["IA generativa e redes avançadas","Interfaces web e aplicativos móveis","Visão computacional","Robótica, IoT e IA embarcada","IA e computação quântica","Clusters, arquiteturas neuromórficas e supercomputação","Linguagem natural, chatbots e agentes virtuais","Automação robótica de processos","Governança de IA e análise de negócios"]
 ]
 import { Languages } from "@/components/languages"
-export function Studio({room,label,children}:{room:string,label:string,children:React.ReactNode}){
+export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",room:string,label:string,children:React.ReactNode}){
+ const t=(pt:string,en:string,es:string)=>lang==="pt"?pt:lang==="en"?en:es
+ const base=lang==="pt"?"":"/"+lang
+ const standalone=room==="blog"||room==="recruit"
+ const order=["projects","about","ai-lab","experience","tech","github","cv","contact"]
+ const idx=order.indexOf(room)
  const cover=room==="home", menu=room==="portfolio"
  const study=["portfolio","about","experience","cv","contact"].includes(room)
  const focus=useRef<HTMLDivElement>(null)
@@ -56,34 +61,35 @@ export function Studio({room,label,children}:{room:string,label:string,children:
    const timer=window.setInterval(()=>phrase(ac),4900)
    return ()=>{clearInterval(timer);out.disconnect();wet.disconnect()}
  },[playing])
- return <main data-room={room} data-art={cover?"cover":study?"study":"lab"} ref={scene} className={styles.scene+" dark"} data-cover={cover?"on":"off"} onPointerMove={e=>{
+ return <main lang={lang} data-room={room} data-art={cover?"cover":study?"study":"lab"} ref={scene} className={styles.scene+" dark"} data-cover={cover?"on":"off"} onPointerMove={e=>{
  if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return
  const r=e.currentTarget.getBoundingClientRect()
  e.currentTarget.style.setProperty("--dx",((e.clientX/r.width-.5)*-14)+"px")
  e.currentTarget.style.setProperty("--dy",(((e.clientY-r.top)/r.height-.5)*-10)+"px")
  }}>
- {cover?<div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/></div>:<div key={"art"+room} className={styles.back}><Image alt="" src="/ambientes.png" fill sizes="200vw" /></div>}
- <div className={styles.top}>{cover?<span>São Paulo · Brasil</span>:<a href={menu?"#home":"#portfolio"}>← {menu?"Início":"Menu"}</a>}
- {!cover&&<span>{menu?"Portfólio":label}</span>}
- <button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?"Tentar áudio":playing?"Pausar som":"Ativar som"}</button></div>
+ {cover?<div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/></div>:!menu?<div key={"view"+room} className={styles.window} aria-hidden="true"><div/></div>:<div key={"art"+room} className={styles.back}><Image alt="" src="/ambientes.png" fill sizes="200vw" /></div>}
+ <div className={styles.top}>{cover?<span>São Paulo · Brasil</span>:<a href={standalone?base+"/#portfolio":menu?"#home":"#portfolio"}>← {menu?t("Início","Home","Inicio"):t("Menu","Menu","Menú")}</a>}
+ {!cover&&<span>{menu?t("Portfólio","Portfolio","Portafolio"):label}</span>}
+ <button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button></div>
  <div key={room} ref={focus} tabIndex={-1} className={cover?styles.copy:menu?styles.menu:styles.detail}>
  {cover?<>
  <h1>Leandro<br/><em>Tenório<span>.</span></em></h1>
- <p>Sou graduando em <strong>Inteligência Artificial</strong> na <strong>FIAP</strong>. Meu foco é aplicar machine learning, IA generativa e processamento de linguagem natural (NLP) em projetos práticos.</p>
- <div className={styles.actions}><a href="#portfolio">Entrar no portfólio <ArrowDownRight size={18}/></a>
- <button onClick={()=>panel.current?.showModal()}>Minha formação <ArrowUpRight size={17}/></button></div>
+ <p>{t("Graduando em","Studying","Estudiante de")} <strong>{t("Inteligência Artificial","Artificial Intelligence","Inteligencia Artificial")}</strong> {t("na","at","en")} <strong>FIAP</strong>. {t("O curso combina machine learning, IA generativa e processamento de linguagem natural para desenvolver sistemas inteligentes.","The program combines machine learning, generative AI and natural language processing to build intelligent systems.","La carrera combina aprendizaje automático, IA generativa y procesamiento del lenguaje natural para crear sistemas inteligentes.")}</p>
+ <div className={styles.actions}><a href="#portfolio">{t("Entrar no portfólio","Enter portfolio","Entrar al portafolio")} <ArrowDownRight size={18}/></a>
+ {lang==="pt"?<button onClick={()=>panel.current?.showModal()}>Minha formação <ArrowUpRight size={17}/></button>:<button onClick={()=>location.hash="about"}>{t("Formação","Education","Formación")} ↗</button>}</div>
  </>:menu?<><h1>Leandro <em>Tenório.</em></h1>
- <p>Desenvolvo aplicações web, automações e ferramentas de IA. Aqui você pode testar minhas ideias e conhecer minha trajetória.</p>
- <nav aria-label="Seções do portfólio">{children}</nav></>:children}
+ <p>{t("Desenvolvo aplicações web, automações e ferramentas de IA. Aqui você pode testar minhas ideias e conhecer minha trajetória.","I build web apps, automations and AI tools. Explore my work and try my experiments.","Desarrollo aplicaciones web, automatizaciones y herramientas de IA. Explora mis proyectos y prueba mis experimentos.")}</p>
+ <nav aria-label={t("Seções do portfólio","Portfolio sections","Secciones del portafolio")}>{children}</nav></>:<div className="reading">{children}</div>}
  </div>
- {(cover||menu)&&<div className={styles.foot}><Languages/>{menu&&<a href="/blog">Blog ↗</a>}<a href="/recrutador/ia">Para recrutadores ↗</a></div>}
+ {idx>=0&&<nav className={styles.pager} aria-label={t("Navegação","Navigation","Navegación")}><a href={"#"+order[(idx+7)%8]} aria-label={t("Seção anterior","Previous section","Sección anterior")}>←</a><span>0{idx+1} / 08</span><a href={"#"+order[(idx+1)%8]} aria-label={t("Próxima seção","Next section","Siguiente sección")}>→</a></nav>}
+ {(cover||menu)&&<div className={styles.foot}><Languages/>{menu&&<a href={base+"/blog"}>Blog ↗</a>}<a href={base+"/recrutador/ia"}>{t("Para recrutadores","For recruiters","Para reclutadores")} ↗</a></div>}
  <dialog className={styles.panel} ref={panel} aria-labelledby="fiap-titulo" onClick={e=>{if(e.target===panel.current)panel.current.close()}}>
  <article><div className={styles.row}><span>FIAP · Em andamento</span><button aria-label="Fechar formação" onClick={()=>panel.current?.close()}><X size={19}/></button></div>
  <h2 id="fiap-titulo">Inteligência Artificial</h2>
  <p>Curso Superior de Tecnologia · 2 anos · 2.000 horas-aula</p>
  <p>Minha previsão de conclusão é dezembro de 2027.</p>
  <h3>O que estudo</h3>
- <p>Estudo como treinar modelos em Python, identificar padrões em dados e usar redes neurais para interpretar imagens. Na área de linguagem natural, meu interesse é criar assistentes que entendam perguntas e gerem respostas.</p>
+ <p>O curso ensina a criar sistemas que aprendem com dados. Entre as aplicações estão assistentes que interpretam perguntas em linguagem natural e modelos que reconhecem padrões em imagens.</p>
  <p>A graduação também aborda deep learning, modelos de linguagem (LLMs), automação de processos, coleta de dados com sensores (IoT) e publicação de aplicações na nuvem. Segurança e ética fazem parte dessa formação.</p>
  <h3>Grade de referência</h3>
  <p>A FIAP divulga a matriz de 2027–2028. As disciplinas da minha turma podem variar.</p>
