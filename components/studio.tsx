@@ -69,7 +69,7 @@ export function Studio({room,label,children}:{room:string,label:string,children:
  <div key={room} ref={focus} tabIndex={-1} className={cover?styles.copy:menu?styles.menu:styles.detail}>
  {cover?<>
  <h1>Leandro<br/><em>Tenório<span>.</span></em></h1>
- <p>Graduando em <strong>Inteligência Artificial</strong> na <strong>FIAP</strong>, com foco em machine learning e processamento de linguagem natural (NLP).</p>
+ <p>Sou graduando em <strong>Inteligência Artificial</strong> na <strong>FIAP</strong>. Meu foco é aplicar machine learning, IA generativa e processamento de linguagem natural (NLP) em projetos práticos.</p>
  <div className={styles.actions}><a href="#portfolio">Entrar no portfólio <ArrowDownRight size={18}/></a>
  <button onClick={()=>panel.current?.showModal()}>Minha formação <ArrowUpRight size={17}/></button></div>
  </>:menu?<><h1>Leandro <em>Tenório.</em></h1>
@@ -83,7 +83,8 @@ export function Studio({room,label,children}:{room:string,label:string,children:
  <p>Curso Superior de Tecnologia · 2 anos · 2.000 horas-aula</p>
  <p>Minha previsão de conclusão é dezembro de 2027.</p>
  <h3>O que estudo</h3>
- <p>Como treinar modelos com dados, interpretar imagens e trabalhar com linguagem natural. A graduação também aborda IA generativa, sistemas embarcados e o uso responsável dessas tecnologias.</p>
+ <p>Estudo como treinar modelos em Python, identificar padrões em dados e usar redes neurais para interpretar imagens. Na área de linguagem natural, meu interesse é criar assistentes que entendam perguntas e gerem respostas.</p>
+ <p>A graduação também aborda deep learning, modelos de linguagem (LLMs), automação de processos, coleta de dados com sensores (IoT) e publicação de aplicações na nuvem. Segurança e ética fazem parte dessa formação.</p>
  <h3>Grade de referência</h3>
  <p>A FIAP divulga a matriz de 2027–2028. As disciplinas da minha turma podem variar.</p>
  {grade.map((lista,i)=><details key={i}><summary>{i+1}º ano · {lista.length} disciplinas</summary><ul>{lista.map(t=><li key={t}>{t}</li>)}</ul></details>)}
