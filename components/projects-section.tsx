@@ -21,6 +21,26 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { EmporioDemo } from "@/components/emporio-demo"
 import { SectionHead } from "@/components/section-head"
 
+const journeys:Record<string,[string,string,string,string]>={
+ "Empório da Música AI":["Como responder sobre preços e políticas da loja sem inventar uma oferta?","Pergunta do cliente","Consulta ao catálogo ou ao manual","Resposta com preço ou política"],
+ "SmartDev AI":["Como encaminhar um atendimento do WhatsApp para uma pessoa sem perder o histórico?","Mensagem no WhatsApp","Agente em Node.js","Conversa no painel da equipe"],
+ "Ouvido de Máquina":["O que o ruído de uma bomba pode revelar sobre seu funcionamento?","Gravação da bomba","Análise do espectrograma","Comparação dos alertas"],
+ "Energy Intelligence AI":["Como distinguir um pico esperado de um consumo fora do padrão?","Curvas de carga sintéticas","Previsão e análise de desvios","Comparação com a carga observada"],
+ "SmartPrice AI":["Quanto vale um apartamento quando usamos os preços das transações registradas?","Dados públicos de ITBI","Comparação de regressões","Estimativa de preço"],
+ "FarmTech Solutions — Fase 7":["Como avisar o produtor quando uma leitura de campo exige atenção?","ESP32 simulado no Wokwi","Serviço em uma instância EC2","Alerta por e-mail via SNS"],
+ "Visão Computacional — YOLO + CNN":["Como três modelos distinguem um alicate de uma garrafa?","Imagens rotuladas","Treino e inferência","Comparação dos modelos"],
+ "AstroMonitor":["Que regiões merecem atenção diante do risco de queimadas?","Satélite e sensores","Modelo de risco regional","Mapa interativo"],
+ "SafeHarvest AI":["Como antecipar o risco de atolamento ou tombamento de máquinas agrícolas?","Condições da operação","Gradient Boosting","Pontuação de risco"],
+ "Vitrine":["Como manter o estoque e o pedido consistentes se uma compra falhar?","Carrinho em React","Transação no MongoDB","Pedido confirmado ou reversão"],
+ "ImobAI":["Como transformar fotos de um imóvel em um primeiro texto para divulgação?","Fotos e dados do imóvel","Análise com Gemini","Legenda para redes sociais"],
+ "ObraGest":["Como acompanhar várias obras sem espalhar as informações entre planilhas?","Registros de cada obra","Organização em PostgreSQL","Painel de acompanhamento"],
+ "StockManager":["Como descobrir quem retirou um material e o que ainda há no estoque?","Entradas e retiradas","Histórico da equipe","Alertas e relatórios"],
+ "Brotália":["Como fazer o tempo e o clima influenciarem as decisões de quem joga?","Escolhas do jogador","Ciclo diário da fazenda","Colheita e progresso salvo"],
+ "Radar Shopee":["Como selecionar ofertas sem repetir envios no canal?","API de afiliados","Seleção e histórico em SQLite","Publicação no Telegram"],
+ "Bancada de Comandos":["Como praticar a investigação de falhas sem um painel físico?","Montagem no trilho virtual","Conexões e medições","Diagnóstico do circuito"],
+ "Onde Descartar SP":["Onde entregar um material sem correr o risco de perder a viagem?","Material e endereço","Comparação dos Ecopontos","Rota para o destino"]
+}
+
 function RepositoryLink({ project }: { project: Project }) {
   const { github, githubLabel = "GitHub" } = project.links
   if (!github) return null
@@ -43,6 +63,7 @@ export function ProjectsSection() {
     if (filter === "Com GitHub") return Boolean(project.links.github)
     return topics[filter].includes(project.title)
   })
+  const [chapter,setChapter]=useState(0)
   const [open, setOpen] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -50,6 +71,13 @@ export function ProjectsSection() {
   const [mounted, setMounted] = useState(false)
 
   const selected = selectedIndex != null ? projects[selectedIndex] : null
+  const collection=selected&&visibleProjects.includes(selected)&&visibleProjects.length>1?visibleProjects:projects
+  const position=selected?collection.indexOf(selected):0
+  const story=selected?journeys[selected.title]:null
+  function browse(delta:number){
+    const target=collection[(position+delta+collection.length)%collection.length]
+    window.location.replace(projectHash(target.title))
+  }
   const lightboxImages = useMemo(() => selected?.images ?? [], [selected])
 
   useEffect(() => setMounted(true), [])
@@ -57,6 +85,7 @@ export function ProjectsSection() {
   useEffect(() => {
     function syncProject() {
       const index = projects.findIndex(project => projectHash(project.title) === window.location.hash)
+      setChapter(0)
       setSelectedIndex(index < 0 ? null : index)
       setOpen(index >= 0)
       if (window.location.hash === "#demo-emporio") {
@@ -262,11 +291,43 @@ export function ProjectsSection() {
           }
         }}
       >
-        <DialogContent className="w-[95vw] max-h-[90svh] overflow-y-auto overflow-x-hidden rounded-2xl bg-card p-0 sm:max-w-3xl">
-          {selected ? (
-            <div className={selected.images.length ? "grid lg:grid-cols-2" : ""}>
-              {selected.images.length > 0 && (
-                <div className="bg-muted/50 p-5 lg:p-6">
+        <DialogContent className="flex w-[95vw] max-w-[95vw] flex-col gap-0 overflow-hidden rounded-3xl p-0 sm:max-w-4xl [&>button]:rounded-full [&>button]:bg-black/60 [&>button]:p-2" style={{height:"min(90dvh,780px)"}}>
+        {selected&&<>
+          <div key={selected.title} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+            <DialogHeader className="relative isolate gap-3 overflow-hidden px-5 pt-9 pb-6 text-left sm:px-10 sm:pt-12" style={{background:"linear-gradient(90deg,#050c18fa,#050c18a8 70%,#050c1844),linear-gradient(transparent,#101b29),url(/estudio-sp.png) center 65%/cover"}}>
+              <p className="pr-10 font-mono text-[10px] uppercase tracking-[.17em] text-primary">{selected.category}</p>
+              <DialogTitle style={{font:"italic 400 clamp(32px,5vw,58px)/1.05 Georgia,serif",letterSpacing:"-.045em",color:"#ffdaa7"}}>{selected.title}</DialogTitle>
+              <DialogDescription className="max-w-xl text-base leading-relaxed text-foreground">{story?.[0]??selected.description}</DialogDescription>
+              <div className="mt-1 flex flex-wrap gap-2">
+              {selected===projects[0]&&<a href="#demo-emporio" className="btn-primary">Testar atendimento ↗</a>}
+              {selected.links.demo ? (
+                    <Button asChild className="gap-2 rounded-full text-sm">
+                      <a href={selected.links.demo} target="_blank" rel="noopener noreferrer">
+                        <LinkIcon size={15} />
+                        {selected.demoLabel ?? "Abrir demo"}
+                      </a>
+                    </Button>
+                  ) : null}
+                  {selected.links.github ? (
+                    <Button variant="outline" asChild className="gap-2 rounded-full text-sm">
+                      <a href={selected.links.github} target="_blank" rel="noopener noreferrer">
+                        <Github size={15} />
+                        {selected.links.githubLabel ?? "Ver código no GitHub"}
+                      </a>
+                    </Button>
+                  ) : null}
+                
+              </div>
+            </DialogHeader>
+            <div className="sticky top-0 z-20 flex gap-4 border-y border-border bg-[#0c1624]/95 px-5 backdrop-blur sm:gap-8 sm:px-10">
+              {["Solução","Tecnologias","Resultados"].map((label,i)=><button type="button" key={label} aria-pressed={chapter===i} onClick={e=>{setChapter(i);e.currentTarget.parentElement?.parentElement?.scrollTo({top:0})}} className="min-h-12 border-b-2 border-transparent text-xs font-medium text-muted-foreground aria-pressed:border-primary aria-pressed:text-primary sm:text-sm">{label}</button>)}
+            </div>
+            <div key={chapter} className="animate-fade-in space-y-5 px-5 py-6 leading-relaxed sm:px-10">
+              {chapter===0&&<>
+                <p>{selected.longDescription}</p>
+                {selected.contribution&&<div><p className="mb-2 text-sm font-semibold text-primary">Minha contribuição</p>{selected.contribution}</div>}
+                {selected.images.length > 0 && (
+                <div className="min-w-0 pt-4">
                     <Carousel opts={{ loop: true }} className="w-full">
                       <CarouselContent>
                         {selected.images.map((src, i) => (
@@ -283,7 +344,7 @@ export function ProjectsSection() {
                                   alt={selected.caption ?? selected.title}
                                   fill
                                   sizes="(min-width: 1024px) 50vw, 100vw"
-                                  className="object-cover transition-transform duration-300 group-hover/image:scale-[1.02]"
+                                  className="object-contain transition-transform duration-300 group-hover/image:scale-[1.02]"
                                   priority={i === 0}
                                 />
                               </AspectRatio>
@@ -301,24 +362,15 @@ export function ProjectsSection() {
                 </div>
               )}
 
-              <div className="space-y-6 p-5 lg:p-6">
-                <DialogHeader>
-                  <p className="eyebrow">{selected.category}</p>
-                  <DialogTitle className="font-display text-2xl">{selected.title}</DialogTitle>
-                  <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
-                    {selected.longDescription}
-                  </DialogDescription>
-                </DialogHeader>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {selected.tags.map((tag) => (
-                    <span key={tag} className="chip">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {selected.contribution && <div className="space-y-2"><h4 className="eyebrow">Minha contribuição</h4><p className="text-sm leading-relaxed">{selected.contribution}</p></div>}
+              
+              </>}
+              {chapter===1&&<>
+                <h3 className="text-2xl">Como funciona</h3>
+                <ol className="grid gap-4 sm:grid-cols-3">{story?.slice(1).map((step,i)=><li key={step} className="border-t border-border pt-3"><span className="mb-1 block font-mono text-xs text-primary">0{i+1} · {["Entrada","Processamento","Saída"][i]}</span>{step}</li>)}</ol>
+                <div className="flex flex-wrap gap-2">{selected.tags.map(tag=><span className="chip" key={tag}>{tag}</span>)}</div>
+              </>}
+              {chapter===2&&<>
+                {selected.evidence&&<p className="text-lg text-primary">{selected.evidence}</p>}
                 {selected === projects[0] && (
                   <div className="space-y-2">
                     <h4 className="eyebrow">Avaliação da busca no manual</h4>
@@ -326,39 +378,17 @@ export function ProjectsSection() {
                     <a className="text-sm font-semibold text-primary underline" href="https://github.com/TenorioDevfullStack/emporio-musica-ai/tree/main/evaluation">Conferir perguntas, resultados e decisão técnica</a>
                   </div>
                 )}
-                <div className="space-y-2">
-                  <h4 className="eyebrow">Destaques</h4>
-                  <ul className="space-y-1.5 text-sm text-muted-foreground">
-                    {selected.highlights.map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span className="text-accent">›</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-3 pt-1">
-                  {selected.links.demo ? (
-                    <Button asChild className="gap-2 rounded-full text-sm">
-                      <a href={selected.links.demo} target="_blank" rel="noopener noreferrer">
-                        <LinkIcon size={15} />
-                        {selected.demoLabel ?? "Abrir demo"}
-                      </a>
-                    </Button>
-                  ) : null}
-                  {selected.links.github ? (
-                    <Button variant="outline" asChild className="gap-2 rounded-full text-sm">
-                      <a href={selected.links.github} target="_blank" rel="noopener noreferrer">
-                        <Github size={15} />
-                        {selected.links.githubLabel ?? "Ver código no GitHub"}
-                      </a>
-                    </Button>
-                  ) : null}
-                </div>
-              </div>
+                
+                <ul>{selected.highlights.map(item=><li className="border-t border-border py-3" key={item}>{item}</li>)}</ul>
+              </>}
             </div>
-          ) : null}
+          </div>
+          <nav aria-label="Navegar entre projetos" className="flex shrink-0 items-center justify-between border-t border-border bg-[#080f1a] px-4 py-2 text-sm text-primary sm:px-9">
+            <button type="button" className="flex min-h-11 items-center" onClick={()=>browse(-1)}><ChevronLeft size={17}/>Anterior</button>
+            <span aria-live="polite" className="font-mono text-xs">{position+1} / {collection.length}</span>
+            <button type="button" className="flex min-h-11 items-center" onClick={()=>browse(1)}>Próximo<ChevronRight size={17}/></button>
+          </nav>
+        </>}
         </DialogContent>
       </Dialog>
       {lightbox}
