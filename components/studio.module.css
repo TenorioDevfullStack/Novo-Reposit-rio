@@ -94,3 +94,8 @@
 }
 @media(max-width:380px){.scene{padding:10px 4vw}.scene .actions button,.scene .actions a{padding:8px;font-size:11px}.actions svg{display:none}.scene[data-cover=off] .top span{display:none}}
 @media(prefers-reduced-motion:reduce){.back,.menu,.detail{animation:none}}
+
+.back img{max-width:none!important}
+:global(body):has(.scene[data-room="portfolio"]) :global(.fixed.bottom-10){visibility:hidden;pointer-events:none}
+.scene[data-art=study] .back img{left:auto!important;right:0!important}
+.detail>section>div:global(.opacity-0){opacity:1;transform:none}
