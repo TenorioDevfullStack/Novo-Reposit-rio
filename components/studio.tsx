@@ -2,7 +2,7 @@
 import {Atmosphere} from "./atmosphere"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
-import { Pause, Play, ArrowDownRight, ArrowUpRight, Volume2, VolumeX, X } from "lucide-react"
+import { SlidersHorizontal, Pause, Play, ArrowDownRight, ArrowUpRight, Volume2, VolumeX, X } from "lucide-react"
 import styles from "./studio.module.css"
 
 const grade = [
@@ -10,6 +10,68 @@ const grade = [
 ["IA generativa e redes avançadas","Interfaces web e aplicativos móveis","Visão computacional","Robótica, IoT e IA embarcada","IA e computação quântica","Clusters, arquiteturas neuromórficas e supercomputação","Linguagem natural, chatbots e agentes virtuais","Automação robótica de processos","Governança de IA e análise de negócios"]
 ]
 import { Languages } from "@/components/languages"
+
+// Continuous layers share a clock. Only their gains change between rooms.
+const soundscapes:Record<string,number[]>={
+ home:[.054,.085,.68,0,0],portfolio:[.036,.145,.35,0,0],
+ projects:[.028,.07,.27,0,.48],github:[.022,.105,.18,0,.32],
+ about:[.031,.062,.26,.92,0],experience:[.039,.078,.31,.66,0],
+ "ai-lab":[.018,.043,.14,0,.26],tech:[.024,.08,.15,0,.61],
+ cv:[.036,.05,.5,0,0],contact:[.042,.123,.49,0,0],
+ blog:[.028,.059,.32,0,0],recruit:[.021,.062,.22,0,0]
+}
+function makeMix(ac:AudioContext){
+ const piano=ac.createGain(),ambient=ac.createGain()
+ piano.gain.value=0;ambient.gain.value=0
+ piano.connect(ac.destination);ambient.connect(ac.destination)
+ const sr=ac.sampleRate
+ function layer(seconds:number,frequency:number,write:(samples:Float32Array)=>void){
+   const buffer=ac.createBuffer(1,Math.round(sr*seconds),sr)
+   write(buffer.getChannelData(0))
+   const source=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain()
+   source.buffer=buffer;source.loop=true;gain.gain.value=0
+   filter.type="lowpass";filter.frequency.value=frequency;filter.Q.value=-3
+   source.connect(filter).connect(gain).connect(ambient)
+   source.start()
+   return gain.gain
+ }
+ function noise(data:Float32Array){
+   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+ }
+ const rain=layer(6.7,2350,noise)
+ const city=layer(14.9,360,data=>{
+   noise(data)
+   for(let i=0;i<data.length;i++){
+     const phase=i/data.length*2*Math.PI
+     data[i]*=.63+.21*Math.sin(phase)+.15*Math.cos(phase*3)
+   }
+ })
+ function grain(seconds:number,count:number,kind:"rain"|"record"|"keys"){
+   return layer(seconds,kind==="keys"?1800:3700,data=>{
+     for(let i=0;i<count;i++){
+       const pos=Math.floor(sr*(kind==="keys"?1.7+Math.floor(i/5)*4.6+i%5*.14+Math.random()*.08:Math.random()*(seconds-.12)))
+       const decay=kind==="record"? .0018:kind==="keys"? .009:.014
+       const hz=kind==="keys"?320+Math.random()*170:980+Math.random()*1700
+       const level=(.25+Math.random()*.75)*(kind==="keys" ? .09:kind==="record" ? .045:.033)
+       for(let j=0;j<sr*decay*7&&pos+j<data.length;j++){
+         const u=j/sr
+         const tone=kind==="record"?0:Math.sin(2*Math.PI*hz*u)*.55
+         data[pos+j]+=level*Math.exp(-u/decay)*(tone+Math.random()*2-1)
+       }
+     }
+     if(kind==="record")for(let i=0;i<data.length;i++)data[i]+=(Math.random()-.5)*.012
+   })
+ }
+ const tracks=[rain,city,grain(10.3,390,"rain"),grain(8.9,47,"record"),grain(16.8,15,"keys")]
+ return {piano,adjust(room:string,music:number,background:number){
+   const now=ac.currentTime
+   piano.gain.setTargetAtTime(music/100,now,.035)
+   ambient.gain.setTargetAtTime(background/100,now,.055)
+   const levels=soundscapes[room]??soundscapes.home
+   tracks.forEach((param,i)=>param.setTargetAtTime(levels[i],now,.38))
+ }}
+}
+
 export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",room:string,label:string,children:React.ReactNode}){
  const t=(pt:string,en:string,es:string)=>lang==="pt"?pt:lang==="en"?en:es
  const base=lang==="pt"?"":"/"+lang
@@ -25,29 +87,41 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  useEffect(()=>{panel.current?.close();focus.current?.focus({preventScroll:true})},[room])
  const scene=useRef<HTMLElement>(null)
  const panel=useRef<HTMLDialogElement>(null)
+ const settings=useRef<HTMLDialogElement>(null)
+ const mix=useRef<ReturnType<typeof makeMix>|null>(null)
+ const [music,setMusic]=useState(90)
+ const [background,setBackground]=useState(55)
+ const mixTitle=t("Ajustar som","Sound settings","Ajustar sonido")
+ const description=room==="about"||room==="experience"?t("Chuva e vinil","Rain and vinyl","Lluvia y vinilo"):
+ ["projects","github","ai-lab","tech"].includes(room)?t("Chuva e teclado","Rain and typing","Lluvia y teclado"):
+ t("Chuva e cidade","Rain and city","Lluvia y ciudad")
  const audio=useRef<AudioContext|null>(null)
  const [playing,setPlaying]=useState(false)
  const [failed,setFailed]=useState(false)
  useEffect(()=>{
    const vis=()=>{if(document.hidden){audio.current?.suspend().catch(()=>{});setPlaying(false)}}
    document.addEventListener("visibilitychange",vis)
-   return ()=>{document.removeEventListener("visibilitychange",vis);void audio.current?.close();audio.current=null}
+   return ()=>{document.removeEventListener("visibilitychange",vis);void audio.current?.close();audio.current=null;mix.current=null}
  },[])
  async function toggle(){
    try{
     const ac=audio.current??(audio.current=new AudioContext())
     if(playing)await ac.suspend()
-    else await ac.resume()
+    else {await ac.resume();mix.current??=makeMix(ac)}
     setPlaying(!playing);setFailed(false)
    }catch{setFailed(true)}
  }
  useEffect(()=>{
+   if(playing)mix.current?.adjust(room,music,background)
+ },[room,music,background,playing])
+ useEffect(()=>{
    const ac=audio.current
-   if(!playing||!ac)return
+   if(!playing||!ac||!mix.current)return
+   const piano=mix.current.piano
    const out=ac.createGain()
-   out.gain.value=.25;out.connect(ac.destination)
+   out.gain.value=.25;out.connect(piano)
    const echo=ac.createDelay(),wet=ac.createGain()
-   echo.delayTime.value=.41;wet.gain.value=.18;out.connect(echo).connect(wet).connect(ac.destination)
+   echo.delayTime.value=.41;wet.gain.value=.18;out.connect(echo).connect(wet).connect(piano)
    let bar=0
    function phrase(c:AudioContext){
      const notes=[[50,57,64,66,69,64],[45,52,61,64,71,69],[47,54,62,66,64,61],[43,50,59,62,69,57]][bar++%4]
@@ -74,7 +148,7 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  {cover?<div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/>{fx}</div>:!menu?<div key={"view"+room} className={styles.window} aria-hidden="true"><div>{fx}</div></div>:<div key={"art"+room} className={styles.back}><Image alt="" src="/ambientes.png" fill sizes="200vw" />{fx}</div>}
  <div className={styles.top}>{cover?<span>São Paulo · Brasil</span>:<a href={standalone?base+"/#portfolio":menu?"#home":"#portfolio"}>← {menu?t("Início","Home","Inicio"):t("Menu","Menu","Menú")}</a>}
  {!cover&&<span>{menu?t("Portfólio","Portfolio","Portafolio"):label}</span>}
- <div className={styles.controls}><button type="button" className={styles.motion} aria-label={motion} title={motion} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={16}/>:<Pause size={16}/>}</button><button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button></div></div>
+ <div className={styles.controls}><button type="button" className={styles.motion} aria-label={motion} title={motion} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={16}/>:<Pause size={16}/>}</button><button type="button" className={styles.motion} aria-label={mixTitle} title={mixTitle} onClick={()=>settings.current?.showModal()}><SlidersHorizontal size={16}/></button><button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button></div></div>
  <div key={room} ref={focus} tabIndex={-1} className={cover?styles.copy:menu?styles.menu:styles.detail}>
  {cover?<>
  <h1>Leandro<br/><em>Tenório<span>.</span></em></h1>
@@ -87,6 +161,15 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  </div>
  {idx>=0&&<nav className={styles.pager} aria-label={t("Navegação","Navigation","Navegación")}><a href={"#"+order[(idx+7)%8]} aria-label={t("Seção anterior","Previous section","Sección anterior")}>←</a><span>0{idx+1} / 08</span><a href={"#"+order[(idx+1)%8]} aria-label={t("Próxima seção","Next section","Siguiente sección")}>→</a></nav>}
  {(cover||menu)&&<div className={styles.foot}><Languages/>{menu&&<a href={base+"/blog"}>Blog ↗</a>}<a href={base+"/recrutador/ia"}>{t("Para recrutadores","For recruiters","Para reclutadores")} ↗</a></div>}
+ <dialog className={styles.panel} style={{maxWidth:410}} ref={settings} aria-label={mixTitle} onClick={e=>{if(e.target===settings.current)settings.current.close()}}>
+ <article>
+ <div className={styles.row}><span>{mixTitle}</span><button aria-label={t("Fechar","Close","Cerrar")} onClick={()=>settings.current?.close()}><X size={18}/></button></div>
+ <h2 style={{fontSize:32}}>{description}</h2>
+ {([["Piano",music,setMusic],[t("Ambiente","Ambience","Ambiente"),background,setBackground]] as const).map(([label,value,change])=>
+ <label key={label} style={{display:"block",marginTop:18}}>{label}<span style={{float:"right",color:"#ffd39b"}}>{value}%</span>
+ <input type="range" aria-label={label} min={0} max={100} value={value} onChange={e=>change(Number(e.target.value))} style={{display:"block",width:"100%",height:42,accentColor:"#ffcf91"}}/></label>)}
+ <button onClick={toggle} style={{marginTop:12}}>{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button>
+ </article></dialog>
  <dialog className={styles.panel} ref={panel} aria-labelledby="fiap-titulo" onClick={e=>{if(e.target===panel.current)panel.current.close()}}>
  <article><div className={styles.row}><span>FIAP · Em andamento</span><button aria-label="Fechar formação" onClick={()=>panel.current?.close()}><X size={19}/></button></div>
  <h2 id="fiap-titulo">Inteligência Artificial</h2>
