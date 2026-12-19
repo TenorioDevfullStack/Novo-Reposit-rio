@@ -2,6 +2,7 @@
 
 import { useLanguage, useCopy } from "@/components/languages"
 import { useState, useRef, useEffect } from "react";
+import {projects,projectHash} from "@/lib/portfolio-projects"
 import { Bot, Send, X, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -68,12 +69,64 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
     setShowHint(false);
   };
 
+  const base=lang==="pt"?"/":"/"+lang
+  const section=(title:string,id:string)=>({title,href:"#"+id})
+  const project=(title:string)=>section(title,projectHash(title).slice(1))
+  const lab=section("AI Lab","ai-lab")
+  const profile=section(tr("Perfil e formação","Profile & education","Perfil y formación"),"about")
+  const cv=section(tr("Currículo","Résumé","Currículum"),"cv")
+  const contact=section(tr("Contato","Contact","Contacto"),"contact")
+  const career=section(tr("Trajetória","Experience","Trayectoria"),"experience")
+  const tech=section(tr("Tecnologias","Technologies","Tecnologías"),"tech")
+  const list=section(tr("Galeria de projetos","Project gallery","Galería de proyectos"),"projects")
+  const tours=[
+    {name:tr("Conhecer projetos de IA","Explore AI projects","Explorar proyectos de IA"),intro:tr("Comece pelo agente que consulta o manual de uma loja. Depois, veja o atendimento por WhatsApp e experimente o laboratório.","Start with a retail agent, then explore WhatsApp support and the lab.","Empieza con un agente de tienda, sigue con WhatsApp y prueba el laboratorio."),steps:[project("Empório da Música AI"),project("SmartDev AI"),lab]},
+    {name:tr("Explorar dados e machine learning","Explore data & ML","Explorar datos y ML"),intro:tr("Compare a análise do som de bombas, a previsão de consumo elétrico e a estimativa de preços de imóveis.","Explore pump audio, power forecasting and property prices.","Explora el sonido de bombas, el consumo eléctrico y los precios inmobiliarios."),steps:[project("Ouvido de Máquina"),project("Energy Intelligence AI"),project("SmartPrice AI")]},
+    {name:tr("Ver automação e IoT","See automation & IoT","Ver automatización e IoT"),intro:tr("Veja como uma leitura simulada vira um alerta na nuvem. Depois, explore publicações automáticas e a bancada virtual.","Follow sensor data to a cloud alert, then explore automation and simulation.","Sigue una lectura hasta la nube y explora automatización y simulación."),steps:[project("FarmTech Solutions — Fase 7"),project("Radar Shopee"),project("Bancada de Comandos")]},
+    {name:tr("Explorar aplicações web","Explore web apps","Explorar aplicaciones web"),intro:tr("Explore um mapa de São Paulo, uma loja virtual e um sistema para equipes de manutenção.","Explore a city map, an online store and an inventory app.","Explora un mapa, una tienda y una aplicación de inventario."),steps:[project("Onde Descartar SP"),project("Vitrine"),project("StockManager")]},
+    {name:tr("Avaliar o perfil profissional","Review professional profile","Evaluar el perfil profesional"),intro:tr("Conheça a formação e a trajetória de Leandro, consulte o currículo e veja como entrar em contato.","Explore Leandro’s background, experience, résumé and contact details.","Consulta la formación, experiencia, currículum y contacto de Leandro."),steps:[profile,career,cv,contact]}
+  ]
+  type Stop=typeof lab
+  const [route,setRoute]=useState<Stop[]>([])
+  const [step,setStep]=useState(-1)
+  function guide(q:string){
+    const norm=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()
+    const text=norm(q)
+    const exact=tours.find(t=>t.name===q)
+    if(!exact&&/^(quem|qual|quais|como|por que|o que|quanto|what|which|how|why|como|que|cual|cuanto)\b/.test(text))return null
+    if(!exact&&text.split(/\s+/).length>4&&!/quero|gostaria|mostr|mostre|vamos|me lev|visitar|abr|conhecer|explor|procur|buscar|ver |recrut|recruit|reclut|show|take me|open|want|quiero|lleva|acessar|ir para/.test(text))return null
+    const named=projects.find(p=>text.includes(norm(p.title).split(" — ")[0]))
+    const stop=named?project(named.title):[
+      [/\b(cv|curriculo|curriculum|resume)\b/,cv],[/contato|contact|linkedin|whatsapp do leandro/,contact],
+      [/ai lab|laboratorio/,lab],[/formacao|educa|fiap|perfil|profile/,profile],[/trajetoria|experien|carreira/,career],
+      [/tecnologias|stack|technologies/,tech],[/github/,section("GitHub","github")],
+      [/blog/,{title:"Blog",href:(lang==="pt"?"":base)+"/blog"}]
+    ].map(([test,destination])=>({test:test as RegExp,destination:destination as Stop})).find(x=>x.test.test(text))?.destination
+    const tour=exact||(/recrut|recruit|contratar|reclut/.test(text)?tours[4]:
+      /machine learning|dados|datos|data science|\bml\b|anomalia/.test(text)?tours[1]:
+      /automa|iot|eletric/.test(text)?tours[2]:/web|full.?stack/.test(text)?tours[3]:
+      /\b(ia|ai|rag|nlp)\b|inteligencia artificial|artificial intelligence|agente|chatbot/.test(text)?tours[0]:null)
+    if(!exact&&/\?|explique|explica|conte sobre|me fale|explain|participa|contribu|funciona|usou|utiliza|diferenca/.test(text)&&!/(mostrar|mostre|leve|abrir|abra|visitar|explorar|ver |show|open|lleva)/.test(text))return null
+    if(tour&&(exact||!stop||tour===tours[4]))return tour
+    const target=stop||(/projetos|projects|proyectos/.test(text)?list:null)
+    return target?{intro:tr("Abra diretamente o que você procura.","Open the requested destination.","Abre el destino solicitado."),steps:[target]}:null
+  }
+  function destination(href:string){
+    if(!href.startsWith("#"))return href
+    return location.pathname.replace(/\/$/,"")===base.replace(/\/$/,"")?href:base+href
+  }
   const ask = async (input:string) => {
     if (!input.trim() || isLoading) return;
 
     const userMsg = input.trim();
     setInput("");
     setMessages((prev) => [...prev, { role: "user", parts: userMsg }]);
+    const plan=guide(userMsg)
+    if(plan){
+      setRoute(plan.steps);setStep(-1)
+      setMessages(prev=>[...prev,{role:"model",parts:plan.intro+(plan.steps.length>1?tr(" Abra uma etapa e volte ao Kórtex para continuar."," Open a stop and return to Kórtex to continue."," Abre una etapa y vuelve a Kórtex para continuar."):""),local:true,sources:plan.steps}])
+      return
+    }
     setIsLoading(true);
 
     try {
@@ -106,14 +159,14 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
   };
 
   return (
-    <div className="fixed bottom-10 right-5 z-50 flex flex-col items-end gap-4 pointer-events-none sm:right-6">
+    <div style={isOpen?{visibility:"visible"}:undefined} className="fixed bottom-10 right-5 z-50 flex flex-col items-end gap-4 pointer-events-none sm:right-6">
       {/* Janela do Chat */}
-      <div
+      <div inert={!isOpen}
         className={`
           w-[min(400px,calc(100vw-2.5rem))] bg-card border border-border rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 origin-bottom-right flex flex-col pointer-events-auto
           ${isOpen ? "scale-100 opacity-100 translate-y-0 mb-2" : "scale-95 opacity-0 translate-y-10 pointer-events-none h-0 mb-0"}
         `}
-        style={{ maxHeight: "570px", height: "calc(100dvh - 145px)" }}
+        style={{ maxHeight: "570px", height: "calc(100dvh - 48px)" }}
       >
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-border bg-secondary p-3.5">
@@ -128,7 +181,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
               </p>
             </div>
           </div>
-          {messages.length>0 && <button type="button" disabled={isLoading} onClick={()=>setMessages([])} className="text-xs font-medium text-primary">{tr("Limpar","Clear","Borrar")}</button>}
+          {messages.length>0 && <button type="button" disabled={isLoading} onClick={()=>{setMessages([]);setRoute([]);setStep(-1)}} className="text-xs font-medium text-primary">{tr("Reiniciar","Reset","Reiniciar")}</button>}
           <Button
             variant="ghost"
             size="icon"
@@ -145,17 +198,17 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
           role="log" ref={scrollRef}
         >
           {messages.length === 0 && (
-            <div className="min-h-full flex flex-col items-center justify-center text-center text-muted-foreground p-1 space-y-3">
+            <div className="flex flex-col items-center text-center text-muted-foreground p-1 space-y-3">
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                 <Bot size={24} className="text-primary" />
               </div>
               <div>
                 <p className="font-display font-semibold text-foreground">{tr("Olá! Sou o Kórtex","Hi, I’m Kórtex","Hola, soy Kórtex")}</p>
                 <p className="text-xs mt-1">
-                  {tr("Explore os projetos e consulte as fontes. As perguntas podem ser enviadas à Groq. Evite dados pessoais.","Explore the projects and their sources. Questions may be sent to Groq. Avoid personal information.","Explora los proyectos y sus fuentes. Las preguntas pueden enviarse a Groq. Evita los datos personales.")}
+                  {tr("Escolha um roteiro ou diga o que quer conhecer. As perguntas podem ser enviadas à Groq. Evite dados pessoais.","Explore the projects and their sources. Questions may be sent to Groq. Avoid personal information.","Explora los proyectos y sus fuentes. Las preguntas pueden enviarse a Groq. Evita los datos personales.")}
                 </p>
               </div>
-              {[tr("Quais projetos usam RAG?","Which projects use RAG?","¿Qué proyectos usan RAG?"), tr("Qual foi a participação no Ouvido de Máquina?","What was Leandro’s role in Ouvido de Máquina?","¿Cuál fue el papel de Leandro en Ouvido de Máquina?"), tr("Quais projetos têm GitHub?","Which projects are on GitHub?","¿Qué proyectos están en GitHub?"), tr("Onde testar o AI Lab?","Where can I try AI Lab?","¿Dónde puedo probar AI Lab?")].map(q=><button type="button" key={q} onClick={()=>void ask(q)} className="w-full rounded-xl border border-border px-3 py-2 text-left text-xs font-medium text-foreground hover:border-primary hover:bg-secondary">{q}</button>)}
+              {tours.map(t=>t.name).map(q=><button type="button" key={q} onClick={()=>void ask(q)} className="w-full rounded-xl border border-border min-h-11 px-3 py-2 text-left text-sm font-medium text-foreground hover:border-primary hover:bg-secondary">{q}</button>)}
             </div>
           )}
 
@@ -184,7 +237,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
                 {!!msg.sources?.length && <div className="mt-3 border-t border-border pt-2">
                   <p className="text-xs font-semibold text-muted-foreground">{tr("Fontes e atalhos","Sources and links","Fuentes y enlaces")}</p>
                   {msg.sources.map(s=><div key={s.href} className="mt-2 flex flex-wrap justify-between gap-2 text-xs font-semibold text-primary">
-                    <a className="hover:underline" href={s.href.startsWith("#") ? (lang==="pt"?"/":"/"+lang)+s.href : s.href} onClick={()=>setIsOpen(false)}>{s.title} ↗</a>
+                    <a className="flex min-h-10 items-center hover:underline" href={destination(s.href)} onClick={()=>{const n=route.findIndex(x=>x.href===s.href);if(n>=0)setStep(n);setIsOpen(false)}}>{s.title} ↗</a>
                     {s.github && <a className="hover:underline" href={s.github} target="_blank" rel="noopener noreferrer" aria-label={tr("GitHub de ","GitHub · ","GitHub de ")+s.title}>GitHub ↗</a>}
                   </div>)}
                 </div>}
@@ -207,6 +260,9 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
           )}
         </div>
 
+        {route.length>1&&step>=0&&<div className="shrink-0 border-t border-border bg-secondary px-4 py-2 text-xs text-primary">
+         {step+1<route.length?<a className="flex min-h-10 items-center gap-2" href={destination(route[step+1].href)} onClick={()=>{setStep(step+1);setIsOpen(false)}}>{tr("Continuar","Continue","Continuar")} · {step+2}/{route.length} → {route[step+1].title}</a>:<button className="min-h-10" onClick={()=>{setMessages([]);setRoute([]);setStep(-1)}}>{tr("Roteiro concluído · Escolher outro","Tour complete · Start another","Recorrido completo · Elegir otro")}</button>}
+        </div>}
         {/* Input */}
         <div className="p-3 border-t border-border bg-background shrink-0">
           <form onSubmit={e=>{e.preventDefault();void ask(input)}} className="flex gap-2">
@@ -230,7 +286,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
       </div>
 
       {/* Launcher — ícone flutuante (todas as telas) */}
-      {showLauncher && (
+      {showLauncher && !isOpen && (
         <div className="flex items-end gap-3">
           {/* hint bubble */}
           {showHint && !isOpen && (
@@ -256,7 +312,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
             aria-label={isOpen ? tr("Fechar assistente Kórtex","Close Kórtex assistant","Cerrar asistente Kórtex") : tr("Abrir assistente Kórtex","Open Kórtex assistant","Abrir asistente Kórtex")}
             className="pointer-events-auto relative z-[60] flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_12px_28px_-8px_rgb(79_70_229_/_0.6)] transition-all duration-200 hover:scale-105"
           >
-            {!isOpen && (
+            {route.length>1&&step>=0?<span className="absolute -right-1 -top-2 rounded-full bg-primary px-1.5 text-xs text-primary-foreground">{step+1}/{route.length}</span>:!isOpen && (
               <>
                 <span className="absolute inset-0 animate-ping rounded-full bg-primary/30" />
                 <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-background bg-accent" />
