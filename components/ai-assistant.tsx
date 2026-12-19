@@ -166,7 +166,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
           w-[min(400px,calc(100vw-2.5rem))] bg-card border border-border rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 origin-bottom-right flex flex-col pointer-events-auto
           ${isOpen ? "scale-100 opacity-100 translate-y-0 mb-2" : "scale-95 opacity-0 translate-y-10 pointer-events-none h-0 mb-0"}
         `}
-        style={{ maxHeight: "570px", height: "calc(100dvh - 48px)" }}
+        style={{ display:isOpen?"flex":"none",maxHeight: "570px", height: "calc(100dvh - 48px)" }}
       >
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-border bg-secondary p-3.5">
@@ -261,7 +261,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
         </div>
 
         {route.length>1&&step>=0&&<div className="shrink-0 border-t border-border bg-secondary px-4 py-2 text-xs text-primary">
-         {step+1<route.length?<a className="flex min-h-10 items-center gap-2" href={destination(route[step+1].href)} onClick={()=>{setStep(step+1);setIsOpen(false)}}>{tr("Continuar","Continue","Continuar")} · {step+2}/{route.length} → {route[step+1].title}</a>:<button className="min-h-10" onClick={()=>{setMessages([]);setRoute([]);setStep(-1)}}>{tr("Roteiro concluído · Escolher outro","Tour complete · Start another","Recorrido completo · Elegir otro")}</button>}
+         {step+1<route.length?<a className="flex min-h-10 items-center gap-2" href={destination(route[step+1].href)} onClick={e=>{e.preventDefault();const target=e.currentTarget.href;setStep(step+1);setIsOpen(false);window.location.assign(target)}}>{tr("Continuar","Continue","Continuar")} · {step+2}/{route.length} → {route[step+1].title}</a>:<button className="min-h-10" onClick={()=>{setMessages([]);setRoute([]);setStep(-1)}}>{tr("Roteiro concluído · Escolher outro","Tour complete · Start another","Recorrido completo · Elegir otro")}</button>}
         </div>}
         {/* Input */}
         <div className="p-3 border-t border-border bg-background shrink-0">
