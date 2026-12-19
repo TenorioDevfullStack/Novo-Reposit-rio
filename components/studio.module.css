@@ -101,7 +101,7 @@
 .detail>section>div:global(.opacity-0){opacity:1;transform:none}
 
 .window{position:absolute;inset:0 0 0 32%;z-index:-2;overflow:hidden;animation:appear .7s ease both;pointer-events:none}
-.window div{position:absolute;inset:-12px;background-image:url(/cenas.png);background-size:max(139vw,206dvh) max(139vw,206dvh);background-position:0 0;transition:transform 1s ease;transform:translate(var(--dx),var(--dy))}
+.window div{position:absolute;inset:-12px;background-image:var(--room-photo,url(/cenas.png));background-size:max(139vw,206dvh) max(139vw,206dvh);background-position:0 0;transition:transform 1s ease;transform:translate(var(--dx),var(--dy))}
 .scene:is([data-room=about],[data-room=experience]) .window div{background-position:100% 0}
 .scene:is([data-room=tech],[data-room=ai-lab]) .window div{background-position:0 100%}
 .scene:is([data-room=cv],[data-room=contact],[data-room=blog],[data-room=recruit]) .window div{background-position:100% 100%}
@@ -129,7 +129,7 @@
 @media(prefers-reduced-motion:reduce){.window{animation:none}.window div{transform:none}}
 
 @media(max-width:960px){.scene:is([data-room=blog],[data-room=recruit]) .detail{margin-bottom:66px}}
-.scene[data-room=portfolio] .back:after{content:"";position:absolute;width:1px;height:1px;background:url(/cenas.png);opacity:0}
+.scene[data-room=portfolio] .back:after{content:"";position:absolute;width:1px;height:1px;background:var(--room-photo,url(/cenas.png));opacity:0}
 
 .controls{display:flex;align-items:center;gap:8px}
 .scene .top .controls .motion{padding:0;width:44px;justify-content:center}
@@ -143,3 +143,12 @@
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none!important}.back canvas,.back img{transform:none}}
 .scene[data-still=yes] :is(.art,.back,.window,.copy,.menu,.detail){animation:none}
+
+.scene[data-period="mor"]{--room-photo:url(/cenas-mor.png)}
+:global(body):has(.scene[data-period="mor"]){--studio-photo:url(/estudio-sp-mor.png)}
+
+.scene[data-period="day"]{--room-photo:url(/cenas-day.png)}
+:global(body):has(.scene[data-period="day"]){--studio-photo:url(/estudio-sp-day.png)}
+
+.scene[data-period="sun"]{--room-photo:url(/cenas-sun.png)}
+:global(body):has(.scene[data-period="sun"]){--studio-photo:url(/estudio-sp-sun.png)}

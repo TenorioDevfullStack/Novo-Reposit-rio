@@ -12,6 +12,35 @@ const grade = [
 import { Languages } from "@/components/languages"
 
 // Continuous layers share a clock. Only their gains change between rooms.
+type Period="mor"|"day"|"sun"|"night"
+function periodAt(hour:number):Period {
+ return hour<6||hour>=19?"night":hour<12?"mor":hour<17?"day":"sun"
+}
+
+function useLocalPeriod(){
+ const [current,setCurrent]=useState<Period|null>(null)
+ useEffect(()=>{
+   let timer:number
+   function sync(){
+     window.clearTimeout(timer)
+     const now=new Date()
+     setCurrent(periodAt(now.getHours()))
+     timer=window.setTimeout(sync,60000-now.getSeconds()*1000-now.getMilliseconds())
+   }
+   sync()
+   window.addEventListener("focus",sync)
+   window.addEventListener("pageshow",sync)
+   document.addEventListener("visibilitychange",sync)
+   return ()=>{
+     window.clearTimeout(timer)
+     window.removeEventListener("focus",sync)
+     window.removeEventListener("pageshow",sync)
+     document.removeEventListener("visibilitychange",sync)
+   }
+ },[])
+ return current
+}
+
 const soundscapes:Record<string,number[]>={
  home:[.054,.085,.68,0,0],portfolio:[.036,.145,.35,0,0],
  projects:[.028,.07,.27,0,.48],github:[.022,.105,.18,0,.32],
@@ -63,12 +92,17 @@ function makeMix(ac:AudioContext){
    })
  }
  const tracks=[rain,city,grain(10.3,390,"rain"),grain(8.9,47,"record"),grain(16.8,15,"keys")]
- return {piano,adjust(room:string,music:number,background:number){
+ return {piano,adjust(room:string,music:number,background:number,period:Period){
    const now=ac.currentTime
    piano.gain.setTargetAtTime(music/100,now,.035)
    ambient.gain.setTargetAtTime(background/100,now,.055)
    const levels=soundscapes[room]??soundscapes.home
-   tracks.forEach((param,i)=>param.setTargetAtTime(levels[i],now,.38))
+   tracks.forEach((param,i)=>{
+     const rainTrack=i===0||i===2
+     const cityGain={mor:.8,day:1.25,sun:1.1,night:1}
+     const gain=rainTrack&&period!=="night"?0:i===1?cityGain[period]:1
+     param.setTargetAtTime(levels[i]*gain,now,.38)
+   })
  }}
 }
 
@@ -79,7 +113,10 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  const order=["projects","about","ai-lab","experience","tech","github","cv","contact"]
  const idx=order.indexOf(room)
  const [paused,setPaused]=useState(false)
- const fx=<Atmosphere room={room} paused={paused}/>
+ const current=useLocalPeriod()
+ const period=current??"night"
+ const suffix=period==="night"?"":"-"+period
+ const fx=<Atmosphere period={period} room={room} paused={paused}/>
  const motion=paused?t("Animar cenário","Play animation","Animar escena"):t("Pausar cenário","Pause animation","Pausar escena")
  const cover=room==="home", menu=room==="portfolio"
  const study=["portfolio","about","experience","cv","contact"].includes(room)
@@ -92,7 +129,10 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  const [music,setMusic]=useState(90)
  const [background,setBackground]=useState(55)
  const mixTitle=t("Ajustar som","Sound settings","Ajustar sonido")
- const description=room==="about"||room==="experience"?t("Chuva e vinil","Rain and vinyl","Lluvia y vinilo"):
+ const description=period!=="night"?(
+ ["about","experience"].includes(room)?t("Cidade e vinil","City and vinyl","Ciudad y vinilo"):
+ ["projects","github","ai-lab","tech"].includes(room)?t("Cidade e teclado","City and typing","Ciudad y teclado"):
+ t("Sons da cidade","City sounds","Sonidos de la ciudad")):room==="about"||room==="experience"?t("Chuva e vinil","Rain and vinyl","Lluvia y vinilo"):
  ["projects","github","ai-lab","tech"].includes(room)?t("Chuva e teclado","Rain and typing","Lluvia y teclado"):
  t("Chuva e cidade","Rain and city","Lluvia y ciudad")
  const audio=useRef<AudioContext|null>(null)
@@ -112,8 +152,8 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
    }catch{setFailed(true)}
  }
  useEffect(()=>{
-   if(playing)mix.current?.adjust(room,music,background)
- },[room,music,background,playing])
+   if(playing)mix.current?.adjust(room,music,background,period)
+ },[room,music,background,playing,period])
  useEffect(()=>{
    const ac=audio.current
    if(!playing||!ac||!mix.current)return
@@ -139,13 +179,13 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
    const timer=window.setInterval(()=>phrase(ac),4900)
    return ()=>{clearInterval(timer);out.disconnect();wet.disconnect()}
  },[playing])
- return <main data-still={paused?"yes":"no"} lang={lang} data-room={room} data-art={cover?"cover":study?"study":"lab"} ref={scene} className={styles.scene+" dark"} data-cover={cover?"on":"off"} onPointerMove={e=>{
+ return <main data-period={current??undefined} data-still={paused?"yes":"no"} lang={lang} data-room={room} data-art={cover?"cover":study?"study":"lab"} ref={scene} className={styles.scene+" dark"} data-cover={cover?"on":"off"} onPointerMove={e=>{
  if(paused||e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return
  const r=e.currentTarget.getBoundingClientRect()
  e.currentTarget.style.setProperty("--dx",((e.clientX/r.width-.5)*-14)+"px")
  e.currentTarget.style.setProperty("--dy",(((e.clientY-r.top)/r.height-.5)*-10)+"px")
  }}>
- {cover?<div className={styles.art}><Image src="/estudio-sp.png" alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/>{fx}</div>:!menu?<div key={"view"+room} className={styles.window} aria-hidden="true"><div>{fx}</div></div>:<div key={"art"+room} className={styles.back}><Image alt="" src="/ambientes.png" fill sizes="200vw" />{fx}</div>}
+ {current&&(cover?<div className={styles.art}><Image src={`/estudio-sp${suffix}.png`} alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/>{fx}</div>:!menu?<div key={"view"+room} className={styles.window} aria-hidden="true"><div>{fx}</div></div>:<div key={"art"+room} className={styles.back}><Image alt="" src={`/ambientes${suffix}.png`} fill sizes="200vw" />{fx}</div>)}
  <div className={styles.top}>{cover?<span>São Paulo · Brasil</span>:<a href={standalone?base+"/#portfolio":menu?"#home":"#portfolio"}>← {menu?t("Início","Home","Inicio"):t("Menu","Menu","Menú")}</a>}
  {!cover&&<span>{menu?t("Portfólio","Portfolio","Portafolio"):label}</span>}
  <div className={styles.controls}><button type="button" className={styles.motion} aria-label={motion} title={motion} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={16}/>:<Pause size={16}/>}</button><button type="button" className={styles.motion} aria-label={mixTitle} title={mixTitle} onClick={()=>settings.current?.showModal()}><SlidersHorizontal size={16}/></button><button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button></div></div>

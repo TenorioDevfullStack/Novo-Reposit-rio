@@ -294,7 +294,7 @@ export function ProjectsSection() {
         <DialogContent className="flex w-[95vw] max-w-[95vw] flex-col gap-0 overflow-hidden rounded-3xl p-0 sm:max-w-4xl [&>button]:rounded-full [&>button]:bg-black/60 [&>button]:p-2" style={{height:"min(90dvh,780px)"}}>
         {selected&&<>
           <div key={selected.title} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-            <DialogHeader className="relative isolate gap-3 overflow-hidden px-5 pt-9 pb-6 text-left sm:px-10 sm:pt-12" style={{background:"linear-gradient(90deg,#050c18fa,#050c18a8 70%,#050c1844),linear-gradient(transparent,#101b29),url(/estudio-sp.png) center 65%/cover"}}>
+            <DialogHeader className="relative isolate gap-3 overflow-hidden px-5 pt-9 pb-6 text-left sm:px-10 sm:pt-12" style={{background:"linear-gradient(90deg,#050c18fa,#050c18a8 70%,#050c1844),linear-gradient(transparent,#101b29),var(--studio-photo,url(/estudio-sp.png)) center 65%/cover"}}>
               <p className="pr-10 font-mono text-[10px] uppercase tracking-[.17em] text-primary">{selected.category}</p>
               <DialogTitle style={{font:"italic 400 clamp(32px,5vw,58px)/1.05 Georgia,serif",letterSpacing:"-.045em",color:"#ffdaa7"}}>{selected.title}</DialogTitle>
               <DialogDescription className="max-w-xl text-base leading-relaxed text-foreground">{story?.[0]??selected.description}</DialogDescription>

@@ -1,9 +1,10 @@
 "use client"
 import {useEffect,useRef} from "react"
 
-function paint(c:CanvasRenderingContext2D, room:string,t:number){
+function paint(c:CanvasRenderingContext2D, room:string,t:number,period:string){
  const {sin,cos,PI}=Math
  function glow(x:number,y:number,r:number,alpha:number,color="255,182,94"){
+  if((period==="mor"||period==="day")&&color==="255,182,94")return
   const g=c.createRadialGradient(x,y,0,x,y,r)
   g.addColorStop(0,"rgba("+color+","+alpha+")")
   g.addColorStop(1,"rgba("+color+",0)")
@@ -22,6 +23,7 @@ function paint(c:CanvasRenderingContext2D, room:string,t:number){
   }
  }
  function rain(x:number,y:number,w:number,h:number){
+  if(period!=="night")return
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip()
   c.lineWidth=1.15
   for(let i=1;i<95;i++){
@@ -72,7 +74,7 @@ function paint(c:CanvasRenderingContext2D, room:string,t:number){
  }
 }
 
-export function Atmosphere({room,paused}:{room:string;paused:boolean}){
+export function Atmosphere({room,paused,period}:{room:string;paused:boolean;period:string}){
  const ref=useRef<HTMLCanvasElement>(null)
  useEffect(()=>{
   const canvas=ref.current!,el=canvas.parentElement!,ctx=canvas.getContext("2d")
@@ -107,7 +109,7 @@ export function Atmosphere({room,paused}:{room:string;paused:boolean}){
    if(now-last>=40){
     last=now
     ctx!.save();ctx!.resetTransform();ctx!.clearRect(0,0,canvas.width,canvas.height);ctx!.restore()
-    if(!photo||photo.naturalWidth)paint(ctx!,room,now/1000)
+    if(!photo||photo.naturalWidth)paint(ctx!,room,now/1000,period)
    }
    frame=requestAnimationFrame(draw)
   }
@@ -118,6 +120,6 @@ export function Atmosphere({room,paused}:{room:string;paused:boolean}){
   const observer=new ResizeObserver(resize)
   observer.observe(el);media.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);sync()
   return ()=>{cancelAnimationFrame(frame);observer.disconnect();media.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync)}
- },[room,paused])
+ },[room,paused,period])
  return <canvas aria-hidden="true" ref={ref} style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}/>
 }
