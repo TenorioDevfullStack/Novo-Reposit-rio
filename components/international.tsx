@@ -1,6 +1,8 @@
 "use client"
 
 import {useEffect,useState} from "react"
+import {Languages} from "./languages"
+import {contactInfo,cvPaths} from "@/lib/nav"
 import {Studio} from "./studio"
 import {TechSection} from "./tech-section"
 import {CvSection} from "./cv-section"
@@ -33,6 +35,11 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
   const [query,search]=useState("")
   const labels=[t("Featured","Destacados"),t("Generative AI","IA generativa"),t("Data & ML","Datos y ML"),t("Automation & IoT","Automatización e IoT"),t("Web & simulation","Web y simulación"),"GitHub",t("All","Todos")]
   const roleNames={ia:t("AI Engineering","Ingeniería de IA"),dados:t("Data Science","Ciencia de Datos"),"full-stack":"Full Stack"}
+  const skills={
+    ia:["Python","RAG","APIs","TypeScript",t("Machine learning","Aprendizaje automático")],
+    dados:["Python","pandas","SQL","scikit-learn",t("Time-based validation","Validación temporal")],
+    "full-stack":["React","TypeScript","Next.js","Node.js","MongoDB","PostgreSQL"]
+  }
   const recruiting=t("For recruiters","Para reclutadores")
   useEffect(()=>{
     function sync(){
@@ -53,7 +60,7 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
     window.addEventListener("hashchange",sync)
     return ()=>window.removeEventListener("hashchange",sync)
   },[])
-  const visible=area?roles[area].map(name=>projects.find(p=>p.title===name)!):projects.filter((p,i)=>{
+  const visible=area?roles[area].map(name=>projects.find(p=>p.title===name)).filter((item):item is (typeof projects)[number]=>!!item):projects.filter((p,i)=>{
     const matches=filter===0?i<3:filter===5?!!p.links.github:filter===6||Object.values(topics)[filter-1].includes(p.title)
     return matches&&[p.title,...p.tags,...(summaries[p.title]??[])].join(" ").toLowerCase().includes(query.toLowerCase().trim())
   })
@@ -62,11 +69,19 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
  return <Studio lang={lang} room={room} label={area?recruiting:labelsById[page]||""}>
  {room==="portfolio"&&Object.entries(labelsById).map(([id,name])=><a href={"#"+id} key={id}>{name}<span aria-hidden>↗</span></a>)}
  {area?<div className="space-y-6 py-10">
-          <a href={base+"/#portfolio"} className="text-sm text-primary">← {t("Full portfolio","Portafolio completo")}</a>
+          <div className="flex items-center justify-between gap-3"><a href={base+"/#portfolio"} className="text-sm text-primary">← {t("Full portfolio","Portafolio completo")}</a><Languages/></div>
           <p className="eyebrow">{recruiting} · Leandro Tenório</p>
           <h1 className="text-4xl font-semibold tracking-tight">{roleNames[area]}</h1>
           <nav className="flex flex-wrap gap-2">{(Object.keys(roles) as Role[]).map(key=><a key={key} href={base+"/recrutador/"+key} className={area===key?"btn-primary":"btn-ghost"} aria-current={area===key?"page":undefined}>{roleNames[key]}</a>)}</nav>
-          <p className="max-w-2xl text-muted-foreground">{area==="ia"?t("I work on conversational agents and retrieval evaluation. In a FIAP team project I proposed comparing two pumps to assess anomaly detection.","Trabajo con agentes conversacionales y evaluación de búsquedas. En un proyecto de FIAP propuse comparar dos bombas para evaluar la detección de anomalías."):area==="dados"?t("My experience coordinating inspections informs how I approach forecasting, validation and anomaly detection.","Mi experiencia coordinando inspecciones orienta mi trabajo con predicción, validación y detección de anomalías."):t("I completed full-stack training at OneBitCode. Managing supplies inspired my inventory application.","Completé la formación Full Stack en OneBitCode. La gestión de materiales inspiró mi aplicación de inventario.")}</p>
+          <p className="max-w-2xl text-muted-foreground">{area==="ia"?t("I work on conversational agents and retrieval evaluation. In a FIAP team project I proposed comparing two pumps to assess anomaly detection.","Trabajo con agentes conversacionales y evaluación de búsquedas. En un proyecto de FIAP propuse comparar dos bombas para evaluar la detección de anomalías."):area==="dados"?t("My experience coordinating inspections informs how I approach forecasting, validation and anomaly detection.","Mi experiencia coordinando inspecciones orienta mi trabajo con predicción, validación y detección de anomalías."):t("I completed full-stack training at OneBitCode. Managing supplies inspired my inventory application.","Completé la formación en desarrollo full stack en OneBitCode. La gestión de materiales inspiró mi aplicación de inventario.")}</p>
+          <div className="flex flex-wrap gap-2">{skills[area].map(skill=><span className="chip" key={skill}>{skill}</span>)}</div>
+          <p>{t("CV files are in Portuguese.","Los archivos del CV están en portugués.")}</p>
+          <div className="flex flex-wrap gap-2">
+            {area!=="dados"&&<a className="btn-ghost" href={cvPaths.pdf} target="_blank" rel="noopener noreferrer">{roleNames.ia} · PDF</a>}
+            {area!=="ia"&&<a className="btn-ghost" href={cvPaths.dataPdf} target="_blank" rel="noopener noreferrer">{roleNames.dados} · PDF</a>}
+            <a className="btn-ghost" href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a className="btn-primary" href={"mailto:"+contactInfo.email+"?subject="+encodeURIComponent(t("Opportunity in ","Oportunidad en ")+roleNames[area])}>{t("Email me","Enviar correo")}</a>
+          </div>
           <a href="#cv" onClick={()=>requestAnimationFrame(()=>document.getElementById("cv")?.scrollIntoView())} className="btn-ghost">{t("CV and contact","CV y contacto")} ↓</a>
         </div>:null}
  {(area||page==="projects")&&<section id="projects" className="scroll-mt-24 space-y-5">

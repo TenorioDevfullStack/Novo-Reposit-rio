@@ -22,7 +22,7 @@ const roles = [
     area:"dados",name:"Ciência de Dados",
     focus:"Previsão, validação e detecção de anomalias",
     experience:"Como líder de manutenção na Galeria Magalu, acompanho inspeções e ordens de serviço. Essa experiência orienta os problemas que estudo na FIAP, como avaliar alertas de falha e interpretar medições de equipamentos.",
-    skills:["Python","Pandas","SQL","Scikit-learn","Validação temporal"],
+    skills:["Python","pandas","SQL","scikit-learn","Validação temporal"],
     picks:[
       ["SmartPrice AI","O estudo usa 63.164 transações de apartamentos em São Paulo e separa os dados por período para avaliar estimativas de preço."],
       ["Energy Intelligence AI","Com dados sintéticos, a aplicação compara carga elétrica observada e prevista para sinalizar desvios."],
@@ -57,7 +57,7 @@ export default async function Recruiter(props:Props){
   const role=await selected(props)
   return <Studio room="recruit" label="Recrutadores"><div className="mx-auto max-w-6xl px-4 pb-32 pt-7 sm:px-8">
     <header className="flex flex-wrap items-center justify-between gap-4">
-      <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary"><ArrowLeft size={17}/>Portfólio completo</Link>
+      <Link href="/#portfolio" className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary"><ArrowLeft size={17}/>Portfólio completo</Link>
       <div className="eyebrow"><BriefcaseBusiness size={15}/>Modo Recrutador</div>
       <Languages/>
     </header>
@@ -76,7 +76,7 @@ export default async function Recruiter(props:Props){
         <div className="mt-5 flex flex-wrap gap-2">{role.skills.map(s=><span className="chip" key={s}>{s}</span>)}</div>
       </div>
       <div className="flex flex-col justify-center gap-3 lg:border-l lg:border-border lg:pl-7">
-        <h3 className="text-sm font-semibold">{role.area==="full-stack"?"Currículos disponíveis":"Currículo para a vaga"}</h3>
+        <h3 id="cv" className="text-sm font-semibold">{role.area==="full-stack"?"Currículos disponíveis":"Currículo para a vaga"}</h3>
         {role.area!=="dados"&&<a className="btn-ghost" href={cvPaths.pdf} target="_blank" rel="noopener noreferrer"><FileText size={16}/>Engenharia de IA · PDF</a>}
         {role.area!=="ia"&&<a className="btn-ghost" href={cvPaths.dataPdf} target="_blank" rel="noopener noreferrer"><FileText size={16}/>Dados · PDF</a>}
         <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">LinkedIn <ArrowUpRight size={16}/></a>
