@@ -373,8 +373,8 @@ body:has(main[data-room]){background:#050c18}
 .reading :is(.btn-primary,.btn-accent,.btn-ghost),body:has(main[data-room]) [role=dialog] :is(.btn-primary,.btn-ghost){border-radius:50px;box-shadow:none;min-height:44px}
 .reading .btn-primary:hover,.reading .btn-accent{background:#fff1d4;color:#271807}
 .reading .gradient-text{background:none;color:#ffce91;-webkit-text-fill-color:#ffce91}
-.reading #projects [role=group] button{background:none;border-radius:0;border:0;border-bottom:1px solid #ffce9140;color:#ded6cd;font-weight:400;padding:7px 6px}
-.reading #projects [role=group] button:is(:hover,[aria-pressed=true]){border-color:#ffcf93;color:#ffcf93}
+
+
 .reading #projects .card-surface>div:last-child:not(:first-child){padding-inline:0}
 .reading :is(#projects,#contact,#about,#github,#ai-lab,#cv) .grid:is([class*="lg:grid-cols-"],[class*="md:grid-cols-3"]){grid-template-columns:minmax(0,1fr)}
 .reading input,.reading textarea,.reading select{color:#ffefd9;background:#0a1421;border-color:#ffdcac44}
@@ -391,3 +391,17 @@ body:has(main[data-room]) .fixed.bottom-10 .font-display{font-size:20px}
 .reading #projects>div:has(>button[aria-pressed]) button[aria-pressed=true]{color:#ffcf93;border-color:#ffcf93}
 .reading>section>div>div:has(>.eyebrow)>h2{font-size:clamp(34px,4.1vw,66px)!important}
 @media(max-width:960px){main:is([data-room=blog],[data-room=recruit]) .reading{padding-bottom:55px}}
+
+/* Controles do portfólio, incluindo os diálogos fora de main. */
+body:has(main[data-room]){--studio-gold:#ffbf69}
+body:has(main[data-room]) :is(.reading,[role=dialog],.fixed.bottom-10) :is(button,select,[role=button],a:is(.inline-flex,.btn-primary,.btn-accent,.btn-ghost,.rounded-full,[data-slot=button])){
+ border:1px solid var(--studio-gold);
+ border-radius:999px;
+}
+body:has(main[data-room]) :is(.reading,[role=dialog],.fixed.bottom-10) button:not(.btn-primary,.btn-ghost,.btn-accent,.absolute,[class*="size-"],[class*="w-"],[role=tab]){
+ padding-inline:12px;
+}
+body:has(main[data-room]) :is(.reading,[role=dialog],.fixed.bottom-10) :is(button,select,.btn-ghost):enabled:hover{box-shadow:inset 0 0 0 1px var(--studio-gold)}
+body:has(main[data-room]) .reading #projects button[aria-pressed]{padding:8px 13px;background:#050c1899;color:#ffefd6;min-height:40px}
+body:has(main[data-room]) .reading #projects button[aria-pressed=true]{background:var(--studio-gold);color:#211508}
+body:has(main[data-room]) .fixed.bottom-10 button[aria-label*="Kórtex"]{border-color:var(--studio-gold)}
