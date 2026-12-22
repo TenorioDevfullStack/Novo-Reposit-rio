@@ -69,7 +69,7 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
  return <Studio lang={lang} room={room} label={area?recruiting:labelsById[page]||""}>
  {room==="portfolio"&&Object.entries(labelsById).map(([id,name])=><a href={"#"+id} key={id}>{name}<span aria-hidden>↗</span></a>)}
  {area?<div className="space-y-6 py-10">
-          <div className="flex items-center justify-between gap-3"><a href={base+"/#portfolio"} className="text-sm text-primary">← {t("Full portfolio","Portafolio completo")}</a><Languages/></div>
+          <div className="flex items-center justify-between gap-3"><a href={base+"/#portfolio"} className="inline-flex text-sm text-primary">← {t("Full portfolio","Portafolio completo")}</a><Languages/></div>
           <p className="eyebrow">{recruiting} · Leandro Tenório</p>
           <h1 className="text-4xl font-semibold tracking-tight">{roleNames[area]}</h1>
           <nav className="flex flex-wrap gap-2">{(Object.keys(roles) as Role[]).map(key=><a key={key} href={base+"/recrutador/"+key} className={area===key?"btn-primary":"btn-ghost"} aria-current={area===key?"page":undefined}>{roleNames[key]}</a>)}</nav>
@@ -103,7 +103,7 @@ export default function International({lang,area}:{lang:"en"|"es";area?:Role}){
                   {p.images.length>0&&<div className="grid grid-cols-2 gap-2">{p.images.map((src,i)=><a key={src} target="_blank" rel="noopener noreferrer" href={src}><img loading="lazy" className="rounded-lg" src={src} alt={p.title+" · "+t("Image ","Imagen ")+(i+1)}/></a>)}</div>}
                 </details>
                 <div className="mt-auto flex flex-wrap gap-2">{summary[0].split(" · ").map(tag=><span className="chip" key={tag}>{tag}</span>)}</div>
-                <div className="flex flex-wrap gap-4 border-t border-border pt-3 text-sm font-semibold text-primary">
+                <div className="portfolio-actions flex flex-wrap gap-2 border-t border-border pt-3 text-sm font-semibold text-primary">
                   <a href={"/"+hash} target="_blank" rel="noopener noreferrer">{t("Full case study (Portuguese)","Caso completo (en portugués)")} ↗</a>
                   {p.links.github&&<a className="flex items-center gap-1" href={p.links.github} target="_blank" rel="noopener noreferrer"><Github size={15}/>GitHub</a>}
                   {p.links.demo&&<a href={p.links.demo} target="_blank" rel="noopener noreferrer">{t("Open app","Abrir aplicación")} ↗</a>}

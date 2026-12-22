@@ -93,7 +93,7 @@ export default async function Recruiter(props:Props){
           <p className="my-4 text-sm leading-relaxed text-muted-foreground">{summary}</p>
           {p.contribution&&<details className="mb-4 text-sm"><summary className="cursor-pointer font-medium text-primary">Minha contribuição na equipe</summary><p className="mt-2 leading-relaxed">{p.contribution}</p></details>}
           <div className="mt-auto flex flex-wrap gap-1.5">{p.tags.slice(0,3).map(t=><span key={t} className="chip">{t}</span>)}</div>
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4 text-sm font-semibold text-primary">
+          <div className="portfolio-actions mt-4 flex flex-wrap gap-2 border-t border-border pt-4 text-sm font-semibold text-primary">
             <a className="inline-flex items-center gap-1 hover:underline" href={"/"+projectHash(title)} aria-label={"Detalhes de "+title}>Detalhes <ArrowUpRight size={15}/></a>
             {p.links.github&&<a className="inline-flex items-center gap-1 hover:underline" href={p.links.github} target="_blank" rel="noopener noreferrer"><Github size={15}/>{p.links.githubLabel??"GitHub"}</a>}
             {p.links.demo&&<a className="hover:underline" href={p.links.demo} target="_blank" rel="noopener noreferrer">Abrir aplicação ↗</a>}

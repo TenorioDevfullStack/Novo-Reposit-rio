@@ -235,7 +235,7 @@ export function ProjectsSection() {
             <p className="mt-4 leading-relaxed text-muted-foreground">{projects[0].description}</p>
             <p className="mt-4 text-sm font-semibold">32 testes locais · 5 execuções documentadas</p>
             <div className="my-5 flex flex-wrap gap-2">{projects[0].tags.map(tag => <span key={tag} className="chip">{tag}</span>)}</div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <div className="portfolio-actions flex flex-wrap items-center gap-2">
               <a href={projectHash(projects[0].title)} aria-haspopup="dialog" className="btn-ghost">Explorar projeto <ArrowUpRight size={15} /></a>
               <RepositoryLink project={projects[0]} />
             </div>
@@ -267,7 +267,7 @@ export function ProjectsSection() {
                       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
                       {project.evidence && <p className="mt-3 text-xs font-semibold text-foreground">{project.evidence}</p>}
                       <div className="mt-auto flex flex-wrap gap-1.5 pt-5">{project.tags.slice(0, 3).map((tag) => <span key={tag} className="chip">{tag}</span>)}</div>
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <div className="portfolio-actions mt-3 flex flex-wrap items-center gap-2">
                         <a href={projectHash(project.title)} aria-haspopup="dialog" aria-label={`Explorar projeto ${project.title}`}
                           className="inline-flex min-h-11 after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary items-center gap-1 text-sm font-semibold text-primary">Explorar projeto <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
                         {project.links.demo && <a className="relative z-10 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline" href={project.links.demo} target="_blank" rel="noopener noreferrer">{project.demoLabel ?? "Abrir aplicação"} <ArrowUpRight size={15}/></a>}
@@ -319,7 +319,7 @@ export function ProjectsSection() {
                 
               </div>
             </DialogHeader>
-            <div className="sticky top-0 z-20 flex gap-4 border-y border-border bg-[#0c1624]/95 px-5 backdrop-blur sm:gap-8 sm:px-10">
+            <div className="project-chapters sticky top-0 z-20 flex flex-wrap gap-2 border-y border-border bg-[#0c1624]/95 p-2 backdrop-blur sm:px-10">
               {["Solução","Tecnologias","Resultados"].map((label,i)=><button type="button" key={label} aria-pressed={chapter===i} onClick={e=>{setChapter(i);e.currentTarget.parentElement?.parentElement?.scrollTo({top:0})}} className="min-h-12 border-b-2 border-transparent text-xs font-medium text-muted-foreground aria-pressed:border-primary aria-pressed:text-primary sm:text-sm">{label}</button>)}
             </div>
             <div key={chapter} className="animate-fade-in space-y-5 px-5 py-6 leading-relaxed sm:px-10">
@@ -334,7 +334,7 @@ export function ProjectsSection() {
                           <CarouselItem key={`${src}-${i}`}>
                             <button
                               type="button"
-                              className="group/image w-full text-left"
+                              className="project-preview group/image w-full text-left"
                               onClick={() => openLightbox(i)}
                               aria-label={`Ampliar imagem ${i + 1} do projeto ${selected.title}`}
                             >
@@ -383,7 +383,7 @@ export function ProjectsSection() {
               </>}
             </div>
           </div>
-          <nav aria-label="Navegar entre projetos" className="flex shrink-0 items-center justify-between border-t border-border bg-[#080f1a] px-4 py-2 text-sm text-primary sm:px-9">
+          <nav aria-label="Navegar entre projetos" className="flex flex-wrap gap-1 shrink-0 items-center justify-between border-t border-border bg-[#080f1a] px-4 py-2 text-sm text-primary sm:px-9">
             <button type="button" className="flex min-h-11 items-center" onClick={()=>browse(-1)}><ChevronLeft size={17}/>Anterior</button>
             <span aria-live="polite" className="font-mono text-xs">{position+1} / {collection.length}</span>
             <button type="button" className="flex min-h-11 items-center" onClick={()=>browse(1)}>Próximo<ChevronRight size={17}/></button>
