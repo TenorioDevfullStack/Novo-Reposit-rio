@@ -85,3 +85,74 @@ export const summaries:Record<string,[string,string,string]>={
     "Control de inventario e informes exportables para equipos de mantenimiento, inspirado en mi experiencia con la gestión de materiales."
   ]
 }
+
+export const projectNotes:Record<string,[string,string]> = {
+  "Onde Descartar SP": [
+    "Compare accepted materials and estimate debris volume from pile dimensions. Synced guides work offline. Maps and routes require a connection.",
+    "Compara los materiales admitidos y estima el volumen de escombros según las dimensiones de la pila. Las guías sincronizadas funcionan sin conexión. El mapa y las rutas requieren internet."
+  ],
+  "Bancada de Comandos": [
+    "Exercises progress from three-phase power to a direct-on-line starter with a holding circuit. Test a 24 V DC supply and verify each terminal before advancing.",
+    "Los ejercicios van desde la alimentación trifásica hasta el arranque directo con enclavamiento. Prueba una fuente de 24 V CC y verifica cada borne antes de avanzar."
+  ],
+  "Radar Shopee": [
+    "Scheduled requests use the Shopee affiliate API. Sub IDs track traffic sources, and a local log enforces posting limits.",
+    "Las consultas programadas usan la API de afiliados de Shopee. Los identificadores secundarios indican el origen de las visitas y un registro local controla el límite de publicaciones."
+  ],
+  "Brotália": [
+    "Weather affects watering and growth. Four villagers have daily routines. Artwork comes from Daniel Diggle’s Sunnyside World pack.",
+    "El clima afecta al riego y al crecimiento. Cuatro habitantes siguen rutinas diarias. Los gráficos proceden de Sunnyside World, de Daniel Diggle."
+  ],
+  "Empório da Música AI": [
+    "Code checks discounts against a fixed catalog. Policy answers cite manual sections and pages. Five recorded Groq runs cover tool calls, invalid arguments and escalation.",
+    "El código verifica los descuentos en un catálogo fijo. Las respuestas sobre políticas citan secciones y páginas del manual. Cinco ejecuciones con Groq documentan las herramientas, los argumentos no válidos y la derivación de consultas."
+  ],
+  "SmartDev AI": [
+    "A persistent queue, duplicate detection and audit logs support human handoff. The Docker stack includes MongoDB, PostgreSQL, Redis and a proxy.",
+    "Una cola persistente, la detección de duplicados y los registros de auditoría permiten transferir conversaciones a una persona. Docker integra MongoDB, PostgreSQL, Redis y un proxy."
+  ],
+  "Ouvido de Máquina": [
+    "Compare alerts against the same audio signal. This FIAP Global Solution project from the second half of 2026 addresses UN Sustainable Development Goal 9.",
+    "Compara las alertas sobre una misma señal de audio. Este proyecto de Global Solution de FIAP del segundo semestre de 2026 se vincula con el ODS 9."
+  ],
+  "Energy Intelligence AI": [
+    "Anomaly alerts are checked against known events. Power forecasts use time-based validation and baseline comparisons. FastAPI and Streamlit share an inference pipeline.",
+    "Las alertas se contrastan con eventos conocidos. Los pronósticos de potencia usan validación temporal y modelos de referencia. FastAPI y Streamlit comparten el proceso de inferencia."
+  ],
+  "SmartPrice AI": [
+    "The public ITBI data yielded a mean absolute error of R$212,500 and an R² of 0.7157 on a later test period. The dashboard includes estimates and model diagnostics.",
+    "Con datos públicos del ITBI, el error absoluto medio fue de 212.500 reales y el R² de 0,7157 en el período de prueba posterior. El panel incluye estimaciones y diagnósticos del modelo."
+  ],
+  "FarmTech Solutions — Fase 7": [
+    "Tests checked normal and critical readings on EC2, email alert delivery and agreement between the dashboard and the simulator.",
+    "Las pruebas verificaron las lecturas normales y críticas en EC2, la recepción de alertas por correo y la coincidencia entre el panel y el simulador."
+  ],
+  "Visão Computacional — YOLO + CNN": [
+    "The custom YOLO model achieved mAP@0.5 of 0.995 and mAP@0.5:0.95 of 0.920. The analysis examines overfitting risks on a small dataset.",
+    "El modelo YOLO personalizado alcanzó un mAP@0.5 de 0,995 y un mAP@0.5:0.95 de 0,920. El análisis examina el riesgo de sobreajuste con pocos datos."
+  ],
+  "AstroMonitor": [
+    "Gradient boosting estimates fire risk. Satellite heat maps and NDVI support analysis, validated using 2024 INPE data from the Pantanal.",
+    "El modelo de gradient boosting estima el riesgo de incendio. El análisis usa mapas térmicos y NDVI, con validación mediante datos del INPE del Pantanal de 2024."
+  ],
+  "SafeHarvest AI": [
+    "The gradient boosting model reached 97.9% accuracy. A Flask API provides user-specific dashboards and a risk score from 0 to 100 for each machine.",
+    "El modelo de gradient boosting alcanzó un 97,9 % de exactitud. Una API de Flask ofrece paneles por perfil y una puntuación de riesgo de 0 a 100 por máquina."
+  ],
+  "Vitrine": [
+    "Checkout rolls back failed transactions. Orders retain a snapshot of prices while carts use current prices. Reports use MongoDB aggregation pipelines.",
+    "Si falla el pago, la transacción se revierte. Los pedidos conservan los precios originales y el carrito usa los actuales. Los informes emplean agregaciones de MongoDB."
+  ],
+  "ImobAI": [
+    "Image analysis identifies property features. Users can choose the tone of the generated caption.",
+    "El análisis de imágenes identifica características del inmueble. Se puede elegir el tono de la descripción generada."
+  ],
+  "ObraGest": [
+    "The dashboard combines project data using PostgreSQL and Prisma and includes settings and administration views.",
+    "El panel integra los datos de los proyectos con PostgreSQL y Prisma e incluye vistas de configuración y administración."
+  ],
+  "StockManager": [
+    "Materials are registered by SKU and location. The dashboard displays stock metrics and alerts, and reports can be exported as CSV files.",
+    "Los materiales se registran por SKU y ubicación. El panel muestra indicadores y alertas de inventario, y los informes se exportan en formato CSV."
+  ]
+}

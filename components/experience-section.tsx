@@ -5,34 +5,37 @@ import { CheckCircle2 } from "lucide-react"
 
 import { SectionHead } from "@/components/section-head"
 
-const experiences = [
-  {
-    role: "Transição para Dados & IA",
-    company: "FIAP — Tecnólogo em Inteligência Artificial",
-    period: "2026 — atual",
-    statusText: "em formação",
-    summary:
-      "Aplico o perfil analítico da área técnica a projetos de dados e IA, com base em Ciência de Dados, estatística, Python e Machine Learning.",
-    skills: [
-      "Análise exploratória e preditiva de dados",
-      "Coleta, integração e tratamento de dados",
-      "Fundamentos de ML e projetos hands-on",
-    ],
-    tags: ["Ciência de Dados", "Machine Learning", "Estatística", "Python"],
-  },
-  {
-    role: "Líder de manutenção",
-    company: "Quality Air · operação da Galeria Magalu",
-    period: "São Paulo",
-    statusText: "experiência",
-    summary:
-      "Coordeno a equipe de manutenção predial e acompanho ordens de serviço, inspeções e materiais. Dessa rotina vieram problemas que explorei no StockManager e no Ouvido de Máquina.",
-    skills: ["Distribuição e acompanhamento de ordens de serviço", "Organização de materiais, inspeções e relatórios"],
-    tags: ["Liderança de equipe", "Manutenção predial"],
-  },
-]
+import { useCopy } from "./languages"
 
 export function ExperienceSection() {
+  const tr = useCopy()
+  const experiences = [
+    {
+      role: tr("Transição para dados e IA", "Transition to data and AI", "Transición al área de datos e IA"),
+      company: tr("FIAP — Tecnólogo em Inteligência Artificial", "FIAP — Undergraduate degree in Artificial Intelligence", "FIAP — Carrera de Inteligencia Artificial"),
+      period: tr("2026 — atual", "2026 – present", "2026 – actualidad"),
+      statusText: tr("em formação", "in progress", "en curso"),
+      summary:
+        tr("Aplico o perfil analítico da área técnica a projetos de dados e IA, com base em Ciência de Dados, estatística, Python e Machine Learning.", "I apply the analytical skills I gained in technical roles to data science and AI projects using statistics, Python and machine learning.", "Aplico las habilidades analíticas que adquirí en el área técnica a proyectos de ciencia de datos e IA con estadística, Python y aprendizaje automático."),
+      skills: [
+        tr("Análise exploratória e preditiva de dados", "Exploratory and predictive data analysis", "Análisis exploratorio y predictivo de datos"),
+        tr("Coleta, integração e tratamento de dados", "Data collection, integration and cleaning", "Recopilación, integración y limpieza de datos"),
+        tr("Fundamentos de aprendizado de máquina e projetos práticos", "Machine learning fundamentals and practical projects", "Fundamentos de aprendizaje automático y proyectos prácticos"),
+      ],
+      tags: [tr("Ciência de Dados", "Data science", "Ciencia de datos"), tr("Machine Learning", "Machine learning", "Aprendizaje automático"), tr("Estatística", "Statistics", "Estadística"), "Python"],
+    },
+    {
+      role: tr("Líder de manutenção", "Maintenance team leader", "Líder del equipo de mantenimiento"),
+      company: tr("Quality Air · operação da Galeria Magalu", "Quality Air · Galeria Magalu operations", "Quality Air · Operaciones en Galeria Magalu"),
+      period: "São Paulo",
+      statusText: tr("experiência", "work experience", "experiencia laboral"),
+      summary:
+        tr("Coordeno a equipe de manutenção predial e acompanho ordens de serviço, inspeções e materiais. Dessa rotina vieram problemas que explorei no StockManager e no Ouvido de Máquina.", "I lead the building maintenance team and track work orders, inspections and supplies. I explored challenges from this work in StockManager and Ouvido de Máquina.", "Coordino el equipo de mantenimiento de edificios y superviso las órdenes de trabajo, las inspecciones y los materiales. En StockManager y Ouvido de Máquina exploré problemas que surgieron en esta labor."),
+      skills: [tr("Distribuição e acompanhamento de ordens de serviço", "Assigning and tracking work orders", "Asignación y seguimiento de órdenes de trabajo"), tr("Organização de materiais, inspeções e relatórios", "Organizing supplies, inspections and reports", "Organización de materiales, inspecciones e informes")],
+      tags: [tr("Liderança de equipe", "Team leadership", "Liderazgo de equipos"), tr("Manutenção predial", "Building maintenance", "Mantenimiento de edificios")],
+    },
+  ]
+
   const { ref, isVisible } = useScrollAnimation()
 
   return (
@@ -44,13 +47,13 @@ export function ExperienceSection() {
       >
         <SectionHead
           index="03"
-          label="Trajetória"
+          label={tr("Trajetória", "Experience", "Trayectoria")}
           title={
             <>
-              Experiência e <span className="gradient-text">transição de carreira</span>
+              {tr("Experiência e ", "Experience and ", "Experiencia y ")}<span className="gradient-text">{tr("transição de carreira", "career change", "cambio de carrera")}</span>
             </>
           }
-          subtitle="Da elétrica/eletrônica para Dados e IA: o perfil analítico de uma carreira técnica somado à formação em Ciência de Dados e ML na FIAP."
+          subtitle={tr("Combino minha experiência em elétrica e eletrônica com os estudos de ciência de dados e aprendizado de máquina na FIAP.", "I combine my background in electrical work and electronics with my studies in data science and machine learning at FIAP.", "Combino mi experiencia en electricidad y electrónica con mis estudios de ciencia de datos y aprendizaje automático en FIAP.")}
         />
 
         <div className="relative space-y-6 before:absolute before:left-[7px] before:top-2 before:hidden before:h-[calc(100%-1rem)] before:w-px before:bg-border md:before:block md:pl-10">
@@ -82,7 +85,7 @@ export function ExperienceSection() {
                 <p className="mt-5 text-base leading-relaxed text-muted-foreground">{exp.summary}</p>
 
                 <div className="mt-6 space-y-3 border-t border-border pt-6">
-                  <h4 className="eyebrow">Competências</h4>
+                  <h4 className="eyebrow">{tr("Competências", "Skills", "Competencias")}</h4>
                   <ul className="space-y-2 text-sm text-muted-foreground">
                     {exp.skills.map((item) => (
                       <li key={item} className="flex gap-2">

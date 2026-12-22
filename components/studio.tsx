@@ -5,10 +5,6 @@ import { useEffect, useRef, useState } from "react"
 import { SlidersHorizontal, Pause, Play, ArrowDownRight, ArrowUpRight, Volume2, VolumeX, X } from "lucide-react"
 import styles from "./studio.module.css"
 
-const grade = [
-["Fundamentos e desafios de IA","Sensores e sistemas computacionais","Ciência e modelagem de dados","Aprendizado de máquina e otimização","Segurança cibernética aplicada à IA","Serviços cognitivos na nuvem","Redes neurais profundas e algoritmos genéticos","Lógica e algoritmos em Python","Estatística com R e Python","Sociedade e sustentabilidade"],
-["IA generativa e redes avançadas","Interfaces web e aplicativos móveis","Visão computacional","Robótica, IoT e IA embarcada","IA e computação quântica","Clusters, arquiteturas neuromórficas e supercomputação","Linguagem natural, chatbots e agentes virtuais","Automação robótica de processos","Governança de IA e análise de negócios"]
-]
 import { Languages } from "@/components/languages"
 
 // Continuous layers share a clock. Only their gains change between rooms.
@@ -108,7 +104,12 @@ function makeMix(ac:AudioContext){
 
 export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",room:string,label:string,children:React.ReactNode}){
  const t=(pt:string,en:string,es:string)=>lang==="pt"?pt:lang==="en"?en:es
+const grade = [
+[t("Fundamentos e desafios de IA", "AI fundamentals and challenges", "Fundamentos y desafíos de la IA"),t("Sensores e sistemas computacionais", "Sensors and computer systems", "Sensores y sistemas informáticos"),t("Ciência e modelagem de dados", "Data science and modeling", "Ciencia y modelado de datos"),t("Aprendizado de máquina e otimização", "Machine learning and optimization", "Aprendizaje automático y optimización"),t("Segurança cibernética aplicada à IA", "Cybersecurity for AI", "Ciberseguridad aplicada a la IA"),t("Serviços cognitivos na nuvem", "Cloud cognitive services", "Servicios cognitivos en la nube"),t("Redes neurais profundas e algoritmos genéticos", "Deep neural networks and genetic algorithms", "Redes neuronales profundas y algoritmos genéticos"),t("Lógica e algoritmos em Python", "Logic and algorithms in Python", "Lógica y algoritmos en Python"),t("Estatística com R e Python", "Statistics with R and Python", "Estadística con R y Python"),t("Sociedade e sustentabilidade", "Society and sustainability", "Sociedad y sostenibilidad")],
+[t("IA generativa e redes avançadas", "Generative AI and advanced networks", "IA generativa y redes avanzadas"),t("Interfaces web e aplicativos móveis", "Web interfaces and mobile apps", "Interfaces web y aplicaciones móviles"),t("Visão computacional", "Computer vision", "Visión artificial"),t("Robótica, IoT e IA embarcada", "Robotics, IoT and embedded AI", "Robótica, IoT e IA integrada"),t("IA e computação quântica", "AI and quantum computing", "IA y computación cuántica"),t("Clusters, arquiteturas neuromórficas e supercomputação", "Clusters, neuromorphic architectures and supercomputing", "Clústeres, arquitecturas neuromórficas y supercomputación"),t("Linguagem natural, chatbots e agentes virtuais", "Natural language, chatbots and virtual agents", "Lenguaje natural, chatbots y agentes virtuales"),t("Automação robótica de processos", "Robotic process automation", "Automatización robótica de procesos"),t("Governança de IA e análise de negócios", "AI governance and business analytics", "Gobernanza de la IA y análisis empresarial")]
+]
  const base=lang==="pt"?"":"/"+lang
+ useEffect(()=>{document.documentElement.lang=lang==="pt"?"pt-BR":lang},[lang])
  const standalone=room==="blog"||room==="recruit"
  const order=["projects","about","ai-lab","experience","tech","github","cv","contact"]
  const idx=order.indexOf(room)
@@ -187,7 +188,7 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  e.currentTarget.style.setProperty("--dy",(((e.clientY-r.top)/r.height-.5)*-10)+"px")
  }}>
  {current&&(cover?<div className={styles.art}><Image src={`/estudio-sp${suffix}.png`} alt="" fill priority sizes="100vw" style={{objectFit:"cover"}}/>{fx}</div>:!menu?<div key={"view"+room} className={styles.window} aria-hidden="true"><div>{fx}</div></div>:<div key={"art"+room} className={styles.back}><Image alt="" src={`/ambientes${suffix}.png`} fill sizes="200vw" />{fx}</div>)}
- <div className={styles.top}>{cover?<span>São Paulo · Brasil</span>:<a href={standalone?base+"/#portfolio":menu?"#home":"#portfolio"}>← {menu?t("Início","Home","Inicio"):t("Menu","Menu","Menú")}</a>}
+ <div className={styles.top}>{cover?<span>São Paulo · {t("Brasil","Brazil","Brasil")}</span>:<a href={standalone?base+"/#portfolio":menu?"#home":"#portfolio"}>← {menu?t("Início","Home","Inicio"):t("Menu","Menu","Menú")}</a>}
  {!cover&&<span>{menu?t("Portfólio","Portfolio","Portafolio"):label}</span>}
  <div className={styles.controls}><button type="button" className={styles.motion} aria-label={motion} title={motion} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={16}/>:<Pause size={16}/>}</button><button type="button" className={styles.motion} aria-label={mixTitle} title={mixTitle} onClick={()=>settings.current?.showModal()}><SlidersHorizontal size={16}/></button><button onClick={toggle} aria-pressed={playing}>{playing?<Volume2 size={17}/>:<VolumeX size={17}/>}{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button></div></div>
  <div key={room} ref={focus} tabIndex={-1} className={cover?styles.copy:menu?styles.menu:styles.detail}>
@@ -195,7 +196,7 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  <h1>Leandro<br/><em>Tenório<span>.</span></em></h1>
  <p>{t("Graduando em","Studying","Estudiante de")} <strong>{t("Inteligência Artificial","Artificial Intelligence","Inteligencia Artificial")}</strong> {t("na","at","en")} <strong>FIAP</strong>. {t("O curso combina machine learning, IA generativa e processamento de linguagem natural para desenvolver sistemas inteligentes.","The program combines machine learning, generative AI and natural language processing to build intelligent systems.","La carrera combina aprendizaje automático, IA generativa y procesamiento del lenguaje natural para crear sistemas inteligentes.")}</p>
  <div className={styles.actions}><a href="#portfolio">{t("Entrar no portfólio","Enter portfolio","Entrar al portafolio")} <ArrowDownRight size={18}/></a>
- {lang==="pt"?<button onClick={()=>panel.current?.showModal()}>Minha formação <ArrowUpRight size={17}/></button>:<button onClick={()=>location.hash="about"}>{t("Formação","Education","Formación")} ↗</button>}</div>
+ <button onClick={()=>panel.current?.showModal()}>{t("Minha formação","Education","Formación")} <ArrowUpRight size={17}/></button></div>
  </>:menu?<><div className={styles.directory}><h1>Leandro <em>Tenório.</em></h1>
  <p>{t("Desenvolvo aplicações web, automações e ferramentas de IA. Aqui você pode testar minhas ideias e conhecer minha trajetória.","I build web apps, automations and AI tools. Explore my work and try my experiments.","Desarrollo aplicaciones web, automatizaciones y herramientas de IA. Explora mis proyectos y prueba mis experimentos.")}</p>
  <nav aria-label={t("Seções do portfólio","Portfolio sections","Secciones del portafolio")}>{children}</nav></div>
@@ -220,19 +221,19 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  <button onClick={toggle} style={{marginTop:12}}>{failed?t("Tentar áudio","Retry","Reintentar"):playing?t("Pausar som","Pause","Pausar"):t("Ativar som","Sound on","Activar sonido")}</button>
  </article></dialog>
  <dialog className={styles.panel} ref={panel} aria-labelledby="fiap-titulo" onClick={e=>{if(e.target===panel.current)panel.current.close()}}>
- <article><div className={styles.row}><span>FIAP · Em andamento</span><button aria-label="Fechar formação" onClick={()=>panel.current?.close()}><X size={19}/></button></div>
- <h2 id="fiap-titulo">Inteligência Artificial</h2>
- <p>Curso Superior de Tecnologia · 2 anos · 2.000 horas-aula</p>
- <p>Minha previsão de conclusão é dezembro de 2027.</p>
- <h3>O que estudo</h3>
- <p>O curso ensina a criar sistemas que aprendem com dados. Entre as aplicações estão assistentes que interpretam perguntas em linguagem natural e modelos que reconhecem padrões em imagens.</p>
- <p>A graduação também aborda deep learning, modelos de linguagem (LLMs), automação de processos, coleta de dados com sensores (IoT) e publicação de aplicações na nuvem. Segurança e ética fazem parte dessa formação.</p>
- <h3>Grade de referência</h3>
- <p>A FIAP divulga a matriz de 2027–2028. As disciplinas da minha turma podem variar.</p>
- {grade.map((lista,i)=><details key={i}><summary>{i+1}º ano · {lista.length} disciplinas</summary><ul>{lista.map(t=><li key={t}>{t}</li>)}</ul></details>)}
- <details><summary>Ferramentas e tecnologias do curso</summary><p>Python, R, C/C++, React, NumPy, Pandas, scikit-learn, TensorFlow, PyTorch, Keras, OpenCV, YOLO, Streamlit, Dash, Arduino IDE, Node-RED, AWS e Oracle Academy.</p></details>
- <details><summary>Certificações previstas</summary><p>A FIAP prevê qualificações em Python para sistemas inteligentes, modelagem de dados para IA, desenvolvimento de sistemas embarcados e IA avançada e generativa. A emissão depende do desempenho acadêmico e ocorre ao fim do ano letivo.</p></details>
- <a href="https://www.fiap.com.br/graduacao/tecnologo/inteligencia-artificial/" target="_blank" rel="noopener noreferrer">Consultar o curso na FIAP ↗</a>
+ <article><div className={styles.row}><span>{t("FIAP · Em andamento", "FIAP · In progress", "FIAP · En curso")}</span><button aria-label={t("Fechar formação","Close education details","Cerrar formación")} onClick={()=>panel.current?.close()}><X size={19}/></button></div>
+ <h2 id="fiap-titulo">{t("Inteligência Artificial", "Artificial Intelligence", "Inteligencia Artificial")}</h2>
+ <p>{t("Curso Superior de Tecnologia · 2 anos · 2.000 horas-aula", "Undergraduate technology degree · 2 years · 2,000 class hours", "Carrera tecnológica de grado superior · 2 años · 2000 horas lectivas")}</p>
+ <p>{t("Minha previsão de conclusão é dezembro de 2027.", "I expect to graduate in December 2027.", "Tengo previsto graduarme en diciembre de 2027.")}</p>
+ <h3>{t("O que estudo", "What I study", "Qué estudio")}</h3>
+ <p>{t("O curso ensina a criar sistemas que aprendem com dados. Entre as aplicações estão assistentes que interpretam perguntas em linguagem natural e modelos que reconhecem padrões em imagens.", "The program covers systems that learn from data, including assistants that interpret natural language questions and models that recognize patterns in images.", "La carrera aborda sistemas que aprenden de los datos, como asistentes que interpretan preguntas en lenguaje natural y modelos que reconocen patrones en imágenes.")}</p>
+ <p>{t("A graduação também aborda deep learning, modelos de linguagem (LLMs), automação de processos, coleta de dados com sensores (IoT) e publicação de aplicações na nuvem. Segurança e ética fazem parte dessa formação.", "I also study deep learning, large language models (LLMs), process automation, sensor data collection (IoT), cloud deployment, security and ethics.", "También estudio aprendizaje profundo, grandes modelos de lenguaje (LLM), automatización de procesos, recopilación de datos con sensores (IoT), despliegue en la nube, seguridad y ética.")}</p>
+ <h3>{t("Grade de referência", "Sample curriculum", "Plan de estudios de referencia")}</h3>
+ <p>{t("A FIAP divulga a matriz de 2027–2028. As disciplinas da minha turma podem variar.", "FIAP publishes the 2027–2028 curriculum. Courses for my cohort may differ.", "FIAP publica el plan de estudios de 2027–2028. Las asignaturas de mi promoción pueden variar.")}</p>
+ {grade.map((lista,i)=><details key={i}><summary>{t(`${i+1}º ano · ${lista.length} disciplinas`,`Year ${i+1} · ${lista.length} courses`,`${i+1}.º año · ${lista.length} asignaturas`)}</summary><ul>{lista.map(t=><li key={t}>{t}</li>)}</ul></details>)}
+ <details><summary>{t("Ferramentas e tecnologias do curso", "Tools and technologies", "Herramientas y tecnologías")}</summary><p>{t("Python, R, C/C++, React, NumPy, Pandas, scikit-learn, TensorFlow, PyTorch, Keras, OpenCV, YOLO, Streamlit, Dash, Arduino IDE, Node-RED, AWS e Oracle Academy.", "Python, R, C/C++, React, NumPy, pandas, scikit-learn, TensorFlow, PyTorch, Keras, OpenCV, YOLO, Streamlit, Dash, Arduino IDE, Node-RED, AWS and Oracle Academy.", "Python, R, C/C++, React, NumPy, pandas, scikit-learn, TensorFlow, PyTorch, Keras, OpenCV, YOLO, Streamlit, Dash, Arduino IDE, Node-RED, AWS y Oracle Academy.")}</p></details>
+ <details><summary>{t("Certificações previstas", "Planned certifications", "Certificaciones previstas")}</summary><p>{t("A FIAP prevê qualificações em Python para sistemas inteligentes, modelagem de dados para IA, desenvolvimento de sistemas embarcados e IA avançada e generativa. A emissão depende do desempenho acadêmico e ocorre ao fim do ano letivo.", "FIAP offers qualifications in Python for intelligent systems, AI data modeling, embedded systems development, and advanced and generative AI. Certificates are awarded at the end of the academic year based on academic performance.", "FIAP ofrece certificaciones en Python para sistemas inteligentes, modelado de datos para IA, desarrollo de sistemas integrados e IA avanzada y generativa. Se otorgan al finalizar el año académico según el rendimiento.")}</p></details>
+ <a href="https://www.fiap.com.br/graduacao/tecnologo/inteligencia-artificial/" target="_blank" rel="noopener noreferrer">{t("Consultar o curso na FIAP ↗", "View the program at FIAP ↗", "Consultar la carrera en FIAP ↗")}</a>
  </article></dialog>
  </main>
 }

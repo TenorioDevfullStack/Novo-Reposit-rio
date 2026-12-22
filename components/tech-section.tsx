@@ -28,57 +28,60 @@ type BrandData = { title: string; hex: string; path: string }
 type Tool = { label: string; brand?: BrandData; mono?: string }
 type Category = { category: string; icon: LucideIcon; items: Tool[] }
 
-const technologies: Category[] = [
-  {
-    category: "IA generativa e dados",
-    icon: Database,
-    items: [
-      { label: "Python", brand: siPython },
-      { label: "Chamadas de ferramentas via Groq", mono: "API" },
-      { label: "Recuperação textual com BM25", mono: "RAG" },
-      { label: "Pandas", brand: siPandas },
-      { label: "NumPy", brand: siNumpy },
-      { label: "R", brand: siR },
-      { label: "SQL", mono: "SQL" },
-      { label: "JS / TS", brand: siTypescript },
-    ],
-  },
-  {
-    category: "Ciência de Dados & ML",
-    icon: BarChart3,
-    items: [
-      { label: "Scikit-learn", brand: siScikitlearn },
-      { label: "Estatística & probabilidade", mono: "σ" },
-      { label: "Análise exploratória e preditiva", mono: "EDA" },
-      { label: "Regressão & árvores", mono: "↗" },
-    ],
-  },
-  {
-    category: "Bancos de Dados",
-    icon: Server,
-    items: [
-      { label: "PostgreSQL", brand: siPostgresql },
-      { label: "MongoDB", brand: siMongodb },
-      { label: "Prisma (ORM)", brand: siPrisma },
-      { label: "Modelagem & coleta", mono: "⌗" },
-    ],
-  },
-  {
-    category: "Ferramentas & DevOps",
-    icon: Wrench,
-    items: [
-      { label: "Git / GitHub", brand: siGithub },
-      { label: "Docker", brand: siDocker },
-      { label: "Vercel", brand: siVercel },
-      { label: "Node.js", brand: siNodedotjs },
-      { label: "React", brand: siReact },
-      { label: "Next.js", brand: siNextdotjs },
-      { label: "Scrum", mono: "⟳" },
-    ],
-  },
-]
+import { useCopy } from "./languages"
 
 export function TechSection() {
+  const tr = useCopy()
+  const technologies: Category[] = [
+    {
+      category: tr("IA generativa e dados", "Generative AI and data", "IA generativa y datos"),
+      icon: Database,
+      items: [
+        { label: "Python", brand: siPython },
+        { label: tr("Chamadas de ferramentas via Groq", "Tool calling with Groq", "Uso de herramientas con Groq"), mono: "API" },
+        { label: tr("Recuperação textual com BM25", "Text retrieval with BM25", "Búsqueda de texto con BM25"), mono: "RAG" },
+        { label: "pandas", brand: siPandas },
+        { label: "NumPy", brand: siNumpy },
+        { label: "R", brand: siR },
+        { label: "SQL", mono: "SQL" },
+        { label: "JS / TS", brand: siTypescript },
+      ],
+    },
+    {
+      category: tr("Ciência de dados e aprendizado de máquina", "Data science and machine learning", "Ciencia de datos y aprendizaje automático"),
+      icon: BarChart3,
+      items: [
+        { label: "scikit-learn", brand: siScikitlearn },
+        { label: tr("Estatística e probabilidade", "Statistics and probability", "Estadística y probabilidad"), mono: "σ" },
+        { label: tr("Análise exploratória e preditiva", "Exploratory and predictive analysis", "Análisis exploratorio y predictivo"), mono: "EDA" },
+        { label: tr("Regressão e árvores de decisão", "Regression and decision trees", "Regresión y árboles de decisión"), mono: "↗" },
+      ],
+    },
+    {
+      category: tr("Bancos de dados", "Databases", "Bases de datos"),
+      icon: Server,
+      items: [
+        { label: "PostgreSQL", brand: siPostgresql },
+        { label: "MongoDB", brand: siMongodb },
+        { label: "Prisma (ORM)", brand: siPrisma },
+        { label: tr("Modelagem e coleta de dados", "Data modeling and collection", "Modelado y recopilación de datos"), mono: "⌗" },
+      ],
+    },
+    {
+      category: tr("Ferramentas e DevOps", "Tools and DevOps", "Herramientas y DevOps"),
+      icon: Wrench,
+      items: [
+        { label: "Git / GitHub", brand: siGithub },
+        { label: "Docker", brand: siDocker },
+        { label: "Vercel", brand: siVercel },
+        { label: "Node.js", brand: siNodedotjs },
+        { label: "React", brand: siReact },
+        { label: "Next.js", brand: siNextdotjs },
+        { label: "Scrum", mono: "⟳" },
+      ],
+    },
+  ]
+
   const { ref, isVisible } = useScrollAnimation()
 
   return (
@@ -90,13 +93,13 @@ export function TechSection() {
       >
         <SectionHead
           index="04"
-          label="Stack"
+          label={tr("Tecnologias", "Technologies", "Tecnologías")}
           title={
             <>
-              Ferramentas e <span className="gradient-text">capacidades técnicas</span>
+              {tr("Ferramentas e ", "Tools and ", "Herramientas y ")}<span className="gradient-text">{tr("capacidades técnicas", "technical skills", "competencias técnicas")}</span>
             </>
           }
-          subtitle="Ferramentas que aplico em agentes de atendimento, análise de dados e machine learning."
+          subtitle={tr("Ferramentas que aplico em agentes de atendimento, análise de dados e machine learning.", "I use these tools to build customer service agents, analyze data and train machine learning models.", "Uso estas herramientas para crear agentes de atención al cliente, analizar datos y entrenar modelos de aprendizaje automático.")}
         />
 
         <div className="grid gap-5 sm:grid-cols-2">

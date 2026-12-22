@@ -6,14 +6,17 @@ import { Download, ExternalLink, FileText, FileType2 } from "lucide-react"
 import { SectionHead } from "@/components/section-head"
 import { cvPaths } from "@/lib/nav"
 
-const manifest = [
-  "Agentes de atendimento com Python e TypeScript",
-  "Formação em Inteligência Artificial na FIAP",
-  "Empório da Música AI, SmartDev AI e Ouvido de Máquina",
-  "Liderança de equipe e manutenção predial",
-]
+import { useCopy } from "./languages"
 
 export function CvSection() {
+  const tr = useCopy()
+  const manifest = [
+    tr("Agentes de atendimento com Python e TypeScript", "Customer service agents built with Python and TypeScript", "Agentes de atención al cliente con Python y TypeScript"),
+    tr("Formação em Inteligência Artificial na FIAP", "Artificial Intelligence studies at FIAP", "Formación en Inteligencia Artificial en FIAP"),
+    tr("Empório da Música AI, SmartDev AI e Ouvido de Máquina", "Empório da Música AI, SmartDev AI and Ouvido de Máquina", "Empório da Música AI, SmartDev AI y Ouvido de Máquina"),
+    tr("Liderança de equipe e manutenção predial", "Team leadership and building maintenance", "Liderazgo de equipos y mantenimiento de edificios"),
+  ]
+
   const { ref, isVisible } = useScrollAnimation()
 
   return (
@@ -25,9 +28,9 @@ export function CvSection() {
       >
         <SectionHead
           index="05"
-          label="Currículo"
-          title={<>Baixe meu currículo</>}
-          subtitle="Projetos, formação e experiência em uma página."
+          label={tr("Currículo", "CV", "CV")}
+          title={<>{tr("Baixe meu currículo", "Download my CV", "Descarga mi CV")}</>}
+          subtitle={tr("Projetos, formação e experiência em uma página.", "Projects, education and experience on one page. The files are in Portuguese.", "Proyectos, formación y experiencia en una página. Los archivos están en portugués.")}
         />
 
         <div className="card-surface overflow-hidden">
@@ -39,7 +42,7 @@ export function CvSection() {
                 </span>
                 <div>
                   <p className="font-display text-lg font-semibold text-foreground">CV — Leandro Tenório</p>
-                  <p className="text-sm text-primary">Engenharia de IA Júnior</p>
+                  <p className="text-sm text-primary">{tr("Engenheiro de IA júnior", "Junior AI Engineer", "Ingeniero júnior de IA")}</p>
                 </div>
               </div>
 
@@ -56,11 +59,11 @@ export function CvSection() {
             <div className="flex flex-col gap-3 lg:w-64">
               <a href={cvPaths.pdf} download className="btn-primary">
                 <Download size={16} />
-                Baixar PDF
+                {tr("Baixar PDF", "Download PDF", "Descargar PDF")}
               </a>
               <a href={cvPaths.docx} download className="btn-accent">
                 <FileType2 size={16} />
-                Baixar Word
+                {tr("Baixar Word", "Download Word file", "Descargar en Word")}
               </a>
               <a
                 href={cvPaths.pdf}
@@ -69,14 +72,14 @@ export function CvSection() {
                 className="btn-ghost"
               >
                 <ExternalLink size={15} />
-                Visualizar
+                {tr("Visualizar", "Preview", "Vista previa")}
               </a>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border px-6 py-4 text-sm">
-            <span>Currículo para vagas em Dados</span>
-            <a href={cvPaths.dataPdf} download className="text-primary underline">PDF de Dados</a>
-            <a href={cvPaths.dataDocx} download className="text-primary underline">Word de Dados</a>
+            <span>{tr("Currículo para vagas na área de dados", "CV for data roles", "CV para puestos en el área de datos")}</span>
+            <a href={cvPaths.dataPdf} download className="text-primary underline">{tr("Currículo de dados (PDF)", "Data CV (PDF)", "CV de datos (PDF)")}</a>
+            <a href={cvPaths.dataDocx} download className="text-primary underline">{tr("Currículo de dados (Word)", "Data CV (Word)", "CV de datos (Word)")}</a>
           </div>
         </div>
       </div>

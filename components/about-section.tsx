@@ -5,46 +5,49 @@ import { BarChart3, Boxes, CheckCircle2, Cpu, GraduationCap } from "lucide-react
 
 import { SectionHead } from "@/components/section-head"
 
-const capabilities = [
-  {
-    title: "Ciência de Dados & ML",
-    icon: BarChart3,
-    desc: "Exploro, trato e analiso dados para gerar insights e modelos com estatística e Machine Learning.",
-    items: ["Análise exploratória e preditiva", "Python, R e SQL"],
-  },
-  {
-    title: "Desenvolvimento de Aplicações",
-    icon: Boxes,
-    desc: "Construo aplicações web completas para coleta, integração e visualização de dados.",
-    items: ["Full Stack (React/Next.js, Node.js)", "Modelagem e integração de bancos"],
-  },
-]
-
-const education = [
-  {
-    title: "Tecnólogo em Inteligência Artificial",
-    institution: "FIAP",
-    status: "2026 — dez/2027 · em andamento",
-    topics: ["Machine Learning e Ciência de Dados", "IA Generativa e NLP"],
-    icon: GraduationCap,
-  },
-  {
-    title: "Dev Full Stack",
-    institution: "OneBitCode",
-    status: "concluído",
-    topics: ["Front-end com React/Next.js", "Back-end com Node.js"],
-    icon: GraduationCap,
-  },
-  {
-    title: "Técnico em Eletrônica",
-    institution: "Etec Zona Sul",
-    status: "2017 — 2019",
-    topics: ["Raciocínio lógico e método", "Atenção a detalhes e qualidade"],
-    icon: Cpu,
-  },
-]
+import { useCopy } from "./languages"
 
 export function AboutSection() {
+  const tr = useCopy()
+  const capabilities = [
+    {
+      title: tr("Ciência de dados e aprendizado de máquina", "Data science and machine learning", "Ciencia de datos y aprendizaje automático"),
+      icon: BarChart3,
+      desc: tr("Exploro, trato e analiso dados para gerar insights e modelos com estatística e Machine Learning.", "I clean and analyze data to identify patterns and build statistical and machine learning models.", "Depuro y analizo datos para identificar patrones y crear modelos estadísticos y de aprendizaje automático."),
+      items: [tr("Análise exploratória e preditiva", "Exploratory and predictive analysis", "Análisis exploratorio y predictivo"), tr("Python, R e SQL", "Python, R and SQL", "Python, R y SQL")],
+    },
+    {
+      title: tr("Desenvolvimento de aplicações", "Application development", "Desarrollo de aplicaciones"),
+      icon: Boxes,
+      desc: tr("Construo aplicações web completas para coleta, integração e visualização de dados.", "I build full-stack web applications to collect, integrate and visualize data.", "Desarrollo aplicaciones web completas para recopilar, integrar y visualizar datos."),
+      items: ["Full Stack (React/Next.js, Node.js)", tr("Modelagem e integração de bancos", "Database modeling and integration", "Modelado e integración de bases de datos")],
+    },
+  ]
+  
+  const education = [
+    {
+      title: tr("Tecnólogo em Inteligência Artificial", "Undergraduate degree in Artificial Intelligence", "Carrera de Inteligencia Artificial"),
+      institution: "FIAP",
+      status: tr("2026 — dez/2027 · em andamento", "2026 – Dec 2027 · in progress", "2026 – dic. de 2027 · en curso"),
+      topics: [tr("Machine Learning e Ciência de Dados", "Machine learning and data science", "Aprendizaje automático y ciencia de datos"), tr("IA Generativa e NLP", "Generative AI and natural language processing", "IA generativa y procesamiento del lenguaje natural")],
+      icon: GraduationCap,
+    },
+    {
+      title: tr("Desenvolvimento full stack", "Full-stack development", "Desarrollo full stack"),
+      institution: "OneBitCode",
+      status: tr("concluído", "completed", "finalizado"),
+      topics: [tr("Front-end com React/Next.js", "Front-end development with React and Next.js", "Desarrollo front-end con React y Next.js"), tr("Back-end com Node.js", "Back-end development with Node.js", "Desarrollo back-end con Node.js")],
+      icon: GraduationCap,
+    },
+    {
+      title: tr("Técnico em Eletrônica", "Technical diploma in electronics", "Técnico en electrónica"),
+      institution: "Etec Zona Sul",
+      status: "2017 — 2019",
+      topics: [tr("Raciocínio lógico e método", "Logical reasoning and systematic problem-solving", "Razonamiento lógico y resolución metódica de problemas"), tr("Atenção a detalhes e qualidade", "Attention to detail and quality", "Atención al detalle y a la calidad")],
+      icon: Cpu,
+    },
+  ]
+
   const { ref, isVisible } = useScrollAnimation()
 
   return (
@@ -54,15 +57,15 @@ export function AboutSection() {
           isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         }`}
       >
-        <SectionHead index="02" label="Perfil" title={<>Resumo profissional</>} />
+        <SectionHead index="02" label={tr("Perfil", "Profile", "Perfil")} title={<>{tr("Resumo profissional", "Professional summary", "Perfil profesional")}</>} />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr]">
           <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Estudo Inteligência Artificial na FIAP e venho da liderança de manutenção predial. Essa experiência orienta meus projetos de análise de energia e de triagem de falhas em equipamentos.
+              {tr("Estudo Inteligência Artificial na FIAP e venho da liderança de manutenção predial. Essa experiência orienta meus projetos de análise de energia e de triagem de falhas em equipamentos.", "I study Artificial Intelligence at FIAP. Leading a building maintenance team has shaped how I analyze energy use and investigate equipment faults.", "Estudio Inteligencia Artificial en FIAP. Mi experiencia al frente de un equipo de mantenimiento orienta mis proyectos de análisis del consumo energético y detección de fallos en equipos.")}
             </p>
             <p>
-              Busco oportunidades de <span className="font-medium text-primary">Engenharia de IA Júnior</span>. Desenvolvo agentes de atendimento, integro APIs e testo como as aplicações respondem quando faltam dados.
+              {tr( "Busco uma vaga de ", "I am looking for a role as a ", "Busco oportunidades como ")}<span className="font-medium text-primary">{tr("engenheiro de IA júnior", "junior AI engineer", "ingeniero júnior de IA")}</span>{tr(". Desenvolvo agentes de atendimento, integro APIs e testo como as aplicações respondem quando faltam dados.", ". I build customer service agents, integrate APIs and test how applications respond to missing data.", ". Desarrollo agentes de atención al cliente, integro API y pruebo cómo responden las aplicaciones cuando faltan datos.")}
             </p>
           </div>
 
@@ -93,7 +96,7 @@ export function AboutSection() {
         </div>
 
         <div className="space-y-5">
-          <p className="eyebrow">Formação</p>
+          <p className="eyebrow">{tr("Formação", "Education", "Formación")}</p>
           <div className="grid gap-5 md:grid-cols-3">
             {education.map((edu) => {
               const Icon = edu.icon

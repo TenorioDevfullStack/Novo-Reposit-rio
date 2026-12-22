@@ -70,7 +70,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
   const project=(title:string)=>section(title,projectHash(title).slice(1))
   const lab=section("AI Lab","ai-lab")
   const profile=section(tr("Perfil e formação","Profile & education","Perfil y formación"),"about")
-  const cv=section(tr("Currículo","Résumé","Currículum"),"cv")
+  const cv=section(tr("Currículo","CV","CV"),"cv")
   const contact=section(tr("Contato","Contact","Contacto"),"contact")
   const career=section(tr("Trajetória","Experience","Trayectoria"),"experience")
   const tech=section(tr("Tecnologias","Technologies","Tecnologías"),"tech")
@@ -80,7 +80,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
     {name:tr("Explorar dados e machine learning","Explore data & ML","Explorar datos y ML"),intro:tr("Compare a análise do som de bombas, a previsão de consumo elétrico e a estimativa de preços de imóveis.","Explore pump audio, power forecasting and property prices.","Explora el sonido de bombas, el consumo eléctrico y los precios inmobiliarios."),steps:[project("Ouvido de Máquina"),project("Energy Intelligence AI"),project("SmartPrice AI")]},
     {name:tr("Ver automação e IoT","See automation & IoT","Ver automatización e IoT"),intro:tr("Veja como uma leitura simulada vira um alerta na nuvem. Depois, explore publicações automáticas e a bancada virtual.","Follow sensor data to a cloud alert, then explore automation and simulation.","Sigue una lectura hasta la nube y explora automatización y simulación."),steps:[project("FarmTech Solutions — Fase 7"),project("Radar Shopee"),project("Bancada de Comandos")]},
     {name:tr("Explorar aplicações web","Explore web apps","Explorar aplicaciones web"),intro:tr("Explore um mapa de São Paulo, uma loja virtual e um sistema para equipes de manutenção.","Explore a city map, an online store and an inventory app.","Explora un mapa, una tienda y una aplicación de inventario."),steps:[project("Onde Descartar SP"),project("Vitrine"),project("StockManager")]},
-    {name:tr("Avaliar o perfil profissional","Review professional profile","Evaluar el perfil profesional"),intro:tr("Conheça a formação e a trajetória de Leandro, consulte o currículo e veja como entrar em contato.","Explore Leandro’s background, experience, résumé and contact details.","Consulta la formación, experiencia, currículum y contacto de Leandro."),steps:[profile,career,cv,contact]}
+    {name:tr("Avaliar o perfil profissional","Review professional profile","Evaluar el perfil profesional"),intro:tr("Conheça a formação e a trajetória de Leandro, consulte o currículo e veja como entrar em contato.","Explore Leandro’s background, experience, CV and contact details.","Consulta la formación, experiencia, currículum y contacto de Leandro."),steps:[profile,career,cv,contact]}
   ]
   type Stop=typeof lab
   const [route,setRoute]=useState<Stop[]>([])

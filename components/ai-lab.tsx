@@ -1,4 +1,5 @@
 "use client"
+import {useReportCopy} from "./report-copy"
 
 import { useCopy } from "./languages"
 import { useState, useRef, useEffect } from "react"
@@ -105,7 +106,8 @@ function Retrieval(){
   const hits=report.results.map(row=>row[method].slice(0,k).includes(row.expected))
   const [index,setIndex]=useState(0)
   const row=report.results[index]
-  const titles:Record<string,string>=report.titles
+  const translate=useReportCopy()
+  const titles:Record<string,string>=Object.fromEntries(Object.entries(report.titles).map(([id,title])=>[id,translate(title)]))
   return <>
     <div className="space-y-5">
       <h3 className="text-2xl font-semibold tracking-tight">{tr("Quantas seções vale consultar?","How many sections should we retrieve?","¿Cuántas secciones conviene consultar?")}</h3>
@@ -117,7 +119,7 @@ function Retrieval(){
     <div className={panel}>
       <strong role="status">{hits.filter(Boolean).length}{tr(" de "," of "," de ")}{hits.length}{tr(" acertos"," hits"," aciertos")}</strong>
       <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-10">{hits.map((hit,i)=><button key={i} aria-label={tr("Pergunta ","Question ","Pregunta ")+(i+1)+(hit?tr(", acerto",", hit",", acierto"):tr(", erro",", miss",", fallo"))} aria-pressed={index===i} onClick={()=>setIndex(i)} className={"min-h-9 rounded-md text-xs font-semibold aria-pressed:ring-2 aria-pressed:ring-white "+(hit?"bg-teal-300/20 text-teal-200":"bg-slate-700 text-slate-200")}>{i+1}{hit?"✓":"×"}</button>)}</div>
-      <div aria-live="polite" className="space-y-3 text-sm"><p className="text-lg">{row.question}</p><p>{tr("Esperada ·","Expected ·","Esperada ·")} {titles[row.expected] || row.expected}</p><p className="text-slate-300">{tr("Busca ·","Retrieved ·","Búsqueda ·")} {row[method].slice(0,k).map(id=>titles[id]||id).join(" · ")||tr("Nenhuma seção encontrada","No sections found","No se encontraron secciones")}</p></div>
+      <div aria-live="polite" className="space-y-3 text-sm"><p className="text-lg">{translate(row.question)}</p><p>{tr("Esperada ·","Expected ·","Esperada ·")} {titles[row.expected] || row.expected}</p><p className="text-slate-300">{tr("Busca ·","Retrieved ·","Búsqueda ·")} {row[method].slice(0,k).map(id=>titles[id]||id).join(" · ")||tr("Nenhuma seção encontrada","No sections found","No se encontraron secciones")}</p></div>
     </div>
   </>
 }

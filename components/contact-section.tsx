@@ -20,7 +20,7 @@ function useContactSchema(){
   const tr=useCopy()
   return z.object({
   name: z.string().min(2, tr("Digite seu nome","Enter your name","Escribe tu nombre")),
-  email: z.string().email(tr("Email inválido","Invalid email address","Correo no válido")),
+  email: z.string().email(tr("E-mail inválido","Invalid email address","Correo no válido")),
   message: z.string().min(10, tr("Mensagem muito curta","Please enter at least 10 characters","Escribe al menos 10 caracteres")),
   website: z.string().optional(),
 })
@@ -64,16 +64,16 @@ export function ContactSection() {
       }
 
       if (data?.error?.includes("Missing env") || data?.error === "email_not_configured") {
-        toast.error(tr("Servidor de email não configurado","Email service unavailable","Servicio de correo no disponible"), {
-          description: tr("Configure SMTP_* no deploy (ou use o fallback por email).","Opening your email app.","Se abrirá tu aplicación de correo."),
+        toast.error(tr("Servidor de e-mail não configurado","Email service unavailable","Servicio de correo no disponible"), {
+          description: tr("Vou abrir seu aplicativo de e-mail.","Opening your email app.","Se abrirá tu aplicación de correo."),
         })
       } else {
-        toast.error(tr("Não consegui enviar automaticamente. Abrindo seu email…","Could not send. Opening your email app…","Error al enviar. Abriendo el correo…"))
+        toast.error(tr("Não consegui enviar automaticamente. Abrindo seu e-mail…","Could not send. Opening your email app…","Error al enviar. Abriendo el correo…"))
       }
 
       openMailto(values)
     } catch {
-      toast.error(tr("Falha ao enviar. Abrindo seu email…","Could not send. Opening your email app…","Error al enviar. Abriendo el correo…"))
+      toast.error(tr("Falha ao enviar. Abrindo seu e-mail…","Could not send. Opening your email app…","Error al enviar. Abriendo el correo…"))
       openMailto(values)
     }
   }
@@ -81,9 +81,9 @@ export function ContactSection() {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email)
-      toast.success(tr("Email copiado","Email copied","Correo copiado"), { description: email })
+      toast.success(tr("E-mail copiado","Email copied","Correo copiado"), { description: email })
     } catch {
-      toast.error(tr("Não foi possível copiar o email","Could not copy email","No se pudo copiar el correo"))
+      toast.error(tr("Não foi possível copiar o e-mail","Could not copy email","No se pudo copiar el correo"))
     }
   }
 
@@ -120,13 +120,13 @@ export function ContactSection() {
             <div className="flex flex-col gap-3">
               <a href={`mailto:${email}`} className="btn-primary group justify-start">
                 <Mail size={16} />
-                {tr("Enviar email","Send email","Enviar correo")}
+                {tr("Enviar e-mail","Send email","Enviar correo")}
                 <Send size={14} className="ml-auto transition-transform group-hover:translate-x-1" />
               </a>
               <div className="grid grid-cols-2 gap-3">
                 <Button type="button" variant="outline" className="justify-center gap-2 rounded-full text-xs" onClick={copyEmail}>
                   <Copy size={14} />
-                  {tr("Copiar email","Copy email","Copiar correo")}
+                  {tr("Copiar e-mail","Copy email","Copiar correo")}
                 </Button>
                 <Button asChild variant="outline" className="justify-center gap-2 rounded-full text-xs">
                   <a href={`tel:${phoneTel}`} aria-label={tr("Ligar para ","Call ","Llamar a ")+phoneDisplay}>
@@ -210,7 +210,7 @@ export function ContactSection() {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-sm font-medium text-foreground">Email</FormLabel>
+                        <FormLabel className="text-sm font-medium text-foreground">{tr("E-mail","Email","Correo electrónico")}</FormLabel>
                         <FormControl>
                           <Input placeholder={tr("voce@exemplo.com","you@example.com","tu@ejemplo.com")} autoComplete="email" {...field} />
                         </FormControl>
