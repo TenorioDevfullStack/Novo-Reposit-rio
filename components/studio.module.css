@@ -115,7 +115,14 @@
 .pager a:hover{background:#ffda9e;color:#16110c}
 .scene .top a,.scene .foot a{color:#ffe1ba}
 .scene .top a:hover{color:white}
-.scene .foot select{background:#090f19b3;border-color:#ffe3bc55}
+.scene .foot select{background:#090f19b3;border-color:#ffbf69;cursor:pointer}
+.scene[data-room=portfolio] .foot a{border:1px solid #ffbf69;border-radius:32px;background:#050c1899;color:#fff2d7;padding:0 17px;justify-content:center;text-align:center}
+.scene[data-room=portfolio] .foot a:hover,.scene .foot select:hover{background:#47311d;text-decoration:none}
+.scene .foot :is(a,select):focus-visible{outline:2px solid #fff2d7;outline-offset:2px}
+@media(max-width:540px){
+.scene[data-room=portfolio] .foot{gap:5px}
+.scene[data-room=portfolio] .foot a{font-size:clamp(11px,3vw,13px);padding:0 clamp(6px,2vw,11px)}
+}
 @media(max-width:960px){
 .window{inset:0 0 40%}
 .window div{background-size:max(210vw,128dvh) max(210vw,128dvh)}
