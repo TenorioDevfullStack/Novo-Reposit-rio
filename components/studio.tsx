@@ -113,6 +113,7 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  const order=["projects","about","ai-lab","experience","tech","github","cv","contact"]
  const idx=order.indexOf(room)
  const [paused,setPaused]=useState(false)
+ const openGuide=(detail?:"projects"|"profile")=>window.dispatchEvent(new CustomEvent("ai-assistant:open",{detail}))
  const current=useLocalPeriod()
  const period=current??"night"
  const suffix=period==="night"?"":"-"+period
@@ -195,10 +196,17 @@ export function Studio({room,label,children,lang="pt"}:{lang?:"pt"|"en"|"es",roo
  <p>{t("Graduando em","Studying","Estudiante de")} <strong>{t("Inteligência Artificial","Artificial Intelligence","Inteligencia Artificial")}</strong> {t("na","at","en")} <strong>FIAP</strong>. {t("O curso combina machine learning, IA generativa e processamento de linguagem natural para desenvolver sistemas inteligentes.","The program combines machine learning, generative AI and natural language processing to build intelligent systems.","La carrera combina aprendizaje automático, IA generativa y procesamiento del lenguaje natural para crear sistemas inteligentes.")}</p>
  <div className={styles.actions}><a href="#portfolio">{t("Entrar no portfólio","Enter portfolio","Entrar al portafolio")} <ArrowDownRight size={18}/></a>
  {lang==="pt"?<button onClick={()=>panel.current?.showModal()}>Minha formação <ArrowUpRight size={17}/></button>:<button onClick={()=>location.hash="about"}>{t("Formação","Education","Formación")} ↗</button>}</div>
- </>:menu?<><h1>Leandro <em>Tenório.</em></h1>
+ </>:menu?<><div className={styles.directory}><h1>Leandro <em>Tenório.</em></h1>
  <p>{t("Desenvolvo aplicações web, automações e ferramentas de IA. Aqui você pode testar minhas ideias e conhecer minha trajetória.","I build web apps, automations and AI tools. Explore my work and try my experiments.","Desarrollo aplicaciones web, automatizaciones y herramientas de IA. Explora mis proyectos y prueba mis experimentos.")}</p>
- <button type="button" style={{background:"#0c1724aa",color:"#ffdaaa",border:"1px solid #ffd8a859",borderRadius:32,padding:"9px 16px",marginBottom:14}} onClick={()=>window.dispatchEvent(new Event("ai-assistant:open"))}>✦ {t("Explorar com o Kórtex","Explore with Kórtex","Explorar con Kórtex")}</button>
- <nav aria-label={t("Seções do portfólio","Portfolio sections","Secciones del portafolio")}>{children}</nav></>:<div className="reading">{children}</div>}
+ <nav aria-label={t("Seções do portfólio","Portfolio sections","Secciones del portafolio")}>{children}</nav></div>
+ <aside className={styles.guide} aria-label="Kórtex">
+   <h2>Kórtex</h2>
+   <small>{t("Guia do portfólio","Portfolio guide","Guía del portafolio")}</small>
+   <strong>{t("O que você quer conhecer?","What would you like to explore?","¿Qué quieres conocer?")}</strong>
+   <button type="button" onClick={()=>openGuide("projects")}>{t("Ver projetos de IA","Explore AI projects","Ver proyectos de IA")}<span aria-hidden="true">→</span></button>
+   <button type="button" onClick={()=>openGuide("profile")}>{t("Conhecer a trajetória","Explore my background","Conocer mi trayectoria")}<span aria-hidden="true">→</span></button>
+   <button type="button" onClick={()=>openGuide()}>{t("Conversar com o Kórtex","Chat with Kórtex","Hablar con Kórtex")} ↗</button>
+ </aside></>:<div className="reading">{children}</div>}
  </div>
  {idx>=0&&<nav className={styles.pager} aria-label={t("Navegação","Navigation","Navegación")}><a href={"#"+order[(idx+7)%8]} aria-label={t("Seção anterior","Previous section","Sección anterior")}>←</a><span>0{idx+1} / 08</span><a href={"#"+order[(idx+1)%8]} aria-label={t("Próxima seção","Next section","Siguiente sección")}>→</a></nav>}
  {(cover||menu)&&<div className={styles.foot}><Languages/>{menu&&<a href={base+"/blog"}>Blog ↗</a>}<a href={base+"/recrutador/ia"}>{t("Para recrutadores","For recruiters","Para reclutadores")} ↗</a></div>}

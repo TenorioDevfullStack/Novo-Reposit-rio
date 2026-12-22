@@ -36,11 +36,7 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
     }
   }, [messages, isOpen]);
 
-  useEffect(() => {
-    const handleOpen = () => setIsOpen(true);
-    window.addEventListener("ai-assistant:open", handleOpen);
-    return () => window.removeEventListener("ai-assistant:open", handleOpen);
-  }, []);
+
 
   // Attention hint: surfaces a little while after load so users notice Kórtex.
   useEffect(() => {
@@ -157,6 +153,16 @@ export function AiAssistant({ showLauncher = true }: AiAssistantProps) {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    const handleOpen = (event:Event) => {
+      setIsOpen(true)
+      const topic=(event as CustomEvent).detail
+      if(topic==="projects"||topic==="profile") void ask(tours[topic==="projects"?0:4].name)
+    }
+    window.addEventListener("ai-assistant:open",handleOpen)
+    return ()=>window.removeEventListener("ai-assistant:open",handleOpen)
+  })
 
   return (
     <div style={isOpen?{visibility:"visible"}:undefined} className="fixed bottom-10 right-5 z-50 flex flex-col items-end gap-4 pointer-events-none sm:right-6">
