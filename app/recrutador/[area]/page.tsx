@@ -83,7 +83,7 @@ export default async function Recruiter(props:Props){
       </div>
     </section>
     <h2 className="mb-5 mt-10 text-2xl font-semibold tracking-tight">Projetos para {role.name}</h2>
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="recruit-projects grid gap-4">
       {role.picks.map(([title,summary])=>{
         const p=projects.find(item=>item.title===title)
         if(!p)throw new Error("Projeto ausente "+title)

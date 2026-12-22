@@ -433,3 +433,14 @@ body:has(main[data-room]) :is(.reading,[role=dialog],.fixed.bottom-10) :is(butto
 body:has(main[data-room]) .reading #projects button[aria-pressed]{padding:8px 13px;background:#050c1899;color:#ffefd6;min-height:40px}
 body:has(main[data-room]) .reading #projects button[aria-pressed=true]{background:var(--studio-gold);color:#211508}
 body:has(main[data-room]) .fixed.bottom-10 button[aria-label*="Kórtex"]{border-color:var(--studio-gold)}
+
+/* Size the columns using the actual reading pane, not the viewport. */
+.reading .recruit-projects{grid-template-columns:repeat(auto-fit,minmax(min(100%,322px),1fr))}
+.reading .recruit-projects>article{container-type:inline-size;min-width:0}
+@container (max-width:390px){
+ body:has(main[data-room]) .reading .recruit-projects .portfolio-actions{gap:7px}
+ body:has(main[data-room]) .reading .recruit-projects .portfolio-actions>a:not(.btn-primary,.btn-ghost,.btn-accent){font-size:13px;padding:9px 10px;gap:5px}
+}
+@container (max-width:321px){
+ body:has(main[data-room]) .reading .recruit-projects .portfolio-actions>a{flex:1 1 auto}
+}
