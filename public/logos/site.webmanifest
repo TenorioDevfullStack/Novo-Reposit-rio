@@ -3,20 +3,20 @@
   "short_name": "LT · Dados",
   "icons": [
     {
-      "src": "web-app-manifest-192x192.png",
+      "src": "web-app-manifest-192x192.png?v=studio",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "web-app-manifest-512x512.png",
+      "src": "web-app-manifest-512x512.png?v=studio",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#F7F7FB",
-  "background_color": "#F7F7FB",
+  "theme_color": "#050c18",
+  "background_color": "#050c18",
   "start_url": "/",
   "scope": "/",
   "display": "standalone"

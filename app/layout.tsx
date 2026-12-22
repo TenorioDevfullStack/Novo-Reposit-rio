@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   description:
     "Agentes de atendimento, busca documental e machine learning. Conheça os projetos de Leandro Tenório, seus testes e demonstrações.",
   generator: "v0.app",
-  manifest: "/logos/site.webmanifest",
+  manifest: "/logos/site.webmanifest?v=studio",
   icons: {
     icon: [
-      { url: "/logos/favicon.svg", type: "image/svg+xml" },
-      { url: "/logos/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { url: "/logos/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/logos/favicon.svg?v=studio", type: "image/svg+xml" },
+      { url: "/logos/favicon-32x32.png?v=studio", type: "image/png", sizes: "32x32" },
+      { url: "/logos/favicon-96x96.png?v=studio", type: "image/png", sizes: "96x96" },
     ],
-    apple: [{ url: "/logos/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/logos/apple-touch-icon.png?v=studio", sizes: "180x180" }],
   },
 };
 
